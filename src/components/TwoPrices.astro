@@ -1,0 +1,31 @@
+---
+// What each set of notes yields beside what the company behind its rent pays on its own bonds.
+import Fig from "./Fig.astro";
+import Heads from "./Heads.astro";
+import Key from "./Key.astro";
+import Axis from "./Axis.astro";
+import { backers, of, pct, signed } from "../lib/data";
+const from = 4, to = 16, ticks = [4, 6, 8, 10, 12, 14, 16];
+const at = (x: number) => `${((x * 100 - from) / (to - from)) * 100}%`;
+const list = backers.flatMap((b) => of(b).sort((a, z) => a.yieldMarket - z.yieldMarket));
+---
+
+<Fig title="Yield of each loan, and of the bonds of the company behind its rent" note="Yields to maturity on 21 December 2026; Raylan Finance at its issue price. The company's own yield is the mean of its ordinary bonds due in 2030 to 2032." head={["Loan", "Company behind the rent", "Loan's yield", "Company's own yield", "Difference, points"]} rows={list.map((n) => [n.name, n.behind, pct(n.yieldMarket), pct(n.own), signed(n.yieldMarket - n.own)])}>
+	<Key><li><i class="ring"></i>the company's own bonds</li></Key>
+	<div class="rows">
+		<Heads right="Loan's yield" />
+		{list.map((n, i) => (
+			<div class:list={["row", { first: i && list[i - 1].behind !== n.behind }]}>
+				<span class="name">{n.name}</span>
+				<svg height="26" width="100%" aria-hidden="true">
+					{ticks.map((t) => <line class="grid" x1={at(t / 100)} x2={at(t / 100)} y1="0" y2="26" />)}
+					<line class={`link c-${n.behind}`} x1={at(n.own)} x2={at(n.yieldMarket)} y1="13" y2="13" />
+					<circle class={`ring c-${n.behind}`} cx={at(n.own)} cy="13" r="5" />
+					<circle class={`dot c-${n.behind}`} cx={at(n.yieldMarket)} cy="13" r="6" />
+				</svg>
+				<span class="figure">{pct(n.yieldMarket)}</span>
+			</div>
+		))}
+		<Axis {ticks} {from} {to} />
+	</div>
+</Fig>

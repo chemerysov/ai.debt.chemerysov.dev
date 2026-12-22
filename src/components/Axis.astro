@@ -1,0 +1,12 @@
+---
+// The scale under a chart made of rows: ticks at their share of the width.
+const { ticks, from, to, unit = "%" } = Astro.props as { ticks: number[]; from: number; to: number; unit?: string };
+const at = (x: number) => `${((x - from) / (to - from)) * 100}%`;
+const say = (t: number) => (unit === "$" ? `$${t}bn` : `${String(t).replace("-", "\u2212")}${unit}`);
+---
+
+<div class="row axis" aria-hidden="true">
+	<span></span>
+	<svg height="18" width="100%">{ticks.map((t) => <text x={at(t)} y="13" text-anchor="middle">{say(t)}</text>)}</svg>
+	<span></span>
+</div>

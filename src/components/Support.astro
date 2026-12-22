@@ -1,0 +1,21 @@
+---
+// How much of Raylan Finance's debt Google's support covers, by year end.
+import Fig from "./Fig.astro";
+import Heads from "./Heads.astro";
+import { support, bn } from "../lib/data";
+const w = (x: number) => `${(x / 5250) * 100}%`;
+---
+
+<Fig title="Raylan Finance: debt owed and Google's cover at each year end" note="TeraWulf's forecast, filed on 14 December 2026. Google's cover starts building by building, once the last data hall of each is delivered." head={["Year end", "Owed", "Covered by Google"]} rows={support.map((s) => [s.year, bn(s.owed, 2), bn(s.cover, 2)])}>
+	<ul class="key" aria-label="Parts"><li><i class="box c-Google" />covered by Google</li><li><i class="box c-bare" />not covered</li></ul>
+	<div class="rows short">
+		<Heads left="Year end" right="Covered" />
+		{support.map((s) => (
+			<div class="row">
+				<span class="name">{s.year}</span>
+				<svg height="26" width="100%" aria-hidden="true"><rect class="bar c-bare" x="0" width={w(s.owed)} y="5" height="16" /><rect class="bar c-Google" x="0" width={w(s.cover)} y="5" height="16" /></svg>
+				<span class="figure">{Math.round((s.cover / s.owed) * 100)}%</span>
+			</div>
+		))}
+	</div>
+</Fig>

@@ -1,0 +1,52 @@
+---
+import Site from "../layouts/Site.astro";
+import Hall from "../components/Hall.astro";
+import TwoPrices from "../components/TwoPrices.astro";
+import YieldParts from "../components/YieldParts.astro";
+import { total, mean, credit, of, strong, range, base, allWorse, wall, stress, notes, by, claim, pct, pts, bn, times } from "../lib/data";
+
+const cw = range(of("CoreWeave"), (n) => n.yieldMarket);
+const over = range(strong, (n) => n.yieldMarket - n.own);
+const cover = range(notes, (n) => n.cover);
+const due = wall.reduce((a, b) => a + b, 0);
+const raylan = by("raylan");
+---
+
+<Site title="AI data center debt: what the rent is worth to a lender" description={`Thirteen loans of ${bn(total)} for AI data centers, valued one by one: what they pay, and how much of it their risks explain.`}>
+	<section class="open">
+		<h1>AI data center debt</h1>
+		<p class="tagline">
+			Thirteen loans, {bn(total)} in all, are to be repaid from the rent of AI data centers. {claim(Math.abs(mean.yieldMarket - 0.087) < 0.0005 && Math.abs(mean.unexplained - 0.025) < 0.0005, "They pay 8.7% a year on average. The risks that can be measured explain all but 2.5 points of it.")}
+		</p>
+	</section>
+	<Hall /><Hall narrow />
+	<p class="under">Each cabinet is one loan, with a light for every $50m owed, in the color of the company whose promise stands behind the rent.</p>
+
+	<section class="sec">
+		<h2>A lease can be worth more than the tenant, or less</h2>
+		<div class="body">
+			<p class="lead">The loans are repaid from rent, yet the company that pays the rent explains little of what lenders charge.</p>
+			<p>{claim(cw[1] < credit.CoreWeave.yield_, `CoreWeave, which rents computing power to AI companies, pays ${pct(credit.CoreWeave.yield_)} on its own bonds. Loans that depend on its rent pay ${pct(cw[0])} to ${pct(cw[1])}, since a lender whose tenant fails still has a building to let.`)}</p>
+			<p>{claim(over[0] > 0, `Where Google, Meta, Amazon or Oracle stands behind the rent, it is the other way round. Those loans pay ${pts(over[0])} to ${pts(over[1])} points more than the same companies pay on their own bonds.`)}</p>
+			<TwoPrices />
+		</div>
+	</section>
+
+	<section class="sec">
+		<h2>What the interest pays for</h2>
+		<div class="body">
+			<p>Each yield is split into what a Treasury bond would pay, fair pay for the chance that the tenant fails, fair pay for the chance that the building is never finished, and what is left. The first three start from the market prices of that week.</p>
+			<YieldParts />
+			<p>{claim(allWorse.coreweave < 0 && allWorse.strong > 0.01, `The part left over does not mean the same thing for every loan. With all eight judgements in the valuation set to their worse end at once, the four loans that rest on CoreWeave go from ${pts(base.coreweave)} points of unexplained pay to ${pts(allWorse.coreweave)}: their price is a view on what an empty data center is worth. The other nine still pay ${pts(allWorse.strong)} points more than their risks.`)}</p>
+		</div>
+	</section>
+
+	<section class="sec">
+		<h2>The debt that falls due, and the buildings still unfinished</h2>
+		<div class="body">
+			<p>{claim(cover[0] > 1.5, `${bn(due)} falls due between October 2030 and December 2031, and most of it will need new lenders. That is the smallest of the risks. The rent still to come at that point is worth ${times(cover[0])} to ${times(cover[1])} the debt.`)}</p>
+			<p>{claim(raylan.loss / stress.loss > 0.44, `A bad year before the buildings are finished would cost more. If CoreWeave, Fluidstack and Anthropic all stopped paying in late 2027, lenders would lose ${bn(stress.loss)} of the ${bn(stress.owed)} then owed, and nearly half of that at one site. Google has agreed to back Anthropic's rent there, but its backing starts only when each building is delivered.`)}</p>
+			<p class="buttons"><a class="button" href="/report/">Read the full report</a> <a class="button" href="/loans/">See the thirteen loans</a></p>
+		</div>
+	</section>
+</Site>

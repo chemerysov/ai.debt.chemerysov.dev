@@ -1,0 +1,74 @@
+---
+import "@fontsource-variable/archivo/wdth.css";
+import "@fontsource-variable/source-serif-4/opsz.css";
+import "@fontsource-variable/source-serif-4/opsz-italic.css";
+import "../styles/site.css";
+import { pages } from "../lib/pages";
+
+interface Props {
+	title: string;
+	description: string;
+	// Kept out of search results, with no address of its own: the 404.
+	noindex?: boolean;
+}
+const { title, description, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const path = Astro.url.pathname;
+const here = (href: string) => (path === href ? "page" : undefined);
+---
+
+<!doctype html>
+<html lang="en-US">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<script is:inline src="/recover.js"></script>
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		{noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+		<meta property="og:type" content="article" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		{!noindex && <meta property="og:url" content={canonical} />}
+		<meta property="og:image" content={new URL("/og-image.png", Astro.site)} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="A row of thirteen data center cabinets, each lit in proportion to one loan." />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="theme-color" content="#e6eaec" />
+		<link rel="icon" href="/icon.svg" type="image/svg+xml" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<script is:inline src="/js.js"></script>
+	</head>
+	<body>
+		<a class="skip" href="#content">Skip to content</a>
+		<header class="top">
+			<a class="brand" href="/">AI data center debt</a>
+			<nav aria-label="Main">
+				{pages.filter((p) => p.strip).map((p) => <a class="wide-only" href={p.href} aria-current={here(p.href)}>{p.title}</a>)}
+				<button class="menu-button" type="button" popovertarget="menu">Menu</button>
+			</nav>
+		</header>
+		<div class="drawer" id="menu" popover aria-label="Menu">
+			<div class="drawer-head"><span>Menu</span><button type="button" popovertarget="menu" popovertargetaction="hide">Close</button></div>
+			<ul>
+				{pages.map((p) => <li><a href={p.href} aria-current={here(p.href)}><strong>{p.title}</strong><span>{p.summary}</span></a></li>)}
+			</ul>
+		</div>
+		<main id="content" tabindex="-1"><slot /></main>
+		<footer class="foot">
+			<div>
+				<p><strong>Created by <a href="https://chemerysov.dev">Andrii Chemerysov</a></strong></p>
+				<p><a href="/about/">About</a> <a href="/disclosures/">Disclosures</a> <a href="/download/#sources">Sources</a></p>
+			</div>
+			<p>Prices are those of 21 December 2026. The valuation is not updated as markets move.</p>
+			<p>This is not investment advice. It makes no recommendation, and the author holds none of these notes.</p>
+			<p>No cookies, no analytics and nothing loaded from other servers, so there is no cookie banner.</p>
+		</footer>
+		<script>
+			import "../scripts/popover.ts";
+			import "../scripts/failure.ts";
+			import "../scripts/print.ts";
+		</script>
+	</body>
+</html>

@@ -1,0 +1,17 @@
+# Built and installed, never committed.
+node_modules/
+dist/
+.astro/
+test/shots/
+__pycache__/
+
+.DS_Store
+
+# The model: the scripts that build the workbook and its results are kept; the
+# filings and fund files they were read from are public documents of others.
+model/filings/
+model/data/
+
+# Agent instructions, kept elsewhere and linked here.
+CLAUDE.md
+AGENTS.md

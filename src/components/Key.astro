@@ -1,0 +1,9 @@
+---
+// The colors of the companies behind the rent.
+import { backers } from "../lib/data";
+---
+
+<ul class="key" aria-label="Colors: the company behind the rent">
+	{backers.map((b) => <li><i class={`dot c-${b}`} />{b}</li>)}
+	<slot />
+</ul>

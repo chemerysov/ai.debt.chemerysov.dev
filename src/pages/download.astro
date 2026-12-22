@@ -1,0 +1,36 @@
+---
+import { statSync } from "node:fs";
+import Site from "../layouts/Site.astro";
+const size = `${Math.round(statSync("public/files/ai-data-center-debt.xlsx").size / 1000)} KB`;
+---
+
+<Site title="Download: AI data center debt" description="The report as a PDF, the workbook with every formula, and the sources.">
+	<section class="page-head"><h1>Download</h1><p>The report to read, and the workbook to check it or change it.</p></section>
+	<section class="sec">
+		<h2>Files</h2>
+		<div class="body">
+			<p class="buttons"><a class="button" href="/files/ai-data-center-debt.pdf" download>Report (PDF)</a> <a class="button" href="/files/ai-data-center-debt.xlsx" download>Workbook (Excel, {size})</a></p>
+			<p>The workbook holds all thirteen valuations with their formulas. The assumptions are at the top of its Valuation sheet; change one and every loan is valued again. A green cell is a figure from a source, a yellow one a judgement, and an orange one a formula that takes figures from another sheet.</p>
+		</div>
+	</section>
+	<section class="sec" id="sources">
+		<h2>Sources</h2>
+		<div class="body">
+			<ul class="plain">
+				<li><strong>The loans.</strong> Contracts, presentations and quarterly reports that the developers filed with the <a href="https://www.sec.gov/edgar/search/">US Securities and Exchange Commission</a>. Each is linked from its <a href="/loans/">loan</a>.</li>
+				<li><strong>Prices.</strong> Daily holdings of <a href="https://www.ssga.com/us/en/intermediary/etfs/fund-finder">State Street's bond funds</a> (JNK, SPHY and SPIB) on 21 December 2026: market value divided by par value.</li>
+				<li><strong>Treasury yields.</strong> <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve">US Department of the Treasury</a>, daily par yield curve, 21 December 2026.</li>
+				<li><strong>Yields of junk bonds by rating.</strong> ICE BofA US High Yield indices, 18 December 2026, from <a href="https://fred.stlouisfed.org/series/BAMLH0A2HYB">FRED</a>, Federal Reserve Bank of St. Louis.</li>
+				<li><strong>Ratings and coverage.</strong> Fitch Ratings, as published or reported by the press, November 2025 to November 2026.</li>
+				<li><strong>AI borrowing.</strong> Bank of America and Morgan Stanley, as reported by the press in December 2026.</li>
+				<li><strong>Cyxtera's leases.</strong> Data Center Dynamics, August and September 2023.</li>
+			</ul>
+		</div>
+	</section>
+	<section class="sec">
+		<h2>Licenses</h2>
+		<div class="body">
+			<p>The report, its charts and the workbook are © 2026 Andrii Chemerysov. The type is Archivo and Source Serif 4, both under the SIL Open Font License (<a href="/fonts/Archivo-OFL.txt">Archivo</a>, <a href="/fonts/Source-Serif-4-OFL.txt">Source Serif 4</a>), and formulas are set in a subset of Latin Modern Math under the <a href="/fonts/Report-Math-GUST-Font-License.txt">GUST Font License</a>.</p>
+		</div>
+	</section>
+</Site>

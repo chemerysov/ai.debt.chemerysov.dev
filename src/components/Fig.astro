@@ -1,0 +1,22 @@
+---
+// A figure: its title, the drawing, its source, and its figures as a table for readers who cannot use the drawing.
+interface Props { title: string; note?: string; head?: string[]; rows?: (string | number)[][]; wide?: boolean }
+const { title, note, head, rows, wide } = Astro.props;
+---
+
+<figure class:list={["fig", { wide }]}>
+	<h3>{title}</h3>
+	<slot />
+	{note && <figcaption>{note}</figcaption>}
+	{head && rows && (
+		<details class="figures">
+			<summary>Figures</summary>
+			<div class="scroll" tabindex="0" role="region" aria-label={`${title}: figures`}>
+				<table>
+					<thead><tr>{head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+					<tbody>{rows.map((r) => <tr>{r.map((c, i) => (i ? <td>{c}</td> : <th scope="row">{c}</th>))}</tr>)}</tbody>
+				</table>
+			</div>
+		</details>
+	)}
+</figure>

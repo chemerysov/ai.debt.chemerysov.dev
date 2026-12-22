@@ -1,0 +1,6 @@
+---
+// The names of the columns above a chart made of rows.
+const { left = "Loan", right } = Astro.props as { left?: string; right: string };
+---
+
+<div class="row heads"><span class="name">{left}</span><span class="figure">{right}</span></div>

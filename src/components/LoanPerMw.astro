@@ -1,0 +1,24 @@
+---
+// How much was lent per megawatt against the yield.
+import Fig from "./Fig.astro";
+import Key from "./Key.astro";
+import { notes, pct } from "../lib/data";
+const X = [4, 14], Y = [5, 14], H = 420, top = 14, foot = 40;
+const x = (v: number) => `${((v - X[0]) / (X[1] - X[0])) * 100}%`;
+const y = (v: number) => top + (1 - (v - Y[0]) / (Y[1] - Y[0])) * (H - top - foot);
+// Where a label goes, when not to the right of its dot.
+const place: Record<string, [number, number, string]> = { helios: [-11, 5, "end"], raylan: [-11, 5, "end"], clsk: [-11, 5, "end"], cc3: [11, -3, "start"], cc2: [11, 16, "start"], cc4: [11, 9, "start"], cc1: [-11, 5, "end"], sting: [11, 5, "start"], barber: [-11, 15, "end"], wulf: [-11, 9, "end"], flash: [-11, 0, "end"] };
+---
+
+<Fig title="Loan per megawatt of computing load, and yield" note="Principal divided by the electrical power reserved for computers at the site." head={["Loan", "$m per MW", "Yield"]} rows={[...notes].sort((a, z) => a.perMw - z.perMw).map((n) => [n.name, n.perMw.toFixed(1), pct(n.yieldMarket)])}>
+	<Key />
+	<svg class="plot" width="100%" height={H} role="img" aria-label="Scatter chart. The two loans with the most debt per megawatt, Galaxy Helios II and Raylan Finance, have the highest yields.">
+		{[6, 8, 10, 12, 14].map((t) => <><line class="grid" x1="0" x2="100%" y1={y(t)} y2={y(t)} /><text x="0" y={y(t) - 5}>{t}%</text></>)}
+		{[6, 8, 10, 12].map((t) => <><line class="grid" x1={x(t)} x2={x(t)} y1={top} y2={H - foot} /><text x={x(t)} y={H - foot + 18} text-anchor="middle">${t}m</text></>)}
+		<text x="100%" y={H - 4} text-anchor="end">Loan per MW</text>
+		{notes.map((n) => {
+			const [dx, dy, anchor] = place[n.key] ?? [11, 5, "start"];
+			return <g><circle class={`dot c-${n.behind}`} cx={x(n.perMw)} cy={y(n.yieldMarket * 100)} r="7"><title>{`${n.name}: $${n.perMw.toFixed(1)}m per MW, ${pct(n.yieldMarket)}`}</title></circle><text class:list={["tag", { "wide-only": !["helios", "raylan", "corz", "bp"].includes(n.key) }]} x={x(n.perMw)} y={y(n.yieldMarket * 100)} dx={dx} dy={dy} text-anchor={anchor}>{n.name}</text></g>;
+		})}
+	</svg>
+</Fig>

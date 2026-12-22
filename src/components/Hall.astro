@@ -1,0 +1,61 @@
+---
+// The data hall: one cabinet for each loan, lit from the floor up by one unit for every $50m owed, in the color of the
+// company behind the rent. The same drawing is laid out twice, for wide and for narrow screens.
+import { backers, of, sum, bn, pct } from "../lib/data";
+interface Props { narrow?: boolean }
+const { narrow = false } = Astro.props;
+const s = narrow
+	? { id: "n", W: 390, H: 330, front: 20, dx: 5, dy: 4, gap: 1.5, group: 9, unit: 2.1, foot: 58, top: 34, left: 4 }
+	: { id: "w", W: 1440, H: 500, front: 73, dx: 18, dy: 12, gap: 5, group: 20, unit: 3.4, foot: 66, top: 40, left: 58 };
+const tall = 108 * s.unit;
+const floor = s.H - s.foot;
+let x = s.left;
+const groups = backers.map((b) => {
+	const x0 = x;
+	const cabs = of(b).map((n) => {
+		const c = { n, x, units: Math.round(n.size / 50) };
+		x += s.front + s.dx + s.gap;
+		return c;
+	});
+	const g = { b, cabs, x0, x1: x - s.gap - s.dx, owed: sum(of(b), (n) => n.size) };
+	x += s.group;
+	return g;
+});
+const pad = narrow ? 2 : 7;
+---
+
+<svg class:list={["hall", narrow ? "hall-narrow" : "hall-wide"]} viewBox={`0 0 ${s.W} ${s.H}`} role="group" aria-label="Thirteen data center cabinets, one for each loan, lit by one unit for every $50m owed">
+	<defs>
+		{backers.map((b) => (
+			<pattern id={`${s.id}-${b}`} width={s.front} height={s.unit} patternUnits="userSpaceOnUse" y={floor % s.unit}>
+				<rect class={`lit c-${b}`} width={s.front} height={s.unit * 0.68} />
+			</pattern>
+		))}
+		<pattern id={`${s.id}-off`} width={s.front} height={s.unit} patternUnits="userSpaceOnUse" y={floor % s.unit}><rect class="off" width={s.front} height={s.unit * 0.68} /></pattern>
+		<pattern id={`${s.id}-tile`} width={narrow ? 6 : 12} height={narrow ? 4 : 8} patternUnits="userSpaceOnUse"><circle class="hole" cx="3" cy="2" r={narrow ? 0.7 : 1.3} /><circle class="hole" cx={narrow ? 6 : 9} cy={narrow ? 4 : 6} r={narrow ? 0.7 : 1.3} /></pattern>
+	</defs>
+	<rect class="floor" x="0" y={floor - s.dy} width={s.W} height={s.foot + s.dy} />
+	<rect x="0" y={floor - s.dy} width={s.W} height={s.foot + s.dy} fill={`url(#${s.id}-tile)`} />
+	<line class="tray" x1="0" x2={s.W} y1={s.top - 22} y2={s.top - 22} /><line class="tray" x1="0" x2={s.W} y1={s.top - 15} y2={s.top - 15} />
+	{groups.map((g) => (
+		<g>
+			{g.cabs.map(({ n, x, units }, i) => (
+				<a href={`/loans/#${n.key}`} class="cab" aria-label={`${n.name}: ${bn(n.size, 2)}, yield ${pct(n.yieldMarket)}, rent from ${n.tenant}`}>
+					<title>{`${n.name}, ${n.site}. ${bn(n.size, 2)} at ${pct(n.yieldMarket)}; rent from ${n.tenant}${n.tenant === n.behind ? "" : `, backed by ${n.behind}`}`}</title>
+					<line class={`feed c-${g.b}`} x1={x + s.front / 2} x2={x + s.front / 2} y1={s.top - 15} y2={floor - tall - 2 * pad - s.dy / 2} />
+					<polygon class="side" points={`${x + s.front},${floor} ${x + s.front + s.dx},${floor - s.dy} ${x + s.front + s.dx},${floor - tall - 2 * pad - s.dy} ${x + s.front},${floor - tall - 2 * pad}`} />
+					<polygon class="lid" points={`${x},${floor - tall - 2 * pad} ${x + s.dx},${floor - tall - 2 * pad - s.dy} ${x + s.front + s.dx},${floor - tall - 2 * pad - s.dy} ${x + s.front},${floor - tall - 2 * pad}`} />
+					<rect class="front" x={x} y={floor - tall - 2 * pad} width={s.front} height={tall + 2 * pad} />
+					<svg x={x + pad} y={floor - tall - pad} width={s.front - 2 * pad} height={tall}>
+						<rect width="100%" height={tall} fill={`url(#${s.id}-off)`} />
+						<rect class={`up u${i}`} width="100%" y={tall - units * s.unit} height={units * s.unit} fill={`url(#${s.id}-${g.b})`} />
+						{!narrow && Array.from({ length: Math.min(14, Math.ceil(units / 5)) }, (_, k) => <rect class={`led b${(k * 7 + i * 3) % 6}`} x={(k * 13 + i * 5) % 3 === 0 ? 3 : 48} y={tall - (((k * 37 + i * 11) % units) + 0.92) * s.unit} width="6" height={s.unit * 0.5} />)}
+					</svg>
+				</a>
+			))}
+			<line class={`bracket c-${g.b}`} x1={g.x0} x2={g.x1} y1={floor + (narrow ? 9 : 14)} y2={floor + (narrow ? 9 : 14)} />
+			<text class="who" text-anchor={g.b === "Oracle" ? "end" : "start"} x={g.b === "Oracle" ? g.x1 : g.x0} y={floor + (narrow ? 23 : 36)}>{g.b}</text>
+			<text class="sum" text-anchor={g.b === "Oracle" ? "end" : "start"} x={g.b === "Oracle" ? g.x1 : g.x0} y={floor + (narrow ? 36 : 55)}>{bn(g.owed)}</text>
+		</g>
+	))}
+</svg>

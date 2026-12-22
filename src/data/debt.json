@@ -1,0 +1,1103 @@
+{
+	"date": "2026-12-21",
+	"notes": [
+		{
+			"key": "raylan",
+			"name": "Raylan Finance",
+			"site": "Hawesville, Kentucky",
+			"dev": "TeraWulf",
+			"tenant": "Anthropic",
+			"behind": "Google",
+			"mw": 401,
+			"size": 5250,
+			"coupon": 10.25,
+			"issue": 97.5,
+			"price": 97.5,
+			"matures": "2031-12-28",
+			"done": "2028-06-30",
+			"leaseEnd": "2048-03-31",
+			"signed": "Jul 2026",
+			"status": "Under construction; buildings due from the fourth quarter of 2027 to the second quarter of 2028",
+			"behindNote": "Google backs the rent of each building only once its last data hall is delivered. Until then the lease rests on Anthropic, which has no rating of its own; the BB index stands in for it",
+			"cashNote": "TeraWulf, financial summary filed 14 December 2026, to 2031; then 3% growth a year, the growth of rent in that table. Offers to buy notes back early are left out",
+			"repayNote": "TeraWulf, the same table, mandatory repayments",
+			"leaseNote": "20-year leases, two 5-year extensions",
+			"estimated": false,
+			"dsra": 275,
+			"cash": [
+				33,
+				515,
+				613,
+				630,
+				647
+			],
+			"docs": [
+				{
+					"name": "Pricing",
+					"href": "https://www.sec.gov/Archives/edgar/data/1083301/000162828026079803/tectonic-exx991pressreleas.htm"
+				},
+				{
+					"name": "Financial summary",
+					"href": "https://www.sec.gov/Archives/edgar/data/1083301/000162828026078720/wulf_consolidatedfinanci.htm"
+				},
+				{
+					"name": "Google credit support",
+					"href": "https://www.sec.gov/Archives/edgar/data/1083301/000162828026069810/wulf-20261104.htm"
+				}
+			],
+			"yieldMarket": 0.10861949708564823,
+			"treasury": 0.04859439180617624,
+			"tenantPay": 0.004202419442518943,
+			"buildingPay": 0.0133338905640591,
+			"refiPay": 0,
+			"unexplained": 0.04248879527289395,
+			"own": 0.05332839237628282,
+			"cover": 1.7736154991890207,
+			"sink": 0.15551937537257798,
+			"recovery": 0.8283218603333935,
+			"recoveryAtPrice": -1.7090788867563027,
+			"chanceAtPrice": 0.3176407661106025,
+			"fail": 0.17025561355197238,
+			"i0": 0.036166666666666666,
+			"i1": 0.007880653960471376,
+			"coverage": 1.0847085730464077,
+			"due": 5038.917180013689,
+			"value": 114.9563897395405,
+			"rent": 127.38985868661679,
+			"perMw": 13.092269326683292,
+			"owed28": 5250,
+			"siteKept": 6679.273128248176,
+			"siteMarket": 4421.938986356539,
+			"siteGlut": 2256.7547683816338,
+			"loss": 2831.082970037448
+		},
+		{
+			"key": "helios",
+			"name": "Galaxy Helios II",
+			"site": "Dickens County, Texas",
+			"dev": "Galaxy Digital",
+			"tenant": "CoreWeave",
+			"behind": "CoreWeave",
+			"mw": 260,
+			"size": 3507,
+			"coupon": 9.875,
+			"issue": 99.5,
+			"price": 88.709,
+			"matures": "2031-08-01",
+			"done": "2028-03-31",
+			"leaseEnd": "2043-01-31",
+			"signed": "2025",
+			"status": "Under construction; first rent targeted for the second quarter of 2027",
+			"behindNote": "CoreWeave's own promise",
+			"cashNote": "Galaxy Digital, investor presentation filed 22 July 2026",
+			"repayNote": "Indenture: 4% of the original principal a year; the first part-year from the same presentation",
+			"leaseNote": "15-year lease, two 5-year extensions",
+			"estimated": false,
+			"dsra": 219,
+			"cash": [
+				120,
+				424,
+				516,
+				531,
+				547
+			],
+			"docs": [
+				{
+					"name": "Presentation",
+					"href": "https://www.sec.gov/Archives/edgar/data/1859392/000185939226000068/launch8-kexhibit99172226.htm"
+				},
+				{
+					"name": "Indenture",
+					"href": "https://www.sec.gov/Archives/edgar/data/1859392/000185939226000079/closing8-kxex41indenture.htm"
+				}
+			],
+			"yieldMarket": 0.1330050865939277,
+			"treasury": 0.0485870984687498,
+			"tenantPay": 0.03366307731700252,
+			"buildingPay": 0.012740193616218753,
+			"refiPay": 0,
+			"unexplained": 0.038014717191956635,
+			"own": 0.15029876751519333,
+			"cover": 1.6895901470250763,
+			"sink": 0.19890245472674156,
+			"recovery": 0.8244802446088103,
+			"recoveryAtPrice": 0.5507261752562078,
+			"chanceAtPrice": 0.30583678716283086,
+			"fail": 0.5802375160154463,
+			"i0": 0.16941539680549564,
+			"i1": 0.16941539680549564,
+			"coverage": 1.0790041168398354,
+			"due": 3133.9075975359347,
+			"value": 101.35770877667399,
+			"rent": 165.3846153846154,
+			"perMw": 13.488461538461538,
+			"owed28": 3507,
+			"siteKept": 4639.540320686368,
+			"siteMarket": 2867.092609607731,
+			"siteGlut": 1463.2325181526805,
+			"loss": 1897.9291077549535
+		},
+		{
+			"key": "corz",
+			"name": "Core Scientific Finance I",
+			"site": "Five sites in Texas, Georgia, North Carolina and Oklahoma",
+			"dev": "Core Scientific",
+			"tenant": "CoreWeave",
+			"behind": "CoreWeave",
+			"mw": 588.5,
+			"size": 3300,
+			"coupon": 7.75,
+			"issue": 99.25,
+			"price": 93.441,
+			"matures": "2031-05-15",
+			"done": "2027-06-30",
+			"leaseEnd": "2038-09-30",
+			"signed": "2024-2025",
+			"status": "485 of 590 MW delivered and billed at 30 September 2026",
+			"behindNote": "CoreWeave's own promise; rent is paid into an account pledged to the notes",
+			"cashNote": "Estimate: lease payments expected at 30 September 2026 (Core Scientific Form 10-Q), plus the $1.8bn of leases not yet started, times the middle of its 80-85% margin on this contract",
+			"repayNote": "Core Scientific, Form 10-Q for September 2026, table of debt maturities",
+			"leaseNote": "12-year licences (7 years at Austin), two 5-year extensions; $100 a kW a month, rising 3.5% a year. Half of each payment is offset until building costs CoreWeave advanced are used up",
+			"estimated": true,
+			"dsra": 238,
+			"cash": [
+				322.6,
+				425.7,
+				630.3,
+				660.8,
+				684.8
+			],
+			"docs": [
+				{
+					"name": "Description of the sites",
+					"href": "https://www.sec.gov/Archives/edgar/data/1839341/000119312526165121/d149019dex992.htm"
+				},
+				{
+					"name": "Form 10-Q",
+					"href": "https://www.sec.gov/Archives/edgar/data/1839341/000183934126000030/core-20260930.htm"
+				},
+				{
+					"name": "Indenture",
+					"href": "https://www.sec.gov/Archives/edgar/data/1839341/000119312526208905/d47435dex41.htm"
+				}
+			],
+			"yieldMarket": 0.09671474771816045,
+			"treasury": 0.048592068890153474,
+			"tenantPay": 0,
+			"buildingPay": 0.014233922537628667,
+			"refiPay": 0,
+			"unexplained": 0.03388875629037831,
+			"own": 0.15029876751519333,
+			"cover": 2.275074351926057,
+			"sink": 0.3070000879751835,
+			"recovery": 1,
+			"recoveryAtPrice": 0.7367758803978997,
+			"chanceAtPrice": 0.26273110862413673,
+			"fail": 0.5418524061186869,
+			"i0": 0.16941539680549564,
+			"i1": 0.16941539680549564,
+			"coverage": 1.4385576764657424,
+			"due": 2591.9117043121146,
+			"value": 105.35794252432606,
+			"rent": 93.57122628150665,
+			"perMw": 5.607476635514018,
+			"owed28": 3300,
+			"siteKept": 4453.472583824895,
+			"siteMarket": 6489.553849054421,
+			"siteGlut": 3311.9705266648166,
+			"loss": 0
+		},
+		{
+			"key": "wulf",
+			"name": "WULF Compute",
+			"site": "Barker, New York",
+			"dev": "TeraWulf",
+			"tenant": "Fluidstack",
+			"behind": "Google",
+			"mw": 438,
+			"size": 3200,
+			"coupon": 7.75,
+			"issue": 100,
+			"price": 101.532,
+			"matures": "2030-10-15",
+			"done": "2027-03-31",
+			"leaseEnd": "2037-01-31",
+			"signed": "Aug 2025",
+			"status": "102 of 438 MW operating; the last building targeted for the first quarter of 2027",
+			"behindNote": "Google can pay the rent and take over the lease, or pay a termination fee ($3.2bn in all, falling over time), from the day each building is delivered",
+			"cashNote": "Estimate: TeraWulf's average of $700m a year for the campus over its 10-year leases, with rent growing 3% a year. A 60 MW lease to Core42 is included",
+			"repayNote": "TeraWulf, Form 10-Q for September 2026, table of debt maturities; the part of 2030 before maturity follows the indenture's schedule",
+			"leaseNote": "10-year leases, two 5-year extensions",
+			"estimated": true,
+			"dsra": 265,
+			"cash": [
+				560,
+				620,
+				638.6,
+				657.8,
+				677.5
+			],
+			"docs": [
+				{
+					"name": "Pricing",
+					"href": "https://www.sec.gov/Archives/edgar/data/1083301/000110465925100142/tm2528904d1_ex99-1.htm"
+				},
+				{
+					"name": "Third-quarter presentation",
+					"href": "https://www.sec.gov/Archives/edgar/data/1083301/000162828026071306/terawulfq32026investorpr.htm"
+				},
+				{
+					"name": "Form 10-Q",
+					"href": "https://www.sec.gov/Archives/edgar/data/1083301/000162828026071671/wulf-20260930.htm"
+				}
+			],
+			"yieldMarket": 0.07205806219194996,
+			"treasury": 0.04856029165294929,
+			"tenantPay": 0.0006406559964362243,
+			"buildingPay": 0.0037574353560246277,
+			"refiPay": 0,
+			"unexplained": 0.01909967918653982,
+			"own": 0.05332839237628282,
+			"cover": 2.594001767140023,
+			"sink": 0.3538863645379206,
+			"recovery": 0.9536511570923468,
+			"recoveryAtPrice": -0.507405252718901,
+			"chanceAtPrice": 0.12145701747012634,
+			"fail": 0.06316250890240849,
+			"i0": 0.06816666666666667,
+			"i1": 0.007880653960471376,
+			"coverage": 1.2809040542990193,
+			"due": 2139.8228610540727,
+			"value": 107.27372573212462,
+			"rent": 121.49923896499239,
+			"perMw": 7.30593607305936,
+			"owed28": 3023.360438056126,
+			"siteKept": 4186.325970169922,
+			"siteMarket": 4829.948319262256,
+			"siteGlut": 2464.9840113495156,
+			"loss": 0
+		},
+		{
+			"key": "cc1",
+			"name": "APLD ComputeCo",
+			"site": "Ellendale, North Dakota (two buildings)",
+			"dev": "Applied Digital",
+			"tenant": "CoreWeave",
+			"behind": "CoreWeave",
+			"mw": 250,
+			"size": 2350,
+			"coupon": 9.25,
+			"issue": 97,
+			"price": 102.226,
+			"matures": "2030-12-15",
+			"done": "2026-11-19",
+			"leaseEnd": "2041-04-30",
+			"signed": "May 2025",
+			"status": "Delivered; rent has started (Fitch, 19 November 2026)",
+			"behindNote": "CoreWeave moved the leases into a subsidiary in March 2026 and guarantees them",
+			"cashNote": "Estimate: $10.71bn of rent for the campus less $4.09bn for its third building, level over 15 years, times the company's 88% margin. The yearly growth of this rent is not public; level rent is the reading closest to Fitch's average coverage of 1.26x",
+			"repayNote": "Indenture: 7.75% of the original principal a year from the fourth payment date",
+			"leaseNote": "15-year leases, three 5-year extensions",
+			"estimated": true,
+			"dsra": 177,
+			"cash": [
+				389,
+				389,
+				389,
+				389,
+				389
+			],
+			"docs": [
+				{
+					"name": "Pricing",
+					"href": "https://www.sec.gov/Archives/edgar/data/1144879/000149315225022506/ex99-1.htm"
+				},
+				{
+					"name": "Indenture",
+					"href": "https://www.sec.gov/Archives/edgar/data/1144879/000149315225024479/ex4-1.htm"
+				},
+				{
+					"name": "Company presentation",
+					"href": "https://www.sec.gov/Archives/edgar/data/1144879/000114487926000069/apldpresentation11232026.htm"
+				}
+			],
+			"yieldMarket": 0.08503641412803067,
+			"treasury": 0.04856776636323084,
+			"tenantPay": 0.02257143501321924,
+			"buildingPay": 0,
+			"refiPay": 0,
+			"unexplained": 0.013897212751580595,
+			"own": 0.15029876751519333,
+			"cover": 1.9193716753426668,
+			"sink": 0.23643245081883257,
+			"recovery": 0.9110219816126275,
+			"recoveryAtPrice": 0.8203998557590261,
+			"chanceAtPrice": 0.09351650259636675,
+			"fail": 0.49078175527042645,
+			"i0": 0.16941539680549564,
+			"i1": 0.16941539680549564,
+			"coverage": 1.063475329388587,
+			"due": 1721.013278576318,
+			"value": 106.58220488397691,
+			"rent": 129.66666666666666,
+			"perMw": 9.4,
+			"owed28": 2263.2024640657087,
+			"siteKept": 2936.7518608184882,
+			"siteMarket": 2756.8198169305106,
+			"siteGlut": 1406.9543443775772,
+			"loss": 749.5958369070103
+		},
+		{
+			"key": "clsk",
+			"name": "CSDC Finance I",
+			"site": "Sandersville, Georgia",
+			"dev": "CleanSpark",
+			"tenant": "Meta",
+			"behind": "Meta",
+			"mw": 175,
+			"size": 2276,
+			"coupon": 7.875,
+			"issue": 98.5,
+			"price": 99.482,
+			"matures": "2031-10-01",
+			"done": "2028-03-31",
+			"leaseEnd": "2047-11-30",
+			"signed": "Jul 2026",
+			"status": "Under construction; first rent due 30 November 2027, completion in March 2028",
+			"behindNote": "Meta guarantees the rent of its subsidiary",
+			"cashNote": "CleanSpark, financial summary filed 17 September 2026; 2036-2039, not shown there, grow 3% a year",
+			"repayNote": "Indenture: from completion, whatever leaves cash at 1.275 times interest and repayments; the part-year 2028 from the financial summary, at the final coupon",
+			"leaseNote": "20-year lease, two 5-year extensions",
+			"estimated": false,
+			"dsra": 105,
+			"cash": [
+				5,
+				220,
+				254,
+				261,
+				269
+			],
+			"docs": [
+				{
+					"name": "Financial summary",
+					"href": "https://www.sec.gov/Archives/edgar/data/827876/000119312526393758/clsk-ex99_1.htm"
+				},
+				{
+					"name": "Pricing",
+					"href": "https://www.sec.gov/Archives/edgar/data/827876/000119312526395727/clsk-ex99_1.htm"
+				},
+				{
+					"name": "Indenture",
+					"href": "https://www.sec.gov/Archives/edgar/data/827876/000119312526402944/clsk-ex4_1.htm"
+				}
+			],
+			"yieldMarket": 0.08001100951990629,
+			"treasury": 0.04859189518358378,
+			"tenantPay": 0.0023766300911405086,
+			"buildingPay": 0.01008369838972425,
+			"refiPay": 0,
+			"unexplained": 0.018958785855457752,
+			"own": 0.05562188285102432,
+			"cover": 1.7155279011413038,
+			"sink": 0.14841470187100567,
+			"recovery": 0.8272088990850043,
+			"recoveryAtPrice": -0.8807746781117697,
+			"chanceAtPrice": 0.16237996984015504,
+			"fail": 0.13314362940002877,
+			"i0": 0.011703138085040532,
+			"i1": 0.011703138085040532,
+			"coverage": 1.2803953152829375,
+			"due": 2181.5313057075336,
+			"value": 107.1359310646685,
+			"rent": 120.95238095238095,
+			"perMw": 13.005714285714285,
+			"owed28": 2276,
+			"siteKept": 2720.0946486990065,
+			"siteMarket": 1929.7738718513574,
+			"siteGlut": 984.868041064304,
+			"loss": 0
+		},
+		{
+			"key": "cc2",
+			"name": "APLD ComputeCo 2",
+			"site": "Harwood, North Dakota",
+			"dev": "Applied Digital",
+			"tenant": "Oracle",
+			"behind": "Oracle",
+			"mw": 200,
+			"size": 2150,
+			"coupon": 6.75,
+			"issue": 98,
+			"price": 91.669,
+			"matures": "2031-03-15",
+			"done": "2027-03-01",
+			"leaseEnd": "2041-11-30",
+			"signed": "Oct 2025",
+			"status": "First capacity due in the second half of 2026, all of it early in 2027",
+			"behindNote": "Oracle's own promise",
+			"cashNote": "Applied Digital, financial summary filed 2 March 2026",
+			"repayNote": "Applied Digital, the same table; indenture: 4.25% a year, rising",
+			"leaseNote": "15-year leases, two 5-year extensions",
+			"estimated": false,
+			"dsra": 148,
+			"cash": [
+				204,
+				243,
+				249,
+				256,
+				262
+			],
+			"docs": [
+				{
+					"name": "Financial summary",
+					"href": "https://www.sec.gov/Archives/edgar/data/1144879/000149315226008549/ex99-1.htm"
+				},
+				{
+					"name": "Pricing",
+					"href": "https://www.sec.gov/Archives/edgar/data/1144879/000149315226008772/ex99-1.htm"
+				},
+				{
+					"name": "Indenture",
+					"href": "https://www.sec.gov/Archives/edgar/data/1144879/000149315226009538/ex4-1.htm"
+				}
+			],
+			"yieldMarket": 0.09345188976377655,
+			"treasury": 0.048583221199229885,
+			"tenantPay": 0.006558431567629501,
+			"buildingPay": 0.002109782509064553,
+			"refiPay": 0,
+			"unexplained": 0.03620045448785261,
+			"own": 0.0791313734815185,
+			"cover": 1.5434372436775134,
+			"sink": 0.15675715952100502,
+			"recovery": 0.8915448025263906,
+			"recoveryAtPrice": 0.17090399241011944,
+			"chanceAtPrice": 0.27233250261238584,
+			"fail": 0.20412190313269796,
+			"i0": 0.0508856224691975,
+			"i1": 0.0508856224691975,
+			"coverage": 1.0432378079436904,
+			"due": 1741.2087611225193,
+			"value": 103.5212512771208,
+			"rent": 103.75,
+			"perMw": 10.75,
+			"owed28": 2107.0787132101304,
+			"siteKept": 2114.3713580234094,
+			"siteMarket": 2205.455853544409,
+			"siteGlut": 1125.5634755020617,
+			"loss": 0
+		},
+		{
+			"key": "bp",
+			"name": "Black Pearl Compute",
+			"site": "Wink, Texas",
+			"dev": "Cipher Digital",
+			"tenant": "Amazon",
+			"behind": "Amazon",
+			"mw": 216,
+			"size": 2000,
+			"coupon": 6.125,
+			"issue": 100,
+			"price": 99.184,
+			"matures": "2031-02-15",
+			"done": "2027-03-31",
+			"leaseEnd": "2041-10-31",
+			"signed": "Nov 2025",
+			"status": "First capacity delivered in August 2026, two months early; the rest due by March 2027",
+			"behindNote": "Amazon.com guarantees the rent of its subsidiary",
+			"cashNote": "Cipher Digital, presentation filed 3 February 2026; 2036-2039, not shown there, grow 3% a year",
+			"repayNote": "Cipher Digital, the same table; indenture: 7% a year",
+			"leaseNote": "15-year lease, three 5-year extensions",
+			"estimated": false,
+			"dsra": 140,
+			"cash": [
+				283,
+				311,
+				320,
+				330,
+				340
+			],
+			"docs": [
+				{
+					"name": "Presentation",
+					"href": "https://www.sec.gov/Archives/edgar/data/1819989/000095010326001480/dp240991_ex9901.htm"
+				},
+				{
+					"name": "Indenture",
+					"href": "https://www.sec.gov/Archives/edgar/data/1819989/000095010326001966/dp241421_ex0401.htm"
+				}
+			],
+			"yieldMarket": 0.06378043736923787,
+			"treasury": 0.04857326200099167,
+			"tenantPay": 0.0007944744699168856,
+			"buildingPay": 0.00270052800331943,
+			"refiPay": 0,
+			"unexplained": 0.011712172895009886,
+			"own": 0.054474216179232766,
+			"cover": 2.558176002874506,
+			"sink": 0.28584852367619296,
+			"recovery": 0.9118535157331394,
+			"recoveryAtPrice": -0.27809632398528045,
+			"chanceAtPrice": 0.08885379564277557,
+			"fail": 0.057600043223580255,
+			"i0": 0.009790360298721287,
+			"i1": 0.009790360298721287,
+			"coverage": 1.3197440933718947,
+			"due": 1445.7357973990415,
+			"value": 103.00517283902057,
+			"rent": 123.4567901234568,
+			"perMw": 9.25925925925926,
+			"owed28": 1927.605749486653,
+			"siteKept": 2832.0673439181437,
+			"siteMarket": 2381.8923218279615,
+			"siteGlut": 1215.608553542227,
+			"loss": 0
+		},
+		{
+			"key": "barber",
+			"name": "Cipher Compute",
+			"site": "Barber Lake, Texas",
+			"dev": "Cipher Digital",
+			"tenant": "Fluidstack",
+			"behind": "Google",
+			"mw": 207,
+			"size": 1733,
+			"coupon": 7.125,
+			"issue": 100,
+			"price": 100.853,
+			"matures": "2030-11-15",
+			"done": "2027-03-31",
+			"leaseEnd": "2047-01-31",
+			"signed": "Sep 2025, extended Oct 2026",
+			"status": "Data halls due from the fourth quarter of 2026 to the first quarter of 2027",
+			"behindNote": "Google backs the rent once the building is delivered",
+			"cashNote": "Estimate: Cipher Digital's average of $411m a year over the 20-year lease, with rent growing 3% a year and the last data halls starting in the first quarter of 2027",
+			"repayNote": "Indenture schedule for $1.4bn, raised in proportion for the $333m of notes added in November 2025",
+			"leaseNote": "20-year lease after the extension of October 2026",
+			"estimated": true,
+			"dsra": 136,
+			"cash": [
+				290,
+				312,
+				321.4,
+				331.0,
+				340.9
+			],
+			"docs": [
+				{
+					"name": "Lease extension",
+					"href": "https://www.sec.gov/Archives/edgar/data/1819989/000119312526419743/d134900dex991.htm"
+				},
+				{
+					"name": "Business update",
+					"href": "https://www.sec.gov/Archives/edgar/data/1819989/000181998926000047/cipherdigital_businessup.htm"
+				},
+				{
+					"name": "Indenture",
+					"href": "https://www.sec.gov/Archives/edgar/data/1819989/000095010325014692/dp237330_0401.htm"
+				}
+			],
+			"yieldMarket": 0.06818230379581189,
+			"treasury": 0.04855711559914683,
+			"tenantPay": 0.0009701444948663894,
+			"buildingPay": 0.0033795538708289866,
+			"refiPay": 0,
+			"unexplained": 0.015275489830969685,
+			"own": 0.05332839237628282,
+			"cover": 4.089766531826313,
+			"sink": 0.3845283755335818,
+			"recovery": 0.9292715359618295,
+			"recoveryAtPrice": -0.23018176116922875,
+			"chanceAtPrice": 0.10084446291480156,
+			"fail": 0.06378891035639345,
+			"i0": 0.06816666666666667,
+			"i1": 0.007880653960471376,
+			"coverage": 1.2543008048657815,
+			"due": 1120.9649555099247,
+			"value": 105.4348533874724,
+			"rent": 129.38808373590982,
+			"perMw": 8.371980676328503,
+			"owed28": 1600.6632443531828,
+			"siteKept": 3455.6384911412033,
+			"siteMarket": 2282.6468084184626,
+			"siteGlut": 1164.958197144634,
+			"loss": 0
+		},
+		{
+			"key": "cc3",
+			"name": "APLD ComputeCo 3",
+			"site": "Ellendale, North Dakota (third building)",
+			"dev": "Applied Digital",
+			"tenant": "CoreWeave",
+			"behind": "CoreWeave",
+			"mw": 150,
+			"size": 1590,
+			"coupon": 7.0,
+			"issue": 100,
+			"price": 91.464,
+			"matures": "2031-06-15",
+			"done": "2027-06-30",
+			"leaseEnd": "2042-07-31",
+			"signed": "Aug 2025",
+			"status": "Under construction; first rent due 30 January 2027, all capacity in the first half of 2027",
+			"behindNote": "CoreWeave's own promise",
+			"cashNote": "Applied Digital, financial summary filed 9 June 2026",
+			"repayNote": "Applied Digital, the same table; indenture: 2.7% a year, rising",
+			"leaseNote": "15-year lease, three 5-year extensions",
+			"estimated": false,
+			"dsra": 81,
+			"cash": [
+				138,
+				199,
+				205,
+				211,
+				217
+			],
+			"docs": [
+				{
+					"name": "Financial summary",
+					"href": "https://www.sec.gov/Archives/edgar/data/1144879/000149315226027857/ex99-2.htm"
+				},
+				{
+					"name": "Pricing",
+					"href": "https://www.sec.gov/Archives/edgar/data/1144879/000149315226027979/ex99-1.htm"
+				},
+				{
+					"name": "Indenture",
+					"href": "https://www.sec.gov/Archives/edgar/data/1144879/000149315226028899/ex4-1.htm"
+				}
+			],
+			"yieldMarket": 0.09497457936714407,
+			"treasury": 0.04858795114949692,
+			"tenantPay": 0.019516195214714847,
+			"buildingPay": 0.005422433254527024,
+			"refiPay": 0,
+			"unexplained": 0.021447999748405278,
+			"own": 0.15029876751519333,
+			"cover": 1.5834287017122777,
+			"sink": 0.17678323136018637,
+			"recovery": 0.8888308138828961,
+			"recoveryAtPrice": 0.7334604905034522,
+			"chanceAtPrice": 0.18764193395987772,
+			"fail": 0.5483929094154949,
+			"i0": 0.16941539680549564,
+			"i1": 0.16941539680549564,
+			"coverage": 1.2567049808429118,
+			"due": 1357.1156741957561,
+			"value": 98.73168903630483,
+			"rent": 113.8888888888889,
+			"perMw": 10.6,
+			"owed28": 1569.0390143737166,
+			"siteKept": 1848.2758806440233,
+			"siteMarket": 1654.0918901583061,
+			"siteGlut": 844.1726066265463,
+			"loss": 686.0750380784975
+		},
+		{
+			"key": "cc4",
+			"name": "APLD ComputeCo 4",
+			"site": "Boyce, Louisiana",
+			"dev": "Applied Digital",
+			"tenant": "Meta",
+			"behind": "Meta",
+			"mw": 150,
+			"size": 1489,
+			"coupon": 8.5,
+			"issue": 95.607,
+			"price": 99.3,
+			"matures": "2031-12-15",
+			"done": "2027-09-30",
+			"leaseEnd": "2042-07-31",
+			"signed": "Apr 2026",
+			"status": "Under construction; first rent due 1 June 2027. About $1bn stays in escrow until the state regulator approves the power contract; without approval by 30 June 2027 the notes are repaid at about 96",
+			"behindNote": "The tenant is a subsidiary of Meta",
+			"cashNote": "Applied Digital, financial summary filed 7 December 2026",
+			"repayNote": "Applied Digital, the same table; indenture: 2.25% a year, rising",
+			"leaseNote": "15-year lease, three 5-year extensions",
+			"estimated": false,
+			"dsra": 78,
+			"cash": [
+				79,
+				186,
+				191,
+				196,
+				201
+			],
+			"docs": [
+				{
+					"name": "Financial summary",
+					"href": "https://www.sec.gov/Archives/edgar/data/1144879/000149315226055548/ex99-1.htm"
+				},
+				{
+					"name": "Pricing",
+					"href": "https://www.sec.gov/Archives/edgar/data/1144879/000149315226055870/ex99-1.htm"
+				},
+				{
+					"name": "Indenture",
+					"href": "https://www.sec.gov/Archives/edgar/data/1144879/000149315226056589/ex4-1.htm"
+				}
+			],
+			"yieldMarket": 0.08679839076042588,
+			"treasury": 0.04858765245933708,
+			"tenantPay": 0.0014988644185667654,
+			"buildingPay": 0.006865962270503042,
+			"refiPay": 0,
+			"unexplained": 0.029845911612018994,
+			"own": 0.05562188285102432,
+			"cover": 1.7582388461303373,
+			"sink": 0.17129573300513115,
+			"recovery": 0.8977441195928844,
+			"recoveryAtPrice": -1.7423296156025105,
+			"chanceAtPrice": 0.23631804732519948,
+			"fail": 0.10517916690371654,
+			"i0": 0.011703138085040532,
+			"i1": 0.011703138085040532,
+			"coverage": 1.1356204292764136,
+			"due": 1273.9691991786447,
+			"value": 111.46121348337684,
+			"rent": 106.1111111111111,
+			"perMw": 9.926666666666666,
+			"owed28": 1479.4722792607802,
+			"siteKept": 1691.1057279881943,
+			"siteMarket": 1654.0918901583061,
+			"siteGlut": 844.1726066265463,
+			"loss": 0
+		},
+		{
+			"key": "flash",
+			"name": "Flash Compute",
+			"site": "Abernathy, Texas",
+			"dev": "Fluidstack",
+			"tenant": "Fluidstack",
+			"behind": "Google",
+			"mw": 168,
+			"size": 1300,
+			"coupon": 7.25,
+			"issue": 100,
+			"price": 98.268,
+			"matures": "2030-12-31",
+			"done": "2027-02-28",
+			"leaseEnd": "2051-12-31",
+			"signed": "Oct 2025",
+			"status": "Due by the end of 2026; no filing confirms that rent has started",
+			"behindNote": "Google backs the rent once the building is delivered, for up to $1.3bn, falling over 10 years. Tenant and owner have been the same group since July 2026",
+			"cashNote": "TeraWulf and Fluidstack, presentation filed 18 December 2025, after land rent and the operating fee; then 3% growth a year",
+			"repayNote": "Indenture schedule, with rent from January 2027",
+			"leaseNote": "25-year lease that the tenant can cut to 20 or 15 years",
+			"estimated": false,
+			"dsra": 90,
+			"cash": [
+				180,
+				189,
+				195,
+				201,
+				207
+			],
+			"docs": [
+				{
+					"name": "Presentation",
+					"href": "https://www.sec.gov/Archives/edgar/data/1083301/000110465925122293/tm2533501d1_ex99d1.htm"
+				},
+				{
+					"name": "Indenture",
+					"href": "https://www.sec.gov/Archives/edgar/data/1083301/000110465925124839/tm2534384d1_ex4-1.htm"
+				}
+			],
+			"yieldMarket": 0.07772037009566096,
+			"treasury": 0.048556081474442375,
+			"tenantPay": 0.0007864275483486396,
+			"buildingPay": 0.002531676265613497,
+			"refiPay": 0,
+			"unexplained": 0.02584618480725645,
+			"own": 0.05332839237628282,
+			"cover": 3.5025014888000032,
+			"sink": 0.276127408389379,
+			"recovery": 0.9400383948943549,
+			"recoveryAtPrice": -1.3363417138474407,
+			"chanceAtPrice": 0.17659369133227396,
+			"fail": 0.0544652050434864,
+			"i0": 0.06816666666666667,
+			"i1": 0.007880653960471376,
+			"coverage": 1.1563744399737887,
+			"due": 944.0583162217658,
+			"value": 106.47523294048808,
+			"rent": 95.23809523809524,
+			"perMw": 7.738095238095238,
+			"owed28": 1214.7926078028747,
+			"siteKept": 2371.06035484642,
+			"siteMarket": 1852.582916977303,
+			"siteGlut": 945.473319421732,
+			"loss": 0
+		},
+		{
+			"key": "sting",
+			"name": "Stingray Compute",
+			"site": "Andrews, Texas",
+			"dev": "Cipher Digital",
+			"tenant": "Amazon",
+			"behind": "Amazon",
+			"mw": 70,
+			"size": 810,
+			"coupon": 6.0,
+			"issue": 100,
+			"price": 96.281,
+			"matures": "2031-06-15",
+			"done": "2027-05-01",
+			"leaseEnd": "2042-04-30",
+			"signed": "2026",
+			"status": "Under construction; rent due from 1 April 2027",
+			"behindNote": "Amazon.com guarantees the rent of its subsidiary",
+			"cashNote": "Cipher Digital, presentation filed 8 June 2026",
+			"repayNote": "Cipher Digital, the same table",
+			"leaseNote": "15-year lease, three 5-year extensions",
+			"estimated": false,
+			"dsra": 45,
+			"cash": [
+				74,
+				112,
+				116,
+				119,
+				123
+			],
+			"docs": [
+				{
+					"name": "Presentation",
+					"href": "https://www.sec.gov/Archives/edgar/data/1819989/000095010326008635/dp248110_ex9901.htm"
+				},
+				{
+					"name": "Indenture",
+					"href": "https://www.sec.gov/Archives/edgar/data/1819989/000095010326008994/dp248453_ex0401.htm"
+				}
+			],
+			"yieldMarket": 0.07077981329892201,
+			"treasury": 0.0485828849095754,
+			"tenantPay": 0.001228951150035789,
+			"buildingPay": 0.0030962957634560052,
+			"refiPay": 0,
+			"unexplained": 0.017871681475854814,
+			"own": 0.054474216179232766,
+			"cover": 2.2071545680687294,
+			"sink": 0.2391747911296611,
+			"recovery": 0.8696184959592443,
+			"recoveryAtPrice": -0.9305289713285019,
+			"chanceAtPrice": 0.14708446904859207,
+			"fail": 0.06604553297475158,
+			"i0": 0.009790360298721287,
+			"i1": 0.009790360298721287,
+			"coverage": 1.2373333333333334,
+			"due": 601.088295687885,
+			"value": 102.53762381314522,
+			"rent": 138.0952380952381,
+			"perMw": 11.571428571428571,
+			"owed28": 784.2751540041068,
+			"siteKept": 1041.6511154268667,
+			"siteMarket": 771.9095487405431,
+			"siteGlut": 393.94721642572165,
+			"loss": 0
+		}
+	],
+	"assumptions": {
+		"wA": 0.5,
+		"wB": 0.25,
+		"wC": 0.25,
+		"dA": 6,
+		"dB": 18,
+		"dC": 30,
+		"cut": 0.6,
+		"fit": 1,
+		"new": 15,
+		"g": 0.03,
+		"k": 0.0888,
+		"cost": 0.05,
+		"Rb": 0.6,
+		"ib": 0.06816666666666667,
+		"t10": 0.0502,
+		"bb": 0.0217,
+		"b": 0.0409,
+		"sig": 0.25,
+		"res": 0.5
+	},
+	"market": 118.47310405643739,
+	"credit": {
+		"CoreWeave": {
+			"yield_": 0.15029876751519333,
+			"spread": 0.10164923808329739
+		},
+		"Oracle": {
+			"yield_": 0.0791313734815185,
+			"spread": 0.0305313734815185
+		},
+		"Meta": {
+			"yield_": 0.05562188285102432,
+			"spread": 0.007021882851024319
+		},
+		"Amazon": {
+			"yield_": 0.054474216179232766,
+			"spread": 0.005874216179232772
+		},
+		"Google": {
+			"yield_": 0.05332839237628282,
+			"spread": 0.004728392376282825
+		}
+	},
+	"index": {
+		"BB": 2.17,
+		"B": 4.09
+	},
+	"flex": [
+		{
+			"label": "Chance a failed tenant's lease is kept: 25% or 75%, from 50%",
+			"coreweave": [
+				0.021190408001292654,
+				0.032234873667078695
+			],
+			"strong": [
+				0.02341444471144271,
+				0.024870083776413494
+			]
+		},
+		{
+			"label": "Market rent: a quarter lower or higher",
+			"coreweave": [
+				0.017528049091962882,
+				0.03147784045825937
+			],
+			"strong": [
+				0.023023785954560082,
+				0.024815713464210715
+			]
+		},
+		{
+			"label": "Rent in a glut: 40% or 80% of the market rent, from 60%",
+			"coreweave": [
+				0.019376926000776274,
+				0.031446213144553994
+			],
+			"strong": [
+				0.023288722334394607,
+				0.024865600731945096
+			]
+		},
+		{
+			"label": "Time to re-let: half as long again, or half",
+			"coreweave": [
+				0.02431937936536616,
+				0.02886983900259489
+			],
+			"strong": [
+				0.023836270605260612,
+				0.024457996399324392
+			]
+		},
+		{
+			"label": "Yield a buyer of the site wants: 2 points higher or lower",
+			"coreweave": [
+				0.021997771531471887,
+				0.03067236060420008
+			],
+			"strong": [
+				0.023402383445567512,
+				0.024705843195317625
+			]
+		},
+		{
+			"label": "Chance a site is never finished: twice or half",
+			"coreweave": [
+				0.022618159949958725,
+				0.028957212244086337
+			],
+			"strong": [
+				0.01951756703264178,
+				0.02650457151037111
+			]
+		},
+		{
+			"label": "Recovered from an unfinished site: 40% or 80%, from 60%",
+			"coreweave": [
+				0.024897202292234574,
+				0.02870184802790382
+			],
+			"strong": [
+				0.022311819582268737,
+				0.02595405846175434
+			]
+		},
+		{
+			"label": "Uncertainty of yields at maturity: 40% or 10%, from 25%",
+			"coreweave": [
+				0.026812171495580347,
+				0.026812171495580347
+			],
+			"strong": [
+				0.02414435060265048,
+				0.02414435060265048
+			]
+		}
+	],
+	"base": {
+		"coreweave": 0.026812171495580205,
+		"strong": 0.024144350602650442
+	},
+	"allWorse": {
+		"coreweave": -0.023021089019645197,
+		"strong": 0.010869417381250947
+	},
+	"mean": {
+		"yieldMarket": 0.0870102001298925,
+		"treasury": 0.048578590858235654,
+		"tenantPay": 0.007292900517261251,
+		"buildingPay": 0.006173490184689841,
+		"refiPay": 0.0,
+		"unexplained": 0.024965218569705752
+	},
+	"stress": {
+		"owed": 30302.48966461328,
+		"loss": 6164.682952777909
+	},
+	"wall": [
+		5925.859411362082,
+		7737.0602327173165,
+		11628.3252824358
+	],
+	"support": [
+		{
+			"year": 2026,
+			"owed": 5250,
+			"cover": 0
+		},
+		{
+			"year": 2027,
+			"owed": 5250,
+			"cover": 1802
+		},
+		{
+			"year": 2028,
+			"owed": 5141,
+			"cover": 5141
+		},
+		{
+			"year": 2029,
+			"owed": 5029,
+			"cover": 5029
+		},
+		{
+			"year": 2030,
+			"owed": 4891,
+			"cover": 4891
+		},
+		{
+			"year": 2031,
+			"owed": 4726,
+			"cover": 4726
+		}
+	],
+	"also": [
+		{
+			"name": "Edged Compute",
+			"size": 1300,
+			"coupon": 7.5,
+			"price": 84.826,
+			"note": "Aurora, Illinois and Atlanta, Georgia; leased to CoreWeave (72 MW) and Alibaba Cloud (42 MW). The issuer is private and its contract is not public, so the notes are priced here but not valued"
+		}
+	]
+}

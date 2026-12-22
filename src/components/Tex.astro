@@ -1,0 +1,10 @@
+---
+// LaTeX as MathML, set when the site is built. `lines` is the same formula broken over lines, for narrow screens.
+import { tex } from "../lib/math";
+const { t, lines } = Astro.props as { t: string; lines?: string[] };
+---
+
+<div class="formula">
+	<span class:list={{ "formula-wide": lines }} set:html={tex(t, true)} />
+	{lines && <span class="formula-narrow">{lines.map((l) => <span set:html={tex(String.raw`\displaystyle ${l}`)} />)}</span>}
+</div>

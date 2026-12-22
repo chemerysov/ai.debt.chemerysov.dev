@@ -1,0 +1,117 @@
+"""What the filings, the fund files and the rate tables say, with sources. Money in $m, rates in %."""
+import datetime as dt
+D = dt.date
+VAL = D(2026, 12, 21)
+SEC = 'https://www.sec.gov/Archives/edgar/data/'
+FUND = 'State Street, daily holdings of its bond funds, 21 December 2026 (market value divided by par value)'
+
+PAR = [(0.5, 4.65), (1, 4.76), (2, 4.86), (3, 4.86), (5, 4.86), (7, 4.93), (10, 5.02)]
+PAR_SRC = 'US Department of the Treasury, daily par yield curve rates, 21 December 2026'
+INDEX = {'BB': 2.17, 'B': 4.09}
+B_YIELD = 8.88
+INDEX_SRC = 'ICE BofA US High Yield index option-adjusted spreads by rating, 18 December 2026, from FRED (Federal Reserve Bank of St. Louis)'
+
+CREDIT = {
+    'CoreWeave': [(9.25, D(2030, 6, 1), 86.769), (9.0, D(2031, 2, 1), 81.443), (9.75, D(2031, 10, 1), 81.266), (9.625, D(2032, 7, 15), 79.407)],
+    'Oracle': [(4.45, D(2030, 9, 26), 88.983), (4.95, D(2031, 2, 4), 89.702), (2.875, D(2031, 3, 25), 81.894), (7.45, D(2031, 11, 4), 98.310)],
+    'Meta': [(4.2, D(2030, 11, 15), 95.572), (4.55, D(2031, 5, 15), 96.061), (4.55, D(2031, 8, 15), 96.301), (5.85, D(2031, 11, 15), 100.445)],
+    'Amazon': [(4.1, D(2030, 11, 20), 95.618), (4.25, D(2031, 3, 13), 95.392), (4.8, D(2031, 7, 9), 97.203)],
+    'Google': [(4.1, D(2030, 11, 15), 95.814), (4.1, D(2031, 2, 15), 95.491), (4.875, D(2031, 8, 15), 97.960)]}
+
+def ys(y0, vals): return {y0 + i: v for i, v in enumerate(vals)}
+def grow(d, last, g):
+    y = max(d)
+    while y < last: d[y + 1] = round(d[y] * (1 + g), 1); y += 1
+    return d
+
+B = []
+def bond(**k): B.append(k)
+
+# cash: cash available for debt service by calendar year. repay: scheduled repayments. est: True where no company forecast is public.
+bond(key='raylan', name='Raylan Finance', site='Hawesville, Kentucky', dev='TeraWulf', tenant='Anthropic', behind='Google', early='BB', mw=401,
+     size=5250, coupon=10.25, issue=97.5, mat=D(2031, 12, 28), accr=D(2026, 12, 28), price=97.5, done=D(2028, 6, 30), lease=D(2048, 3, 31), dsra=275,
+     cash=grow(ys(2027, [33, 515, 613, 630, 647]), 2047, .03), repay=ys(2028, [42, 33, 56, 81]), rent=731, noi=613, nyr=2029, signed='Jul 2026', est=False,
+     pricenote='issue price, set on 16 December 2026; the notes close on 28 December 2026 and are in no fund yet',
+     status='Under construction; buildings due from the fourth quarter of 2027 to the second quarter of 2028',
+     behindnote="Google backs the rent of each building only once its last data hall is delivered. Until then the lease rests on Anthropic, which has no rating of its own; the BB index stands in for it",
+     cashnote='TeraWulf, financial summary filed 14 December 2026, to 2031; then 3% growth a year, the growth of rent in that table. Offers to buy notes back early are left out',
+     repaynote='TeraWulf, the same table, mandatory repayments', leasenote='20-year leases, two 5-year extensions',
+     src=[('Pricing', '1083301/000162828026079803/tectonic-exx991pressreleas.htm'), ('Financial summary', '1083301/000162828026078720/wulf_consolidatedfinanci.htm'), ('Google credit support', '1083301/000162828026069810/wulf-20261104.htm')])
+bond(key='helios', name='Galaxy Helios II', site='Dickens County, Texas', dev='Galaxy Digital', tenant='CoreWeave', behind='CoreWeave', early='CoreWeave', mw=260,
+     size=3507, coupon=9.875, issue=99.5, mat=D(2031, 8, 1), accr=D(2026, 7, 28), price=88.709, done=D(2028, 3, 31), lease=D(2043, 1, 31), dsra=219,
+     cash=ys(2027, [120, 424, 516, 531, 547, 564, 580, 598, 616, 634, 653, 673, 693, 714, 735, 757, 64]), repay=ys(2028, [12, 140, 140, 140]), rent=565, noi=516, nyr=2029, signed='2025', est=False,
+     status='Under construction; first rent targeted for the second quarter of 2027', behindnote="CoreWeave's own promise",
+     cashnote='Galaxy Digital, investor presentation filed 22 July 2026', repaynote='Indenture: 4% of the original principal a year; the first part-year from the same presentation', leasenote='15-year lease, two 5-year extensions',
+     src=[('Presentation', '1859392/000185939226000068/launch8-kexhibit99172226.htm'), ('Indenture', '1859392/000185939226000079/closing8-kxex41indenture.htm')])
+bond(key='corz', name='Core Scientific Finance I', site='Five sites in Texas, Georgia, North Carolina and Oklahoma', dev='Core Scientific', tenant='CoreWeave', behind='CoreWeave', early='CoreWeave', mw=588.5,
+     size=3300, coupon=7.75, issue=99.25, mat=D(2031, 5, 15), accr=D(2026, 11, 15), price=93.441, done=D(2027, 6, 30), lease=D(2038, 9, 30), dsra=238,
+     cash={y: round(v * .825, 1) for y, v in ys(2027, [391, 516, 764, 801, 830, 859, 889, 920, 952, 986, 900, 389]).items()}, repay=ys(2029, [189.75, 379.5, 379.5]), rent=801, noi=660.8, nyr=2030, signed='2024-2025', est=True,
+     status='485 of 590 MW delivered and billed at 30 September 2026', behindnote="CoreWeave's own promise; rent is paid into an account pledged to the notes",
+     cashnote='Estimate: lease payments expected at 30 September 2026 (Core Scientific Form 10-Q), plus the $1.8bn of leases not yet started, times the middle of its 80-85% margin on this contract',
+     repaynote='Core Scientific, Form 10-Q for September 2026, table of debt maturities', leasenote='12-year licences (7 years at Austin), two 5-year extensions; $100 a kW a month, rising 3.5% a year. Half of each payment is offset until building costs CoreWeave advanced are used up',
+     src=[('Description of the sites', '1839341/000119312526165121/d149019dex992.htm'), ('Form 10-Q', '1839341/000183934126000030/core-20260930.htm'), ('Indenture', '1839341/000119312526208905/d47435dex41.htm')])
+bond(key='wulf', name='WULF Compute', site='Barker, New York', dev='TeraWulf', tenant='Fluidstack', behind='Google', early='B', mw=438,
+     size=3200, coupon=7.75, issue=100, mat=D(2030, 10, 15), accr=D(2026, 10, 15), price=101.532, done=D(2027, 3, 31), lease=D(2037, 1, 31), dsra=265,
+     cash=grow(ys(2027, [560, 620]), 2036, .03), repay=ys(2027, [224.8, 296.7, 302.7, 300.0]), rent=None, noi=638.6, nyr=2029, signed='Aug 2025', est=True,
+     status='102 of 438 MW operating; the last building targeted for the first quarter of 2027', behindnote='Google can pay the rent and take over the lease, or pay a termination fee ($3.2bn in all, falling over time), from the day each building is delivered',
+     cashnote="Estimate: TeraWulf's average of $700m a year for the campus over its 10-year leases, with rent growing 3% a year. A 60 MW lease to Core42 is included",
+     repaynote="TeraWulf, Form 10-Q for September 2026, table of debt maturities; the part of 2030 before maturity follows the indenture's schedule", leasenote='10-year leases, two 5-year extensions',
+     src=[('Pricing', '1083301/000110465925100142/tm2528904d1_ex99-1.htm'), ('Third-quarter presentation', '1083301/000162828026071306/terawulfq32026investorpr.htm'), ('Form 10-Q', '1083301/000162828026071671/wulf-20260930.htm')])
+bond(key='cc1', name='APLD ComputeCo', site='Ellendale, North Dakota (two buildings)', dev='Applied Digital', tenant='CoreWeave', behind='CoreWeave', early='CoreWeave', mw=250,
+     size=2350, coupon=9.25, issue=97, mat=D(2030, 12, 15), accr=D(2026, 12, 15), price=102.226, done=D(2026, 11, 19), lease=D(2041, 4, 30), dsra=177,
+     cash={y: 389 for y in range(2027, 2041)}, repay=ys(2027, [91.1, 182.1, 182.1, 182.1]), rent=441.6, noi=389, nyr=2029, signed='May 2025', est=True,
+     status='Delivered; rent has started (Fitch, 19 November 2026)', behindnote='CoreWeave moved the leases into a subsidiary in March 2026 and guarantees them',
+     cashnote="Estimate: $10.71bn of rent for the campus less $4.09bn for its third building, level over 15 years, times the company's 88% margin. The yearly growth of this rent is not public; level rent is the reading closest to Fitch's average coverage of 1.26x",
+     repaynote='Indenture: 7.75% of the original principal a year from the fourth payment date', leasenote='15-year leases, three 5-year extensions',
+     src=[('Pricing', '1144879/000149315225022506/ex99-1.htm'), ('Indenture', '1144879/000149315225024479/ex4-1.htm'), ('Company presentation', '1144879/000114487926000069/apldpresentation11232026.htm')])
+bond(key='clsk', name='CSDC Finance I', site='Sandersville, Georgia', dev='CleanSpark', tenant='Meta', behind='Meta', early='Meta', mw=175,
+     size=2276, coupon=7.875, issue=98.5, mat=D(2031, 10, 1), accr=D(2026, 9, 25), price=99.482, done=D(2028, 3, 31), lease=D(2047, 11, 30), dsra=105,
+     cash=ys(2027, [5, 220, 254, 261, 269, 277, 286, 294, 303, 312, 321, 331, 341, 351, 362, 373, 384, 395, 407, 419, 395]), repay={2028: 17, 2029: 'rule', 2030: 'rule', 2031: 'rule'}, cover=1.275, rent=254, noi=254, nyr=2029, signed='Jul 2026', est=False,
+     status='Under construction; first rent due 30 November 2027, completion in March 2028', behindnote='Meta guarantees the rent of its subsidiary',
+     cashnote='CleanSpark, financial summary filed 17 September 2026; 2036-2039, not shown there, grow 3% a year', repaynote='Indenture: from completion, whatever leaves cash at 1.275 times interest and repayments; the part-year 2028 from the financial summary, at the final coupon', leasenote='20-year lease, two 5-year extensions',
+     src=[('Financial summary', '827876/000119312526393758/clsk-ex99_1.htm'), ('Pricing', '827876/000119312526395727/clsk-ex99_1.htm'), ('Indenture', '827876/000119312526402944/clsk-ex4_1.htm')])
+bond(key='cc2', name='APLD ComputeCo 2', site='Harwood, North Dakota', dev='Applied Digital', tenant='Oracle', behind='Oracle', early='Oracle', mw=200,
+     size=2150, coupon=6.75, issue=98, mat=D(2031, 3, 15), accr=D(2026, 9, 15), price=91.669, done=D(2027, 3, 1), lease=D(2041, 11, 30), dsra=148,
+     cash=ys(2027, [204, 243, 249, 256, 262, 269, 275, 282, 264, 268, 275, 305, 319, 327, 251]), repay=ys(2027, [61, 99, 108, 116, 124]), rent=281, noi=249, nyr=2029, signed='Oct 2025', est=False,
+     status='First capacity due in the second half of 2026, all of it early in 2027', behindnote="Oracle's own promise",
+     cashnote='Applied Digital, financial summary filed 2 March 2026', repaynote='Applied Digital, the same table; indenture: 4.25% a year, rising', leasenote='15-year leases, two 5-year extensions',
+     src=[('Financial summary', '1144879/000149315226008549/ex99-1.htm'), ('Pricing', '1144879/000149315226008772/ex99-1.htm'), ('Indenture', '1144879/000149315226009538/ex4-1.htm')])
+bond(key='bp', name='Black Pearl Compute', site='Wink, Texas', dev='Cipher Digital', tenant='Amazon', behind='Amazon', early='Amazon', mw=216,
+     size=2000, coupon=6.125, issue=100, mat=D(2031, 2, 15), accr=D(2026, 8, 15), price=99.184, done=D(2027, 3, 31), lease=D(2041, 10, 31), dsra=140,
+     cash=ys(2027, [283, 311, 320, 330, 340, 350, 358, 371, 382, 393, 405, 417, 430, 443, 340]), repay=ys(2027, [117, 140, 140, 140, 140]), rent=319, noi=320, nyr=2029, signed='Nov 2025', est=False,
+     status='First capacity delivered in August 2026, two months early; the rest due by March 2027', behindnote='Amazon.com guarantees the rent of its subsidiary',
+     cashnote='Cipher Digital, presentation filed 3 February 2026; 2036-2039, not shown there, grow 3% a year', repaynote='Cipher Digital, the same table; indenture: 7% a year', leasenote='15-year lease, three 5-year extensions',
+     src=[('Presentation', '1819989/000095010326001480/dp240991_ex9901.htm'), ('Indenture', '1819989/000095010326001966/dp241421_ex0401.htm')])
+bond(key='barber', name='Cipher Compute', site='Barber Lake, Texas', dev='Cipher Digital', tenant='Fluidstack', behind='Google', early='B', mw=207,
+     size=1733, coupon=7.125, issue=100, mat=D(2030, 11, 15), accr=D(2026, 11, 15), price=100.853, done=D(2027, 3, 31), lease=D(2047, 1, 31), dsra=136,
+     cash=grow(ys(2027, [290, 312]), 2046, .03), repay=ys(2027, [152.0, 155.7, 160.4, 165.2]), rent=None, noi=321.4, nyr=2029, signed='Sep 2025, extended Oct 2026', est=True,
+     status='Data halls due from the fourth quarter of 2026 to the first quarter of 2027', behindnote='Google backs the rent once the building is delivered',
+     cashnote="Estimate: Cipher Digital's average of $411m a year over the 20-year lease, with rent growing 3% a year and the last data halls starting in the first quarter of 2027",
+     repaynote='Indenture schedule for $1.4bn, raised in proportion for the $333m of notes added in November 2025', leasenote='20-year lease after the extension of October 2026',
+     src=[('Lease extension', '1819989/000119312526419743/d134900dex991.htm'), ('Business update', '1819989/000181998926000047/cipherdigital_businessup.htm'), ('Indenture', '1819989/000095010325014692/dp237330_0401.htm')])
+bond(key='cc3', name='APLD ComputeCo 3', site='Ellendale, North Dakota (third building)', dev='Applied Digital', tenant='CoreWeave', behind='CoreWeave', early='CoreWeave', mw=150,
+     size=1590, coupon=7.0, issue=100, mat=D(2031, 6, 15), accr=D(2026, 12, 15), price=91.464, done=D(2027, 6, 30), lease=D(2042, 7, 31), dsra=81,
+     cash=ys(2027, [138, 199, 205, 211, 217, 224, 219, 226, 233, 252, 259, 267, 275, 283, 292, 149]), repay=ys(2027, [22, 51, 59, 67, 75]), rent=227, noi=205, nyr=2029, signed='Aug 2025', est=False,
+     status='Under construction; first rent due 30 January 2027, all capacity in the first half of 2027', behindnote="CoreWeave's own promise",
+     cashnote='Applied Digital, financial summary filed 9 June 2026', repaynote='Applied Digital, the same table; indenture: 2.7% a year, rising', leasenote='15-year lease, three 5-year extensions',
+     src=[('Financial summary', '1144879/000149315226027857/ex99-2.htm'), ('Pricing', '1144879/000149315226027979/ex99-1.htm'), ('Indenture', '1144879/000149315226028899/ex4-1.htm')])
+bond(key='cc4', name='APLD ComputeCo 4', site='Boyce, Louisiana', dev='Applied Digital', tenant='Meta', behind='Meta', early='Meta', mw=150,
+     size=1489, coupon=8.5, issue=95.607, mat=D(2031, 12, 15), accr=D(2026, 12, 11), price=99.300, done=D(2027, 9, 30), lease=D(2042, 7, 31), dsra=78,
+     cash=ys(2027, [79, 186, 191, 196, 201, 207, 212, 218, 214, 208, 215, 229, 249, 256, 262, 158]), repay=ys(2027, [10, 41, 48, 56, 63]), rent=215, noi=191, nyr=2029, signed='Apr 2026', est=False,
+     status='Under construction; first rent due 1 June 2027. About $1bn stays in escrow until the state regulator approves the power contract; without approval by 30 June 2027 the notes are repaid at about 96', behindnote='The tenant is a subsidiary of Meta',
+     cashnote='Applied Digital, financial summary filed 7 December 2026', repaynote='Applied Digital, the same table; indenture: 2.25% a year, rising', leasenote='15-year lease, three 5-year extensions',
+     src=[('Financial summary', '1144879/000149315226055548/ex99-1.htm'), ('Pricing', '1144879/000149315226055870/ex99-1.htm'), ('Indenture', '1144879/000149315226056589/ex4-1.htm')])
+bond(key='flash', name='Flash Compute', site='Abernathy, Texas', dev='Fluidstack', tenant='Fluidstack', behind='Google', early='B', mw=168,
+     size=1300, coupon=7.25, issue=100, mat=D(2030, 12, 31), accr=D(2026, 6, 30), price=98.268, done=D(2027, 2, 28), lease=D(2051, 12, 31), dsra=90,
+     cash=grow(ys(2027, [180, 189, 195, 201, 207]), 2051, .03), repay=ys(2027, [85.5, 87.6, 90.2, 92.9]), rent=272, noi=192, nyr=2029, signed='Oct 2025', est=False,
+     status='Due by the end of 2026; no filing confirms that rent has started', behindnote='Google backs the rent once the building is delivered, for up to $1.3bn, falling over 10 years. Tenant and owner have been the same group since July 2026',
+     cashnote='TeraWulf and Fluidstack, presentation filed 18 December 2025, after land rent and the operating fee; then 3% growth a year', repaynote='Indenture schedule, with rent from January 2027', leasenote='25-year lease that the tenant can cut to 20 or 15 years',
+     src=[('Presentation', '1083301/000110465925122293/tm2533501d1_ex99d1.htm'), ('Indenture', '1083301/000110465925124839/tm2534384d1_ex4-1.htm')])
+bond(key='sting', name='Stingray Compute', site='Andrews, Texas', dev='Cipher Digital', tenant='Amazon', behind='Amazon', early='Amazon', mw=70,
+     size=810, coupon=6.0, issue=100, mat=D(2031, 6, 15), accr=D(2026, 12, 15), price=96.281, done=D(2027, 5, 1), lease=D(2042, 4, 30), dsra=45,
+     cash=ys(2027, [74, 112, 116, 119, 123, 126, 130, 134, 138, 142, 146, 151, 155, 160, 165, 41]), repay=ys(2027, [27, 45, 51, 57, 64]), rent=115, noi=116, nyr=2029, signed='2026', est=False,
+     status='Under construction; rent due from 1 April 2027', behindnote='Amazon.com guarantees the rent of its subsidiary',
+     cashnote='Cipher Digital, presentation filed 8 June 2026', repaynote='Cipher Digital, the same table', leasenote='15-year lease, three 5-year extensions',
+     src=[('Presentation', '1819989/000095010326008635/dp248110_ex9901.htm'), ('Indenture', '1819989/000095010326008994/dp248453_ex0401.htm')])
+
+ALSO = [dict(name='Edged Compute', size=1300, coupon=7.5, mat=D(2031, 4, 30), price=84.826, note='Aurora, Illinois and Atlanta, Georgia; leased to CoreWeave (72 MW) and Alibaba Cloud (42 MW). The issuer is private and its contract is not public, so the notes are priced here but not valued')]

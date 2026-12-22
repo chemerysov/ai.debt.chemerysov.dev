@@ -1,0 +1,9 @@
+---
+import Site from "../layouts/Site.astro";
+import { pages } from "../lib/pages";
+---
+
+<Site title="Page not found: AI data center debt" description="This page does not exist." noindex>
+	<section class="page-head"><h1>No page here</h1><p>The address may be mistyped, or the page may have moved.</p></section>
+	<section class="sec"><h2>Pages</h2><div class="body"><ul class="contents">{pages.map((p) => <li><a href={p.href}>{p.title}</a></li>)}</ul></div></section>
+</Site>
