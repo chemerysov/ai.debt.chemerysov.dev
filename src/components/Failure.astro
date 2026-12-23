@@ -1,35 +1,35 @@
 ---
-// If one company stopped paying in late 2027: what the loans on its rent would lose. Without scripts it shows CoreWeave in a glut.
+// If one company stopped paying at the end of 2027: what the loans on its rent would lose. Without scripts it shows CoreWeave with every site re-let in a glut.
 import { inOrder, backers, assumptions, mn, bn } from "../lib/data";
 const full = 5500;
 const w = (x: number) => `${(x / full) * 100}%`;
-const loss = (n: (typeof inOrder)[number]) => (n.behind === "CoreWeave" ? Math.max(0, n.owed28 - (n.siteGlut * (1 - assumptions.cost) + n.dsra)) : 0);
+const loss = (n: (typeof inOrder)[number]) => (n.behind === "CoreWeave" ? n.owed * (1 - n.backHarsh) : 0);
 const hit = inOrder.filter((n) => n.behind === "CoreWeave");
 ---
 
-<figure class="fig wide failure" data-failure data-cost={assumptions.cost} data-full={full}>
-	<h3>If one company stopped paying in late 2027</h3>
+<figure class="fig wide failure" data-failure data-full={full}>
+	<h3>If one company stopped paying at the end of 2027</h3>
 	<form>
 		<fieldset>
-			<legend>Who stops paying</legend>
+			<legend>Who stops paying, with any tenant it backs</legend>
 			{backers.map((b) => <label><input type="radio" name="company" value={b} checked={b === "CoreWeave"} /><span>{b}</span></label>)}
 		</fieldset>
 		<fieldset>
-			<legend>The market for empty sites</legend>
-			<label><input type="radio" name="market" value="glut" checked /><span>A glut</span></label>
-			<label><input type="radio" name="market" value="market" /><span>As in 2026</span></label>
+			<legend>What happens to the sites</legend>
+			<label><input type="radio" name="market" value="harsh" checked /><span>All re-let in a glut</span></label>
+			<label><input type="radio" name="market" value="mix" /><span>The mix of endings</span></label>
 		</fieldset>
 	</form>
-	<p class="total"><output>{bn(hit.reduce((s, n) => s + loss(n), 0))} lost on {bn(hit.reduce((s, n) => s + n.owed28, 0))} owed</output></p>
+	<p class="total"><output>{bn(hit.reduce((s, n) => s + loss(n), 0))} lost on {bn(hit.reduce((s, n) => s + n.owed, 0))} owed</output></p>
 	<ul class="key" aria-label="Parts"><li><i class="box c-bare" />owed by then</li><li><i class="box c-lost" />lost</li></ul>
 	<div class="rows">
 		{inOrder.map((n) => (
-			<div class:list={["row", { "is-hit": n.behind === "CoreWeave" }]} data-behind={n.behind} data-owed={n.owed28} data-glut={n.siteGlut} data-market={n.siteMarket} data-reserve={n.dsra}>
+			<div class:list={["row", { "is-hit": n.behind === "CoreWeave" }]} data-behind={n.behind} data-owed={n.owed} data-harsh={n.backHarsh} data-mix={n.backMix}>
 				<span class="name">{n.name}</span>
-				<svg height="24" width="100%" aria-hidden="true"><rect class="bar c-bare" x="0" width={w(n.owed28)} y="5" height="14" /><rect class="bar loss c-lost" x="0" width={w(loss(n))} y="5" height="14" /></svg>
+				<svg height="24" width="100%" aria-hidden="true"><rect class="bar c-bare" x="0" width={w(n.owed)} y="5" height="14" /><rect class="bar loss c-lost" x="0" width={w(loss(n))} y="5" height="14" /></svg>
 				<span class="figure">{n.behind === "CoreWeave" ? (loss(n) > 0.5 ? mn(loss(n)) : "none") : "pays"}</span>
 			</div>
 		))}
 	</div>
-	<figcaption>A site is re-let after {assumptions.dC} months at {assumptions.cut * 100}% of the market rent in a glut, or after {assumptions.dB} months at the market rent. Where Google is the backer, both the tenant and Google have failed.</figcaption>
+	<figcaption>In a glut a site is re-let after {assumptions.dC} months at {assumptions.cut * 100}% of the market rent. The mix is the four endings of the valuation, each equally likely: the site is kept or re-let, in an ordinary market or in a glut. Where Google is the backer, both the tenant and Google have failed.</figcaption>
 </figure>

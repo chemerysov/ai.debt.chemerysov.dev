@@ -1,0 +1,41 @@
+---
+import Support from "../components/Support.astro";
+import Left from "../components/Left.astro";
+import { notes, also, credit, flex, fit, weighted as w, assumptions as a, by, claim, pct, pts, bn } from "../lib/data";
+const { no, title, id } = Astro.props;
+const raylan = by("raylan"), cc1 = by("cc1"), cc3 = by("cc3");
+const site = flex.find((f) => f.key === "site")!, half = flex.find((f) => f.key === "half")!;
+const nevada = also.filter((x) => x.tenant === "Nvidia");
+---
+
+<section class="sec" id={id}>
+	<h2><span class="no">{no}</span>{title}</h2>
+	<div class="body">
+		<p class="lead">{claim(notes.filter((n) => n.yearsLeft > 0).length === 12, "Only one of the thirteen sites is finished. At the other twelve, lenders are paying for a building that will earn rent later.")}</p>
+		<p>APLD ComputeCo's two buildings in North Dakota are delivered and earning. Several others are part of the way: Core Scientific bills CoreWeave for 485 of 590 MW, and the first hall at Black Pearl was handed over two months early. Raylan Finance and CSDC Finance I will not be finished before 2028.</p>
+		<h3>Who carries the risk until then</h3>
+		<p>Until delivery, interest is paid from money set aside at the start. Three things stand between a delay and a loss:</p>
+		<ul class="plain">
+			<li><strong>The budget is funded.</strong> The loan and the developer's own money are meant to cover the whole cost, and what is unspent stays in pledged accounts.</li>
+			<li><strong>The developer promises to finish.</strong> Its parent company guarantees completion. The promise is only as good as the parent: TeraWulf has given it for two campuses while owing $2.5bn of its own.</li>
+			<li><strong>The lease bends before it breaks.</strong> A late building first earns the tenant rent credits, after 30 days at Hawesville. Only a long delay lets the tenant leave: 120 days at Black Pearl, for example.</li>
+		</ul>
+		<p>If the tenant does leave, lenders hold an unfinished building, the unspent money and a claim on the developer. Google's backing does not help them, since it does not cover a lease ended for late delivery.</p>
+		<h3>What the valuation assumes</h3>
+		<p>{`The valuation gives an unfinished site a yearly chance of ${pct(a.ib)} of not being delivered, which is the chance of failure that the prices of single-B bonds imply, and lenders ${a.Rb * 100}% of their money back if that happens. The 60% is the middle of the range Fitch gave when it rated APLD ComputeCo. Moody's study of project loans since 1983 found that lenders to failed projects got back about 80% on average, and less when the project failed while it was being built.`}</p>
+		<p>{claim(site.worse.all < w.unexplained && half.worse.all < w.unexplained, `On average this explains ${pts(w.buildingPay)} percentage points of yield. Twice the chance would explain ${pts(site.worse.building)}; a recovery of 40% instead of 60% would explain ${pts(half.worse.building)}.`)}</p>
+		<h3>When Google's backing begins</h3>
+		<p>The largest loan shows why delivery matters so much. Raylan Finance pays for three buildings in Kentucky that Anthropic will rent for 20 years. Google's backing covers the whole debt by the end of 2028. It covers none of it today.</p>
+		<Support />
+		<p>{claim(raylan.unexplained === Math.max(...notes.map((n) => n.unexplained)), `This loan yields ${pct(raylan.yieldMarket)}, and more of that is left unexplained than at any other site: ${pts(raylan.unexplained)} percentage points. It is the largest of the thirteen, sold in a month when lenders were already wary, at a discount of 2.5% to face value. Anthropic agreed to bear 1.6875 points of the 10.25% interest itself.`)}</p>
+		<h3>What lenders charge for an unfinished site</h3>
+		<p>The valuation's assumption can be tested in three ways, and all three say lenders charge more.</p>
+		<p>{claim(cc3.yieldMarket > cc1.yieldMarket, `The first is a pair. APLD ComputeCo and APLD ComputeCo 3 are loans to the same developer on the same campus, let to the same tenant. The first site is finished and yields ${pct(cc1.yieldMarket)}; the second is due in mid-2027 and yields ${pct(cc3.yieldMarket)}.`)}</p>
+		<p>{claim(fit.slope > 0.004, `The second is the whole group. Set against the years of building left, the pay that the valuation cannot explain rises by ${pts(fit.slope)} percentage points for each year. The fit is loose and thirteen loans are few, but the direction is what building risk would produce.`)}</p>
+		<Left />
+		<p>{claim(nevada.every((x) => x.over! > 0.055), `The third is the strongest and lies outside the group. Fleet Data Centers sold ${bn(nevada.reduce((s, x) => s + x.size, 0))} of notes in early 2026 against two campuses in Nevada that Nvidia has leased for 16 years. Nvidia's own bonds yield ${pct(credit.Nvidia.yield_)}. The two loans yield ${pct(nevada[1].yield_)} and ${pct(nevada[0].yield_)}. They were sold before the campuses had building permits or a long-term power contract, and Nevada's utilities commission has yet to rule on the power supply. Nvidia pays no rent on capacity it has not received.`)}</p>
+		<p>Building risk is therefore the first place to look for the pay the valuation leaves unexplained. A stricter assumption was not adopted because no source supports a particular figure; the tests above say only that the right figure is higher.</p>
+		<h3>A site that waits on a regulator</h3>
+		<p>About $1bn of the money raised for APLD ComputeCo 4 in Louisiana stays in escrow until the state's Public Service Commission approves the contract for its power. The risk to lenders is small: without approval by 30 June 2027 they are repaid at about 96% of principal, close to what they paid.</p>
+	</div>
+</section>

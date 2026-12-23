@@ -10,7 +10,7 @@ const at = (x: number) => `${((x * 100 - from) / (to - from)) * 100}%`;
 const list = backers.flatMap((b) => of(b).sort((a, z) => a.yieldMarket - z.yieldMarket));
 ---
 
-<Fig title="Yield of each loan, and of the bonds of the company behind its rent" note="Yields to maturity on 21 December 2026; Raylan Finance at its issue price. The company's own yield is the mean of its ordinary bonds due in 2030 to 2032." head={["Loan", "Company behind the rent", "Loan's yield", "Company's own yield", "Difference, points"]} rows={list.map((n) => [n.name, n.behind, pct(n.yieldMarket), pct(n.own), signed(n.yieldMarket - n.own)])}>
+<Fig title="Yield of each loan, and of the bonds of the company behind its rent" note="Yields to maturity on 21 December 2026. The company's own yield is the mean of its ordinary bonds due in 2030 to 2032." head={["Loan", "Company behind the rent", "Loan's yield", "Company's own yield", "Difference, points"]} rows={list.map((n) => [n.name, n.behind, pct(n.yieldMarket), pct(n.own), signed(n.yieldMarket - n.own)])}>
 	<Key><li><i class="ring"></i>the company's own bonds</li></Key>
 	<div class="rows">
 		<Heads right="Loan's yield" />

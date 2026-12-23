@@ -1,172 +1,43 @@
 ---
 // The full report on one page, and the source of its PDF.
 import Site from "../layouts/Site.astro";
-import TwoPrices from "../components/TwoPrices.astro";
-import YieldParts from "../components/YieldParts.astro";
-import LoanPerMw from "../components/LoanPerMw.astro";
-import Cover from "../components/Cover.astro";
-import Flex from "../components/Flex.astro";
-import Support from "../components/Support.astro";
-import Failure from "../components/Failure.astro";
-import Tex from "../components/Tex.astro";
-import { notes, total, mean, credit, of, by, strong, range, sum, base, allWorse, wall, stress, market, assumptions as a, also, claim, pct, pts, bn, times } from "../lib/data";
+import Questions from "../chapters/Questions.astro";
+import C1 from "../chapters/C1.astro";
+import C2 from "../chapters/C2.astro";
+import C3 from "../chapters/C3.astro";
+import C4 from "../chapters/C4.astro";
+import C5 from "../chapters/C5.astro";
+import C6 from "../chapters/C6.astro";
+import C7 from "../chapters/C7.astro";
+import C8 from "../chapters/C8.astro";
+import C9 from "../chapters/C9.astro";
+import C10 from "../chapters/C10.astro";
+import Breakdown from "../components/Breakdown.astro";
+import { total, weighted as w, claim, pct, pts, bn } from "../lib/data";
 
-const sections = ["How the loans work", "Who pays the rent", "The unfinished building", "The empty building", "The debt that falls due", "What the interest pays for", "One bad year", "Method and limits"];
-const cwRange = range(of("CoreWeave"), (n) => n.yieldMarket);
-const over = range(strong, (n) => n.yieldMarket - n.own);
-const due = wall.reduce((x, y) => x + y, 0);
-const sink = range(notes, (n) => n.sink), cover = range(notes, (n) => n.cover);
-const share = (b: string) => sum(of(b), (n) => n.size) / total;
-const raylan = by("raylan"), helios = by("helios"), corz = by("corz"), pearl = by("bp"), cc1 = by("cc1");
-const back = (k: string) => by(k).recoveryAtPrice;
-const extra = range(strong, (n) => n.chanceAtPrice);
-const id = (i: number) => `s${i + 1}`;
+const sections = [
+	[C1, "how", "How the loans work"], [C2, "market", "The market around them"], [C3, "tenants", "Who pays the rent"], [C4, "building", "The unfinished building"], [C5, "empty", "The empty building"],
+	[C6, "refinancing", "The debt that falls due"], [C7, "rest", "What the interest pays for"], [C8, "bad-year", "One bad year"], [C9, "others", "Six loans left out"], [C10, "method", "Method and limits"],
+] as const;
 ---
 
 <Site title="Full report: AI data center debt" description="How the loans behind AI data centers work, who pays them, what could go wrong, and how much of their interest that explains.">
 	<section class="page-head">
 		<h1>AI data center debt: what the rent is worth to a lender</h1>
-		<p>{claim(Math.abs(mean.yieldMarket - 0.087) < 0.0005 && Math.abs(mean.unexplained - 0.025) < 0.0005, `Thirteen loans of ${bn(total)} pay 8.7% a year on average. Treasury bonds pay 4.9%, and the risks that can be measured explain a further 1.4 points. This report values each loan and asks what the other 2.5 are for.`)}</p>
+		<p>{claim(Math.round(w.unexplained * 1000) === 22, `Thirteen loans of ${bn(total)} yield ${pct(w.yieldMarket)} a year together. Treasury bonds pay ${pct(w.treasury)}, and the risks that can be measured explain a further ${pts(w.tenantPay + w.buildingPay + w.refiPay)} percentage points. This report values each loan and asks what the other ${pts(w.unexplained)} are for.`)}</p>
 		<p class="print-only">Andrii Chemerysov. Prices of 21 December 2026. Not investment advice; it makes no recommendation. ai.debt.chemerysov.dev</p>
 	</section>
 	<section class="sec no-print">
 		<h2>Contents</h2>
 		<div class="body">
-			<ol class="contents">{sections.map((s, i) => <li><a href={`#${id(i)}`}><span>{i + 1}</span>{s}</a></li>)}</ol>
+			<ol class="contents"><li><a href="#questions"><span></span>The questions that decide the result</a></li>{sections.map(([, id, s], i) => <li><a href={`#${id}`}><span>{i + 1}</span>{s}</a></li>)}</ol>
 			<p><a class="button" href="/files/ai-data-center-debt.pdf" download>Download the report (PDF)</a></p>
 		</div>
 	</section>
-
-	<section class="sec" id={id(0)}>
-		<h2><span class="no">1</span>{sections[0]}</h2>
-		<div class="body">
-			<p class="lead">A developer signs a long lease with a company that needs computers, then borrows against that lease to build the place they will stand in.</p>
-			<p>A data center is a building full of computers, with the power supply and cooling to run them. AI needs more of both than older buildings can give, and the companies that need it would often rather rent than build. So developers, several of them former bitcoin miners with a power connection to spare, build to order.</p>
-			<p>The borrower is a new company that owns nothing except the site, the lease and a few bank accounts. It sells notes, a kind of bond, to large investors. The rent pays the interest and a little of the principal each year. The rest falls due after about five years, long before the lease ends, and has to be borrowed again.</p>
-			<p>Lenders therefore have three things to rely on, and no claim on the tenant itself:</p>
-			<ul class="plain">
-				<li>the lease, usually for 10 to 20 years, under which the tenant also pays most running costs;</li>
-				<li>the building, which they can take over and let to somebody else;</li>
-				<li>the developer's promise to finish the building if the money runs out.</li>
-			</ul>
-			<h3>The thirteen loans</h3>
-			<p>The group is made up of the loans of this kind, sold in dollars between October 2025 and December 2026, whose contract, tenant and price could all be found in public. They are rated below investment grade, mostly BB-, and pay for {Math.round(sum(notes, (n) => n.mw)).toLocaleString("en-US")} MW of computing load. A megawatt (MW) here is the electrical power reserved for the computers, the unit in which data centers are leased. {also[0].name} also has a price, {also[0].price.toFixed(1)}, but its contract is private, so it is left out. So are two loans to Hut 8, which are investment grade and repaid in full from rent.</p>
-			<div class="scroll" tabindex="0" role="region" aria-label="The thirteen loans">
-				<table>
-					<thead><tr><th scope="col">Loan</th><th scope="col" class="t">Tenant</th><th scope="col" class="t">Behind the rent</th><th scope="col">Principal</th><th scope="col">Coupon</th><th scope="col">Price</th><th scope="col">Yield</th></tr></thead>
-					<tbody>{[...notes].sort((x, z) => z.size - x.size).map((n) => <tr><th scope="row"><a href={`/loans/#${n.key}`}>{n.name}</a></th><td class="t">{n.tenant}</td><td class="t">{n.behind}</td><td>{bn(n.size, 2)}</td><td>{n.coupon.toFixed(3)}%</td><td>{n.price.toFixed(1)}</td><td>{pct(n.yieldMarket)}</td></tr>)}</tbody>
-				</table>
-			</div>
-			<p>Prices come from the daily holdings of State Street's bond funds, which own these notes, on 21 December 2026. Raylan Finance was sold on 16 December and is in no fund yet, so it stands at its issue price of 97.5.</p>
-		</div>
+	<section class="sec">
+		<h2>The result</h2>
+		<div class="body"><Breakdown /></div>
 	</section>
-
-	<section class="sec" id={id(1)}>
-		<h2><span class="no">2</span>{sections[1]}</h2>
-		<div class="body">
-			<p class="lead">{claim(share("Google") + share("CoreWeave") > 0.7, `Five companies stand behind all thirteen loans, and two of them behind ${Math.round((share("Google") + share("CoreWeave")) * 100)}% of the money.`)}</p>
-			<p>Amazon and Meta guarantee the rent of their own subsidiaries, and Oracle signs its leases itself. Fluidstack and Anthropic have no public credit rating, so Google backs their rent: if they stop paying, it can take over the lease or pay a fee that covers most or all of the debt. In return it received the right to buy shares in some of the developers. CoreWeave has nobody behind it.</p>
-			<p>All five have ordinary bonds that trade every day, and their prices say how likely investors think each company is to fail. The bonds here come from the same funds on the same day as the loans. CoreWeave's yield {pct(credit.CoreWeave.yield_)}, Oracle's {pct(credit.Oracle.yield_)}, Meta's {pct(credit.Meta.yield_)}, Amazon's {pct(credit.Amazon.yield_)} and Google's {pct(credit.Google.yield_)}.</p>
-			<TwoPrices />
-			<p>{claim(cwRange[1] < credit.CoreWeave.yield_, "CoreWeave's four loans all pay less than CoreWeave does. An ordinary bondholder of a failed company waits in line with everyone else. A landlord does not: American bankruptcy law makes the company either keep the lease and pay every dollar of it, or hand the building back.")}</p>
-			<p>{claim(over[0] > 0, `The other nine all pay more than the company behind them, by ${pts(over[0])} to ${pts(over[1])} points. If the tenant were the only risk, the building would make these loans safer than the company's own bonds, and they would pay less. The rest of the report looks for the reason.`)}</p>
-			<h3>From a bond price to a chance of failure</h3>
-			<p>A bond that pays more than a Treasury bond does so because its issuer may fail. If holders usually get back 40% when that happens, the yearly chance of failure that would make the extra pay fair is the spread divided by 60%. For CoreWeave the spread is {pts(credit.CoreWeave.spread)} points, which gives {pct(cc1.i1)} a year; for Google it is {pct(raylan.i1)}.</p>
-			<Tex t={String.raw`\text{yearly chance of failure} = \frac{\text{spread over Treasuries}}{1 - \text{share recovered}}`} lines={[String.raw`\text{yearly chance of failure}`, String.raw`= \frac{\text{spread over Treasuries}}{1 - \text{share recovered}}`]} />
-			<p>These figures are higher than past failure rates, because investors charge something extra for bearing the risk at all. That is what makes them useful here. A loan valued with the same chances is charged the same extra, so whatever pay remains has to be for something else.</p>
-		</div>
-	</section>
-
-	<section class="sec" id={id(2)}>
-		<h2><span class="no">3</span>{sections[2]}</h2>
-		<div class="body">
-			<p class="lead">{claim(notes.filter((n) => n.done > "2026-12-21").length === 12, "Only one of the thirteen sites is finished. At the other twelve, lenders are paying for a building that will earn rent later.")}</p>
-			<p>APLD ComputeCo's two buildings in North Dakota are delivered and earning. Several others are part of the way: Core Scientific bills CoreWeave for 485 of 590 MW, and the first hall at Black Pearl was handed over two months early. Raylan Finance and CSDC Finance I will not be finished before 2028.</p>
-			<p>Until then interest is paid from money set aside at the start. A tenant can usually walk away if a building is some months late: 120 days for Amazon at Black Pearl, for example. The developer promises to find any money that is missing, and that promise is only as good as the developer. These are young companies with a good deal of debt, so the valuation gives an unfinished site the yearly chance of failure of a single-B company, {pct(a.ib)}, and lenders 60% of their money back if it happens.</p>
-			<h3>When Google's backing begins</h3>
-			<p>The largest loan shows why delivery matters so much. Raylan Finance pays for three buildings in Kentucky that Anthropic will rent for 20 years. Google's backing covers the whole debt by the end of 2028. It covers none of it today, because it starts building by building, once the last hall of each is handed over. If Anthropic failed before then, the backing might never take effect.</p>
-			<Support />
-			<p>{claim(raylan.unexplained === Math.max(...notes.map((n) => n.unexplained)), `This loan pays ${pct(raylan.yieldMarket)}, and more of that is left unexplained than at any other site: ${pts(raylan.unexplained)} points. Anthropic has agreed to bear 1.6875 points of the 10.25% interest itself.`)}</p>
-			<p>Another site waits on a public decision. About $1bn of the money raised for APLD ComputeCo 4 in Louisiana stays in escrow until the state's Public Service Commission approves the contract for its power. The risk to lenders is small: without approval by 30 June 2027 they are repaid at about 96% of principal, close to what they paid.</p>
-		</div>
-	</section>
-
-	<section class="sec" id={id(3)}>
-		<h2><span class="no">4</span>{sections[3]}</h2>
-		<div class="body">
-			<p class="lead">If the tenant fails, the loan is worth what the next tenant would pay.</p>
-			<p>Rents differ a good deal. After running costs, Galaxy's Helios site is due to earn ${Math.round(helios.rent)} a month for each kilowatt, and Core Scientific's five sites ${Math.round(corz.rent)}, from the same tenant. The five leases signed by Amazon, Meta and Oracle average ${Math.round(market)}. Those companies could have gone anywhere, so their mean is taken as the market rent for sites like these.</p>
-			<p>A rent far above the market helps while the tenant pays and is lost when it stops. What protects a lender then is having lent little for each megawatt.</p>
-			<LoanPerMw />
-			<p>{claim(helios.perMw > 13 && corz.perMw < 6 && helios.yieldMarket === Math.max(...notes.map((n) => n.yieldMarket)), `Helios carries $${helios.perMw.toFixed(1)}m of debt per megawatt and Core Scientific $${corz.perMw.toFixed(1)}m, because CoreWeave paid for much of the building work at Core Scientific's sites. Helios has the highest yield of the thirteen, ${pct(helios.yieldMarket)}.`)}</p>
-			<h3>Three endings</h3>
-			<ul class="plain">
-				<li><strong>The lease is kept</strong> ({a.wA * 100}%). The failed tenant, or whoever buys its business, still needs the computers in the building. Rent stops for {a.dA} months.</li>
-				<li><strong>The site is re-let at the market rent</strong> ({a.wB * 100}%), after {a.dB} months and a refit costing $1m per megawatt.</li>
-				<li><strong>The site is re-let in a glut</strong> ({a.wC * 100}%), after {a.dC} months and at {a.cut * 100}% of the market rent.</li>
-			</ul>
-			<p>These shares are judgements, since no AI tenant of this size has failed yet. The nearest case is Cyxtera, which rented almost all of its 60 or so data centers and filed for bankruptcy in 2023. Press reports name at least five leases that it gave up. Most of the rest went to the buyer of its business.</p>
-			<p>{claim(back("cc1") > 0.7 && back("corz") > 0.7 && back("cc3") > 0.7 && back("helios") < 0.6, `The prices can also be read backwards, to find what share of their money lenders expect to get back if CoreWeave fails. For three of its loans the answer is close: ${pct(back("cc1"), 0)}, ${pct(back("corz"), 0)} and ${pct(back("cc3"), 0)}. For Helios it is ${pct(back("helios"), 0)}. The valuation puts them between ${pct(Math.min(...of("CoreWeave").map((n) => n.recovery)), 0)} and ${pct(Math.max(...of("CoreWeave").map((n) => n.recovery)), 0)}, with the same site at the bottom.`)}</p>
-		</div>
-	</section>
-
-	<section class="sec" id={id(4)}>
-		<h2><span class="no">5</span>{sections[4]}</h2>
-		<div class="body">
-			<p class="lead">{bn(due)} falls due between October 2030 and December 2031, all of it to be borrowed again from lenders who may by then have had enough of AI.</p>
-			<p>{claim(cover[0] > 1.5, `A borrower that cannot refinance has defaulted, whatever rent it earns. But a lender in that position holds a lease with 6 to 21 years left to run. At the yield a new lender would ask today, that rent is worth ${times(cover[0])} to ${times(cover[1])} the debt still owed.`)}</p>
-			<Cover />
-			<p>{claim(sink[0] > 0.14, `For the rent at the weakest site to be worth no more than its debt, new lenders would have to ask ${pct(sink[0])}. They ask about 7% to 9% now. The valuation tries nine equally likely yields for the day each loan falls due, the highest about half as high again as today's, and finds no loss at any of them.`)}</p>
-			<p>A closed market could still delay repayment. Lenders would then have to extend the loan and be repaid from rent over the following years. That would cost them time, and perhaps a poor rate of interest, but not their principal, as long as the tenant is still paying.</p>
-		</div>
-	</section>
-
-	<section class="sec" id={id(5)}>
-		<h2><span class="no">6</span>{sections[5]}</h2>
-		<div class="body">
-			<p class="lead">{claim(Math.abs(mean.tenantPay + mean.buildingPay - 0.0135) < 0.0006, `On average, tenant risk explains ${pts(mean.tenantPay)} points of the yield and building risk ${pts(mean.buildingPay)}. Together they are a little over a third of what the loans pay above Treasuries.`)}</p>
-			<YieldParts />
-			<p>{claim(pearl.unexplained === Math.min(...notes.map((n) => n.unexplained)), `Every loan pays something that the three risks do not explain. The smallest amount is ${pts(pearl.unexplained)} points, at Black Pearl, whose rent Amazon guarantees and whose first hall is already earning. That may be the going price for lending to one building in one town through notes that few investors can buy. Whatever exceeds it belongs to the loan itself.`)}</p>
-			<h3>How much depends on judgement</h3>
-			<p>Eight inputs are judgements rather than market prices. Each was moved to a worse and a better value, one at a time, and then all eight to the worse value at once.</p>
-			<Flex />
-			<p>{claim(allWorse.coreweave < 0 && allWorse.strong > 0.01, `The two groups part here. For CoreWeave's loans the unexplained pay falls from ${pts(base.coreweave)} points to ${pts(allWorse.coreweave)}. Anyone who expects failed tenants to leave behind buildings that nobody wants can justify today's prices, and even higher yields. For the other nine it falls from ${pts(base.strong)} to ${pts(allWorse.strong)}, because the companies behind them are so unlikely to fail that it hardly matters what an empty building is worth.`)}</p>
-			<h3>What would explain the rest</h3>
-			<p>{claim(extra[0] > 0.08, `One way to state the gap is to ask how large a further risk would close it. Lenders to those nine sites would need to see an extra chance of ${pct(extra[0], 0)} to ${pct(extra[1], 0)} of losing 40% of their money at once, on top of everything above. That seems too much for buildings whose rent is backed by some of the strongest companies in the world, so some of the pay is probably for other things:`)}</p>
-			<ul class="plain">
-				<li><strong>Supply.</strong> AI companies have borrowed about $658bn in dollars this year, by Bank of America's count, and Morgan Stanley expects $940bn next year. Investors who already hold a lot of it ask for more to take the next loan.</li>
-				<li><strong>One shared fate.</strong> If demand for AI fell, every one of these sites would suffer at once. An investor cannot spread that risk by buying all thirteen.</li>
-				<li><strong>Newness.</strong> The oldest of the loans is fourteen months old. Nobody has yet seen one refinanced, or fail.</li>
-			</ul>
-		</div>
-	</section>
-
-	<section class="sec" id={id(6)}>
-		<h2><span class="no">7</span>{sections[6]}</h2>
-		<div class="body">
-			<p class="lead">Average losses hide what a bad year would do. Here one company stops paying in late 2027, and its sites have to be let again.</p>
-			<Failure />
-			<p>{claim(corz.loss < 1 && helios.loss > 1500, `If CoreWeave failed into a glut, Helios would lose more than half of its loan and Core Scientific nothing, though both rely on the same company. The difference is the debt per megawatt.`)}</p>
-			<p>{claim(raylan.loss / stress.loss > 0.44 && raylan.loss / stress.loss < 0.5, `The worst case that seems plausible is that CoreWeave, Fluidstack and Anthropic, the three tenants that depend most on AI, all stop paying at once. Google would then pay Fluidstack's rent, since those buildings should be finished by then. It is assumed to owe nothing in Kentucky, where the first building is due at the end of that year. Lenders would lose ${bn(stress.loss)} of the ${bn(stress.owed)} owed, or ${pct(stress.loss / stress.owed, 0)}, and Raylan Finance alone ${bn(raylan.loss)} of that.`)}</p>
-		</div>
-	</section>
-
-	<section class="sec" id={id(7)}>
-		<h2><span class="no">8</span>{sections[7]}</h2>
-		<div class="body">
-			<p class="lead">The valuation adds up every payment a lender might receive, each times its chance and discounted at Treasury yields.</p>
-			<Tex t={String.raw`\text{value} = \sum_t D_t \left( S_t\,P_t + Q_t\,R_t\,B_t + U_t\,F\,B_t \right)`} />
-			<p>For each payment date, D is the Treasury discount factor, S the chance that the loan is still paying, P the payment promised and B the debt then owed. Q is the chance that the tenant fails in the period and R the share of the debt recovered from the site. U is the chance that the site is abandoned unfinished and F the 60% recovered then. Shortfalls at refinancing are taken off at the end. Using chances read from bond prices together with Treasury discount rates is the standard approach of Jarrow and Turnbull (Journal of Finance, 1995); it avoids charging for the same risk twice.</p>
-			<p>The yield at the price, less the yield at the value, is the pay not explained. The gap between the yield at the value and the Treasury yield is split between the risks in proportion to the losses expected from each.</p>
-			<h3>What it leaves out</h3>
-			<ul class="plain">
-				<li><strong>Early repayment.</strong> Borrowers can repay early for a set premium, which limits how far above par a loan can be worth. For this reason the results are given as yields, and not as prices.</li>
-				<li><strong>Links between risks.</strong> Tenants would tend to fail together, and in a glut. The three endings allow for the glut, and section 7 shows the tenants failing together, but the average figures treat them one by one.</li>
-				<li><strong>Estimated rent.</strong> For nine of the sites the developer has published a yearly forecast. For {notes.filter((n) => n.estimated).map((n) => n.name).join(", ").replace(/, ([^,]*)$/, " and $1")} it is estimated from what they have said about the lease. Coverage of debt payments at two of these comes within 0.25 times of the averages Fitch has published.</li>
-				<li><strong>Contract details.</strong> The leases themselves are mostly not public. The valuation relies on the developers' summaries of when a tenant may leave.</li>
-			</ul>
-			<h3>Checks</h3>
-			<p>Every figure is calculated in a workbook that can be <a href="/download/">downloaded</a>. Its results were calculated twice, by Excel and by a separate program, and agree in every formula. Coverage of debt payments was compared with the figures published for four of the loans, and prices in one State Street fund with those in another.</p>
-		</div>
-	</section>
+	<Questions />
+	{sections.map(([C, id, s], i) => <C no={i + 1} title={s} id={id} />)}
 </Site>

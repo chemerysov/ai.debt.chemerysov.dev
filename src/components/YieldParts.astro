@@ -3,18 +3,18 @@
 import Fig from "./Fig.astro";
 import Heads from "./Heads.astro";
 import Axis from "./Axis.astro";
-import { notes, pct } from "../lib/data";
+import { notes, pct, pts } from "../lib/data";
 const to = 14, ticks = [0, 2, 4, 6, 8, 10, 12, 14];
 const w = (x: number) => `${((x * 100) / to) * 100}%`;
-const list = [...notes].sort((a, z) => z.unexplained - a.unexplained);
+const rows = [...notes].sort((a, z) => z.unexplained - a.unexplained);
 const parts = [["treasury", "Treasury yield"], ["tenantPay", "tenant risk"], ["buildingPay", "building risk"], ["unexplained", "not explained"]] as const;
 ---
 
-<Fig title="What each loan's yield pays for" note="Refinancing risk is priced too, but comes to less than 0.01 points for every loan." head={["Loan", "Yield", ...parts.map((p) => p[1][0].toUpperCase() + p[1].slice(1))]} rows={list.map((n) => [n.name, pct(n.yieldMarket, 2), ...parts.map(([k]) => pct(n[k], 2))])}>
+<Fig title="What each loan's yield pays for, percent a year" note="Sorted by the part not explained, which is shown on the right in percentage points. Refinancing risk comes to less than 0.05 points for every loan and is not drawn." head={["Loan", "Yield", ...parts.map((p) => p[1][0].toUpperCase() + p[1].slice(1))]} rows={rows.map((n) => [n.name, pct(n.yieldMarket, 2), ...parts.map(([k]) => pct(n[k], 2))])}>
 	<ul class="key" aria-label="Parts of the yield">{parts.map(([k, l]) => <li><i class={`box p-${k}`} />{l}</li>)}</ul>
 	<div class="rows">
 		<Heads right="Not explained" />
-		{list.map((n) => {
+		{rows.map((n) => {
 			let x = 0;
 			return (
 				<div class="row">
@@ -27,7 +27,7 @@ const parts = [["treasury", "Treasury yield"], ["tenantPay", "tenant risk"], ["b
 							return n[k] > 0.0002 && <rect class={`part p-${k}`} x={w(at)} width={w(n[k])} y="5" height="16" />;
 						})}
 					</svg>
-					<span class="figure">{pct(n.unexplained)}</span>
+					<span class="figure">{pts(n.unexplained)}</span>
 				</div>
 			);
 		})}

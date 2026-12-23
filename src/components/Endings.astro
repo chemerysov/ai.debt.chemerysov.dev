@@ -1,0 +1,33 @@
+---
+// What comes back in each of the four endings if a loan's tenant stopped paying at the end of 2027.
+import Fig from "./Fig.astro";
+import Heads from "./Heads.astro";
+import Axis from "./Axis.astro";
+import { notes, endings, assumptions as a, pct } from "../lib/data";
+const ticks = [0, 25, 50, 75, 100];
+const at = (x: number) => `${x * 100}%`;
+const rows = [...notes].sort((p, q) => p.backMix - q.backMix);
+const marks = [["reletGlut", "e-rg", "re-let in a glut"], ["keptGlut", "e-kg", "kept, in a glut"], ["relet", "e-r", "re-let, ordinary market"], ["kept", "e-k", "kept, ordinary market"]] as const;
+---
+
+<Fig title="Share of the debt recovered if the tenant stopped paying at the end of 2027, in each of four endings" note={`A site that is kept pays the lower of its contract rent and the market rent. Re-letting takes ${a.dB} months in an ordinary market and ${a.dC} in a glut, where rent is ${a.cut * 100}% of the market rent. The bar is the mix of endings the valuation uses, each of the four equally likely.`} head={["Loan", "Re-let in a glut", "Kept, glut", "Re-let, ordinary", "Kept, ordinary", "Mix"]} rows={rows.map((n) => { const e = endings(n); return [n.name, pct(e.reletGlut, 0), pct(e.keptGlut, 0), pct(e.relet, 0), pct(e.kept, 0), pct(n.backMix, 0)]; })}>
+	<ul class="key" aria-label="Endings">{marks.map(([, c, l]) => <li><i class={`dot ${c}`} />{l}</li>)}<li><i class="box c-bare" />mix used</li></ul>
+	<div class="rows">
+		<Heads right="Mix" />
+		{rows.map((n) => {
+			const e = endings(n);
+			return (
+				<div class="row">
+					<span class="name">{n.name}</span>
+					<svg height="26" width="100%" aria-hidden="true">
+						{ticks.map((t) => <line class="grid" x1={at(t / 100)} x2={at(t / 100)} y1="0" y2="26" />)}
+						<rect class="bar c-bare" x="0" width={at(n.backMix)} y="9" height="8" />
+						{marks.map(([k, c]) => <circle class={`dot ${c}`} cx={at(e[k])} cy="13" r="5.5" />)}
+					</svg>
+					<span class="figure">{pct(n.backMix, 0)}</span>
+				</div>
+			);
+		})}
+		<Axis {ticks} from={0} to={100} />
+	</div>
+</Fig>

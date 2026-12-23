@@ -1,7 +1,7 @@
 ---
 import Site from "../layouts/Site.astro";
 import Key from "../components/Key.astro";
-import { inOrder, bn, mn, pct, pts, signed, times, when } from "../lib/data";
+import { inOrder, also, bn, pct, pts, signed, times, when } from "../lib/data";
 ---
 
 <Site title="The thirteen loans: AI data center debt" description="Site, tenant, terms and result for each of the thirteen AI data center loans.">
@@ -23,17 +23,21 @@ import { inOrder, bn, mn, pct, pts, signed, times, when } from "../lib/data";
 				<p class="where">{n.site}. Built by {n.dev}, rented by {n.tenant}{n.tenant === n.behind ? "" : `, backed by ${n.behind}`}.</p>
 				<dl class="sheet">
 					<div><dt>Yield</dt><dd>{pct(n.yieldMarket, 2)}</dd></div>
-					<div><dt>Not explained by risk</dt><dd>{pts(n.unexplained, 2)} points</dd></div>
+					<div><dt>Not explained by measured risk</dt><dd>{pts(n.unexplained, 2)} points</dd></div>
 					<div><dt>Against {n.behind}'s own bonds</dt><dd>{signed(n.yieldMarket - n.own, 2)} points</dd></div>
 					<div><dt>Price</dt><dd>{n.price.toFixed(1)}</dd></div>
 					<div><dt>Principal</dt><dd>{bn(n.size, 2)}</dd></div>
-					<div><dt>Coupon and maturity</dt><dd>{n.coupon.toFixed(3)}%, {n.key === "raylan" ? "2031" : when(n.matures)}</dd></div>
+					<div><dt>Coupon and maturity</dt><dd>{n.coupon.toFixed(3)}%, {when(n.matures)}</dd></div>
 					<div><dt>Computing load</dt><dd>{n.mw.toLocaleString("en-US")} MW</dd></div>
 					<div><dt>Loan per MW</dt><dd>${n.perMw.toFixed(1)}m</dd></div>
 					<div><dt>Cash per kW a month</dt><dd>${Math.round(n.rent)}</dd></div>
 					<div><dt>Cash / debt payments, 2029</dt><dd>{times(n.coverage, 2)}</dd></div>
-					<div><dt>Rent left at maturity / debt</dt><dd>{times(n.cover)}</dd></div>
+					<div><dt>Chance of no full refinancing</dt><dd>{pct(n.noRefi, 0)}</dd></div>
 					<div><dt>Recovered if the tenant fails</dt><dd>{pct(n.recovery, 0)}</dd></div>
+					<div><dt>The same, re-let in a glut</dt><dd>{pct(n.backHarsh, 0)}</dd></div>
+					<div><dt>Chance of a failure before maturity</dt><dd>{pct(n.fail, 0)}</dd></div>
+					<div><dt>Sold; spread at issue</dt><dd>{n.priced}{n.issueSpread ? `; ${n.issueSpread} basis points` : ""}</dd></div>
+					<div><dt>May be repaid early from</dt><dd>{when(n.call)}</dd></div>
 					<div class="long"><dt>Where the site stands</dt><dd>{n.status}.</dd></div>
 					<div class="long"><dt>Who stands behind the rent</dt><dd>{n.behindNote}.</dd></div>
 					<div class="long"><dt>Lease</dt><dd>{n.leaseNote}.</dd></div>
@@ -42,5 +46,15 @@ import { inOrder, bn, mn, pct, pts, signed, times, when } from "../lib/data";
 				<p class="docs"><span>Filings:</span>{n.docs.map((d) => <a href={d.href}>{d.name}</a>)}</p>
 			</article>
 		))}
+		<article class="loan" id="priced-only">
+			<h2>Six more loans, priced but not valued</h2>
+			<p class="where">Loans of the same kind from private issuers, which publish no contract or forecast of rent. Prices are from the same funds on the same day.</p>
+			<div class="scroll" tabindex="0" role="region" aria-label="Six loans priced but not valued">
+				<table>
+					<thead><tr><th scope="col">Loan</th><th scope="col" class="t">Tenant</th><th scope="col">Principal</th><th scope="col">Coupon</th><th scope="col">Matures</th><th scope="col">Price</th><th scope="col">Yield</th><th scope="col" class="t">What is known</th></tr></thead>
+					<tbody>{also.map((x) => <tr><th scope="row">{x.name}</th><td class="t">{x.behind && x.behind !== x.tenant ? `${x.tenant}; ${x.behind}` : x.tenant}</td><td>{bn(x.size, 2)}</td><td>{x.coupon.toFixed(3)}%</td><td>{when(x.matures)}</td><td>{x.price.toFixed(1)}</td><td>{pct(x.yield_)}</td><td class="t note">{x.note}. Source: {x.source}.</td></tr>)}</tbody>
+				</table>
+			</div>
+		</article>
 	</div></div>
 </Site>

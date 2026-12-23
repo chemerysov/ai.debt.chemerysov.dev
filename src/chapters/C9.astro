@@ -1,0 +1,31 @@
+---
+import Also from "../components/Also.astro";
+import { also, credit, wider, weighted as w, claim, pct, pts, bn } from "../lib/data";
+const { no, title, id } = Astro.props;
+const pick = (name: string) => also.find((x) => x.name.startsWith(name))!;
+const pr = pick("PR RNO"), sv = pick("SV RNO"), mer = pick("Meridian"), edged = pick("Edged");
+---
+
+<section class="sec" id={id}>
+	<h2><span class="no">{no}</span>{title}</h2>
+	<div class="body">
+		<p class="lead">{claim(also.filter((x) => x.yield_ > w.yieldMarket).length === 5, `Six more loans of the same kind, ${bn(wider.also)} in all, trade in the same funds. Their issuers are private and publish no contract or forecast, so they cannot be valued here. All but one yield more than the thirteen do on average.`)}</p>
+		<Also />
+		<div class="scroll" tabindex="0" role="region" aria-label="Six loans priced but not valued">
+			<table>
+				<thead><tr><th scope="col">Loan</th><th scope="col" class="t">Site and tenant</th><th scope="col">Principal</th><th scope="col">Coupon</th><th scope="col">Price</th><th scope="col">Yield</th><th scope="col">Per MW</th></tr></thead>
+				<tbody>{also.map((x) => <tr><th scope="row">{x.name}</th><td class="t">{x.note.split(".")[0].split(";")[0]}; {x.tenant}</td><td>{bn(x.size, 2)}</td><td>{x.coupon.toFixed(3)}%</td><td>{x.price.toFixed(1)}</td><td>{pct(x.yield_)}</td><td>{x.perMw ? `$${x.perMw.toFixed(1)}m` : ""}</td></tr>)}</tbody>
+			</table>
+		</div>
+		<h3>Two campuses for Nvidia</h3>
+		<p>{claim(pr.over! > 0.055 && sv.over! > 0.055, `The two Nevada loans are the most instructive. Nvidia is rated AA and its bonds yield ${pct(credit.Nvidia.yield_)}. Loans against campuses it has leased for 16 years yield ${pct(sv.yield_)} and ${pct(pr.yield_)}, and trade near ${Math.round(sv.price)}.`)}</p>
+		<p>{`Three things set them apart from the thirteen. They lent $${sv.perMw!.toFixed(0)}m and $${pr.perMw!.toFixed(0)}m for each megawatt, about twice the others, partly to build temporary gas plants because the grid cannot yet supply the sites. Nvidia's rent is set at 9.5% of whatever the campuses cost, so nobody knows it yet. And the loans were sold before the sites had building permits or a long-term power contract. Nvidia may end either lease if the first half of a campus is not delivered by 2031 or 2032, after the loans fall due.`}</p>
+		<p>No tenant risk explains these prices. They are what lenders charge when delivery is in doubt and the loan is larger than any other tenant would support.</p>
+		<h3>The other four</h3>
+		<ul class="plain">
+			<li>{claim(mer.over! > 0.03, `Meridian Arc HoldCo is the largest loan of the kind, ${bn(mer.size)}. Its lease to Fluidstack is guaranteed by Google, and it yields ${pct(mer.yield_)}, ${pts(mer.over!)} percentage points more than Google's own bonds. Fitch put its debt at about 92% of cost.`)}</li>
+			<li>{claim(edged.over! < 0, `Edged Compute, let mostly to CoreWeave, yields ${pct(edged.yield_)}, less than CoreWeave's own ${pct(credit.CoreWeave.yield_)}, as the four CoreWeave loans in the group do.`)}</li>
+			<li>Zenith Arc, in Oklahoma, is reported to be leased to the trading firm Jane Street, and Yondr JK 1 pays for one building in northern Virginia. Neither tenant has bonds in these funds to compare.</li>
+		</ul>
+	</div>
+</section>

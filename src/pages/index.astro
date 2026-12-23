@@ -1,51 +1,114 @@
 ---
 import Site from "../layouts/Site.astro";
 import Hall from "../components/Hall.astro";
+import Breakdown from "../components/Breakdown.astro";
 import TwoPrices from "../components/TwoPrices.astro";
 import YieldParts from "../components/YieldParts.astro";
-import { total, mean, credit, of, strong, range, base, allWorse, wall, stress, notes, by, claim, pct, pts, bn, times } from "../lib/data";
+import { total, weighted as w, credit, of, strong, notes, also, range, base, allWorse, wall, stress, wider, by, claim, pct, pts, bn } from "../lib/data";
 
-const cw = range(of("CoreWeave"), (n) => n.yieldMarket);
+const risk = w.yieldMarket - w.treasury, measured = w.tenantPay + w.buildingPay + w.refiPay;
+const cw = of("CoreWeave"), cwYield = range(cw, (n) => n.yieldMarket), cwBack = range(cw, (n) => n.recovery);
 const over = range(strong, (n) => n.yieldMarket - n.own);
-const cover = range(notes, (n) => n.cover);
+const five = (h: number) => 1 - Math.exp(-5 * h);
 const due = wall.reduce((a, b) => a + b, 0);
-const raylan = by("raylan");
+const hard = notes.filter((n) => n.noRefi >= 0.25);
+const nevada = also.filter((a) => a.tenant === "Nvidia");
+const unfinished = notes.filter((n) => n.yearsLeft > 0).length;
+const r1 = (x: number) => Math.round(x * 1000) / 10;
+// The opening sentence states these figures to one decimal; its parts must still add up at that rounding.
+claim(r1(w.yieldMarket) === 9.1 && r1(w.treasury) === 4.9 && r1(risk) === 4.3 && r1(measured) === 2.1 && r1(w.unexplained) === 2.2, "the opening sentence");
+const worst = range(cw, (n) => n.backHarsh);
 ---
 
-<Site title="AI data center debt: what the rent is worth to a lender" description={`Thirteen loans of ${bn(total)} for AI data centers, valued one by one: what they pay, and how much of it their risks explain.`}>
+<Site title="AI data center debt: what the rent is worth to a lender" description={`Thirteen loans of ${bn(total)} for AI data centers, valued one by one: what they yield, and how much of it their risks explain.`}>
 	<section class="open">
 		<h1>AI data center debt</h1>
 		<p class="tagline">
-			Thirteen loans, {bn(total)} in all, are to be repaid from the rent of AI data centers. {claim(Math.abs(mean.yieldMarket - 0.087) < 0.0005 && Math.abs(mean.unexplained - 0.025) < 0.0005, "They pay 8.7% a year on average. The risks that can be measured explain all but 2.5 points of it.")}
+			Thirteen loans, {bn(total)} in all, are to be repaid from the rent of AI data centers.
+			Together they yield <b>{pct(w.yieldMarket)}</b> a year. US Treasury bonds pay <b>{pct(w.treasury)}</b> over the same years. The other <b>{pts(risk)}</b> percentage points are pay for risk: <b>{pts(measured)}</b> for risks that market prices let this report measure, and <b>{pts(w.unexplained)}</b> that those risks do not explain.
 		</p>
 	</section>
 	<Hall /><Hall narrow />
-	<p class="under">Each cabinet is one loan, with a light for every $50m owed, in the color of the company whose promise stands behind the rent.</p>
+	<p class="under">Each cabinet is one loan, with a light for every $50m owed, in the color of the company whose promise stands behind the rent. <span class="wide-only">Point at a cabinet to see the loan.</span></p>
+
+	<section class="sec">
+		<h2>What the yield pays for</h2>
+		<div class="body">
+			<p class="lead">A loan pays more than a government bond because it might not be repaid. This report asks how much more each of these loans should pay for the risks that can be measured, and compares that with what it does pay.</p>
+			<Breakdown />
+			<p>The loans are five-year notes sold by companies that own one data center site and its lease, and nothing else. Lenders are repaid from the rent and, when the notes fall due in 2030 or 2031, from a new loan. Prices are those of 21 December 2026. The report makes no recommendation: a part that is "not explained" may be pay for a risk that is real and hard to measure.</p>
+		</div>
+	</section>
+
+	<section class="sec">
+		<h2>Five questions decide the answer</h2>
+		<div class="body">
+			<div class="qs">
+				<article class="q">
+					<h3>Will the tenants keep paying?</h3>
+					<p class="ans">{claim(credit.CoreWeave.chance > 0.17 && credit.Google.chance < 0.011 && credit.Amazon.chance < 0.011, `For nine loans, almost certainly. For the four that rest on CoreWeave, the bond market puts the chance that it fails at ${pct(credit.CoreWeave.chance, 0)} a year.`)}</p>
+					<p class="why">{claim(five(credit.CoreWeave.chance) > 0.59, `CoreWeave rents computing power to AI companies and owes ${bn(46873, 0)} of debt. Its own bonds yield ${pct(credit.CoreWeave.yield_)}, a price that implies a ${pct(five(credit.CoreWeave.chance), 0)} chance of failure within five years. For Google, Meta and Amazon the same arithmetic gives about 1% a year, and for Oracle ${pct(credit.Oracle.chance, 0)}.`)}</p>
+					<p class="more"><a href="/report/#tenants">Who pays the rent</a></p>
+					<p class="stat"><b>{bn(of("CoreWeave").reduce((s, n) => s + n.size, 0))}</b><span>of the {bn(total)} depends on rent from CoreWeave</span></p>
+				</article>
+				<article class="q">
+					<h3>What is an empty AI data center worth?</h3>
+					<p class="ans">{claim(cwBack[0] > 0.6 && cwBack[1] < 0.9, `Enough, on the valuation's assumptions, to return ${pct(cwBack[0], 0)} to ${pct(cwBack[1], 0)} of a CoreWeave loan if CoreWeave failed. In the worst ending, ${pct(worst[0], 0)} to ${pct(worst[1], 0)}.`)}</p>
+					<p class="why">{claim(allWorse.coreweave < -0.05 && allWorse.strong > -0.01, `No AI tenant of this size has failed, so this is the judgement on which the four CoreWeave loans turn. With every judgement in the valuation set to its worse end, their yields would be ${pts(-allWorse.coreweave, 0)} percentage points too low for their risk. The other nine loans would hardly change, because their tenants are so unlikely to fail.`)}</p>
+					<p class="more"><a href="/report/#empty">The empty building</a></p>
+					<p class="stat"><b>{pct(by("helios").backHarsh, 0)}</b><span>of Galaxy Helios II recovered if CoreWeave failed at the end of 2027 and the site were re-let in a glut</span></p>
+				</article>
+				<article class="q">
+					<h3>Will the buildings be delivered?</h3>
+					<p class="ans">{claim(unfinished === 12, "Twelve of the thirteen sites are unfinished, and lenders charge more for that than the developers' own credit explains.")}</p>
+					<p class="why">{claim(nevada.length === 2 && nevada.every((a) => a.over! > 0.055), `Until a building is handed over, the tenant owes little or nothing and can walk away if delivery is late. The clearest price for this risk is outside the thirteen: two campuses in Nevada, leased to Nvidia but sold to investors before they had building permits or a power contract, yield ${pct(nevada[1].yield_)} and ${pct(nevada[0].yield_)}. Nvidia's own bonds yield ${pct(credit.Nvidia.yield_)}.`)}</p>
+					<p class="more"><a href="/report/#building">The unfinished building</a></p>
+					<p class="stat"><b>{pts(nevada[1].over!)} to {pts(nevada[0].over!)}</b><span>percentage points more than Nvidia pays, on loans against campuses that Nvidia has leased</span></p>
+				</article>
+				<article class="q">
+					<h3>Can the debt be refinanced?</h3>
+					<p class="ans">{claim(hard.length === 5, `${bn(due)} falls due within fifteen months of 2030 and 2031. For five loans there is a chance of 25% or more that the lease could not carry a full refinancing.`)}</p>
+					<p class="why">A loan that cannot be refinanced is in default, but its holders keep the rent. They wait longer for their money, and lose only if the tenant also fails before they are repaid. Measured that way, refinancing adds almost nothing to the pay these loans deserve. It is still the reason they are rated below investment grade.</p>
+					<p class="more"><a href="/report/#refinancing">The debt that falls due</a></p>
+					<p class="stat"><b>{pct(by("cc2").noRefi, 0)}</b><span>chance that APLD ComputeCo 2 could not be refinanced in full, the highest of the thirteen</span></p>
+				</article>
+				<article class="q">
+					<h3>What is the rest of the yield for?</h3>
+					<p class="ans">{claim(wider.basket[1] - wider.hy[1] > 190, `The ${pts(w.unexplained)} percentage points left over are about what the whole market for this kind of debt has lost against other junk bonds since June.`)}</p>
+					<p class="why">{`In June 2026 a basket of high-yield data center bonds paid about the same over Treasuries as junk bonds in general. By mid-December it paid ${((wider.basket[1] - wider.hy[1]) / 100).toFixed(1)} percentage points more. Lenders have been asked to take ${bn(wider.dcjunk, 0)} of these bonds in a year, all exposed to the same demand for AI, and they now charge for it.`}</p>
+					<p class="more"><a href="/report/#rest">What the interest pays for</a></p>
+					<p class="stat"><b>{wider.basket[0]} to {wider.basket[1]}</b><span>basis points over Treasuries for a basket of such bonds, June to December 2026 (100 basis points are one percentage point)</span></p>
+				</article>
+			</div>
+		</div>
+	</section>
 
 	<section class="sec">
 		<h2>A lease can be worth more than the tenant, or less</h2>
 		<div class="body">
 			<p class="lead">The loans are repaid from rent, yet the company that pays the rent explains little of what lenders charge.</p>
-			<p>{claim(cw[1] < credit.CoreWeave.yield_, `CoreWeave, which rents computing power to AI companies, pays ${pct(credit.CoreWeave.yield_)} on its own bonds. Loans that depend on its rent pay ${pct(cw[0])} to ${pct(cw[1])}, since a lender whose tenant fails still has a building to let.`)}</p>
-			<p>{claim(over[0] > 0, `Where Google, Meta, Amazon or Oracle stands behind the rent, it is the other way round. Those loans pay ${pts(over[0])} to ${pts(over[1])} points more than the same companies pay on their own bonds.`)}</p>
+			<p>{claim(cwYield[1] < credit.CoreWeave.yield_, `CoreWeave pays ${pct(credit.CoreWeave.yield_)} on its own bonds. Loans that depend on its rent yield ${pct(cwYield[0])} to ${pct(cwYield[1])}, since a lender whose tenant fails still has a building to let.`)} {claim(over[0] > 0, `Where Google, Meta, Amazon or Oracle stands behind the rent, it is the other way round. Those loans yield ${pts(over[0])} to ${pts(over[1])} percentage points more than the same companies pay on their own bonds.`)}</p>
 			<TwoPrices />
 		</div>
 	</section>
 
 	<section class="sec">
-		<h2>What the interest pays for</h2>
+		<h2>Loan by loan</h2>
 		<div class="body">
-			<p>Each yield is split into what a Treasury bond would pay, fair pay for the chance that the tenant fails, fair pay for the chance that the building is never finished, and what is left. The first three start from the market prices of that week.</p>
+			<p>{claim(base.coreweave < base.strong, `Each yield is split in the same four parts. For the four CoreWeave loans the measured risks explain most of the pay, and ${pts(base.coreweave)} percentage points are left on average. For the other nine the tenant is so safe that little can be explained, and ${pts(base.strong)} are left.`)}</p>
 			<YieldParts />
-			<p>{claim(allWorse.coreweave < 0 && allWorse.strong > 0.01, `The part left over does not mean the same thing for every loan. With all eight judgements in the valuation set to their worse end at once, the four loans that rest on CoreWeave go from ${pts(base.coreweave)} points of unexplained pay to ${pts(allWorse.coreweave)}: their price is a view on what an empty data center is worth. The other nine still pay ${pts(allWorse.strong)} points more than their risks.`)}</p>
 		</div>
 	</section>
 
 	<section class="sec">
-		<h2>The debt that falls due, and the buildings still unfinished</h2>
+		<h2>One bad year, and the wider market</h2>
 		<div class="body">
-			<p>{claim(cover[0] > 1.5, `${bn(due)} falls due between October 2030 and December 2031, and most of it will need new lenders. That is the smallest of the risks. The rent still to come at that point is worth ${times(cover[0])} to ${times(cover[1])} the debt.`)}</p>
-			<p>{claim(raylan.loss / stress.loss > 0.44, `A bad year before the buildings are finished would cost more. If CoreWeave, Fluidstack and Anthropic all stopped paying in late 2027, lenders would lose ${bn(stress.loss)} of the ${bn(stress.owed)} then owed, and nearly half of that at one site. Google has agreed to back Anthropic's rent there, but its backing starts only when each building is delivered.`)}</p>
+			<p>{claim(stress.loss / stress.owed > 0.2 && stress.lossMix < stress.loss, `Averages hide what a bad year would do. If CoreWeave, Fluidstack and Anthropic all stopped paying at the end of 2027 and every site had to be re-let in a glut, lenders would lose ${bn(stress.loss)} of the ${bn(stress.owed)} then owed. With the mix of endings the valuation thinks likely, they would lose ${bn(stress.lossMix)}.`)}</p>
+			<div class="stats">
+				<div><b>{bn(wider.fed, 0)}</b><span>of debt issued for advanced computing in the first ten months of 2026, by the Federal Reserve's count</span></div>
+				<div><b>{bn(wider.signed, 0)}</b><span>of leases that the five companies behind the rent have signed but not yet started, which appear on no balance sheet</span></div>
+				<div><b>{bn(wider.also)}</b><span>in six more loans of the same kind, from private issuers, which the report prices but cannot value</span></div>
+			</div>
 			<p class="buttons"><a class="button" href="/report/">Read the full report</a> <a class="button" href="/loans/">See the thirteen loans</a></p>
 		</div>
 	</section>

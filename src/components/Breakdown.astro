@@ -1,0 +1,25 @@
+---
+// The yield of the thirteen loans taken together, split into what it pays for.
+import { weighted as w, total, bn, pct, pts } from "../lib/data";
+const parts = [
+	{ k: "treasury", v: w.treasury, name: "Treasury yield", say: "The yield of US government bonds for the same payment dates. It pays for waiting, not for risk." },
+	{ k: "tenantPay", v: w.tenantPay, name: "Tenant risk", say: "Fair pay for the chance that the company behind the rent fails, read from the price of its own bonds." },
+	{ k: "buildingPay", v: w.buildingPay, name: "Building risk", say: "Fair pay for the chance that a site is not delivered and its tenant walks away." },
+	{ k: "unexplained", v: w.unexplained, name: "Not explained", say: "What is left: pay for risks the valuation does not measure, or does not measure as lenders do." },
+];
+const share = (v: number) => `${(v / w.yieldMarket) * 100}%`;
+let at = 0;
+---
+
+<figure class="breakdown" aria-label={`The ${pct(w.yieldMarket)} yield of the thirteen loans, split into four parts`}>
+	<p class="whole"><b>{pct(w.yieldMarket)}</b> a year is what the thirteen loans yield together, weighted by size ({bn(total)}).</p>
+	<svg class="split" width="100%" height="58" aria-hidden="true">
+		{parts.map((p) => {
+			const x = at;
+			at += p.v;
+			return <><rect class={`part p-${p.k}`} x={share(x)} width={share(p.v)} y="0" height="58" /><text class={`in p-${p.k}`} x={share(x + p.v / 2)} y="36" text-anchor="middle">{pts(p.v)}</text></>;
+		})}
+	</svg>
+	<dl>{parts.map((p) => <div><dt><i class={`box p-${p.k}`} />{p.name}</dt><dd class="n">{p.k === "treasury" ? pct(p.v) : `${pts(p.v)} percentage points`}</dd><dd>{p.say}</dd></div>)}</dl>
+	<figcaption>A percentage point is one hundredth of the amount lent, each year. Refinancing risk is measured too and comes to less than 0.01 percentage points.</figcaption>
+</figure>

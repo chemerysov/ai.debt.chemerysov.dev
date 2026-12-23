@@ -1,0 +1,28 @@
+---
+import YieldParts from "../components/YieldParts.astro";
+import { notes, strong, range, weighted as w, mean, base, wider, ig, fit, flex, by, claim, pct, pts, bn } from "../lib/data";
+const { no, title, id } = Astro.props;
+const pearl = by("bp");
+const extra = range(strong, (n) => n.chanceAtPrice);
+const site = flex.find((f) => f.key === "site")!;
+const hut = ig.filter((x) => x.spread).map((x) => x.spread!);
+---
+
+<section class="sec" id={id}>
+	<h2><span class="no">{no}</span>{title}</h2>
+	<div class="body">
+		<p class="lead">{claim(Math.abs(w.tenantPay + w.buildingPay - 0.0209) < 0.0006, `Tenant risk explains ${pts(w.tenantPay)} percentage points of the ${pct(w.yieldMarket)} and building risk ${pts(w.buildingPay)}. Together they are about half of what the loans pay above Treasuries.`)}</p>
+		<YieldParts />
+		<p>{`These are averages weighted by the size of each loan, which is what an investor holding all thirteen would earn. The plain average of the thirteen is a little lower, a yield of ${pct(mean.yieldMarket)} with ${pts(mean.unexplained)} percentage points not explained, because the largest loans pay the most.`}</p>
+		<p>{claim(pearl.unexplained < 0.013 && notes.every((n) => n.unexplained > 0.009), `Every loan pays something that the measured risks do not explain. The smallest amounts are ${pts(by("cc1").unexplained)} percentage points at APLD ComputeCo, the one finished site, and ${pts(pearl.unexplained)} at Black Pearl, whose rent Amazon guarantees and whose first hall is already earning.`)}</p>
+		<h3>What would explain the rest</h3>
+		<p>Four explanations are available, and they are not exclusive.</p>
+		<p><strong>The form of the loan.</strong> {claim(hut.length === 2, `Even the safest version of this promise pays more than the tenant's own bonds. Hut 8's two investment-grade bonds were sold in 2026 at ${Math.min(...hut)} and ${Math.max(...hut)} basis points over Treasuries, for rent backed by companies whose own bonds pay about 50 to 70. A buyer of one building's rent, through notes that few investors may hold and that seldom trade, asks about one percentage point for it. That is close to what is left at the best of the thirteen.`)}</p>
+		<p><strong>The state of this market.</strong> {claim(wider.basket[1] - wider.hy[1] > 190, `In June 2026 high-yield data center bonds paid about what other junk bonds paid. By mid-December they paid ${((wider.basket[1] - wider.hy[1]) / 100).toFixed(1)} percentage points more. Investors have been offered ${bn(wider.dcjunk, 0)} of them in a year. Those who already hold a good deal ask for more to take the next one, and if demand for AI fell, every one of these sites would suffer at once: a risk that cannot be spread by buying all thirteen.`)}</p>
+		<p><strong>Building risk, undercounted.</strong> {claim(fit.slope > 0 && site.worse.all < w.unexplained, `Section 4 gave three reasons to think lenders charge more for an unfinished site than the valuation allows. If the chance of a failed delivery were twice the valuation's, ${pts(w.unexplained - site.worse.all)} of the ${pts(w.unexplained)} percentage points would move from unexplained to explained.`)}</p>
+		<p><strong>Newness.</strong> The oldest of the loans is fourteen months old. Nobody has yet seen one refinanced, or fail, or seen what a bankruptcy court does with an AI lease.</p>
+		<h3>How large a hidden risk would close the gap</h3>
+		<p>{claim(extra[0] > 0.08, `One way to state the gap is to ask how large a further risk would close it. Lenders to the nine sites not let to CoreWeave would need to see an extra chance of ${pct(extra[0], 0)} to ${pct(extra[1], 0)} of losing 40% of their money at once, on top of everything above. That seems too much to be a single overlooked danger at buildings whose rent is backed by some of the strongest companies in the world. It is easier to believe as the sum of the four explanations.`)}</p>
+		<p>{claim(base.coreweave < base.strong, `For the four CoreWeave loans the picture is different. Their measured risks are large, and what is left, ${pts(base.coreweave)} percentage points on average, is smaller than for the others. Their prices are a view on one question, what an empty AI data center is worth, and section 5 shows how far the answer can move them.`)}</p>
+	</div>
+</section>

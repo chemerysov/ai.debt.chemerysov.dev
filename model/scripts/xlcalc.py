@@ -222,7 +222,7 @@ FN = dict(
     COVAR=covar, TEXT=lambda x, f: fmt(x, f), RSQ=lambda y, x: (lambda t: t[4] ** 2 / (t[3] * t[5]))(reg(y, x)), STEYX=steyx,
     CORREL=lambda y, x: (lambda t: t[4] / math.sqrt(t[3] * t[5]))(reg(y, x)), YEAR=lambda n: unserial(num(n)).year, MONTH=lambda n: unserial(num(n)).month,
     INT=E1(math.floor), DAY=lambda n: unserial(num(n)).day,
-    PRODUCT=lambda *a: math.prod(flat(a)), NORMSINV=lambda p: norminv(num(p)), CHIINV=lambda p, k: chisqinv(1 - num(p), num(k)), COUNTA=lambda *a: len([1 for q in a for x in items(q) if x is not None and x != '']), ROUND=lambda x, n: float(fmt(x, '0' + ('.' + '0' * int(n) if n else ''))))
+    PRODUCT=lambda *a: math.prod(flat(a)), NORMSINV=lambda p: norminv(num(p)), NORMSDIST=E1(lambda x: 0.5 * (1 + math.erf(x / math.sqrt(2)))), CHIINV=lambda p, k: chisqinv(1 - num(p), num(k)), COUNTA=lambda *a: len([1 for q in a for x in items(q) if x is not None and x != '']), ROUND=lambda x, n: float(fmt(x, '0' + ('.' + '0' * int(n) if n else ''))))
 
 class Parser:
     """Turns one formula into a function of nothing."""

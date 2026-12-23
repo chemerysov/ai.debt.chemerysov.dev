@@ -10,7 +10,7 @@ const size = `${Math.round(statSync("public/files/ai-data-center-debt.xlsx").siz
 		<h2>Files</h2>
 		<div class="body">
 			<p class="buttons"><a class="button" href="/files/ai-data-center-debt.pdf" download>Report (PDF)</a> <a class="button" href="/files/ai-data-center-debt.xlsx" download>Workbook (Excel, {size})</a></p>
-			<p>The workbook holds all thirteen valuations with their formulas. The assumptions are at the top of its Valuation sheet; change one and every loan is valued again. A green cell is a figure from a source, a yellow one a judgement, and an orange one a formula that takes figures from another sheet.</p>
+			<p>The workbook holds all thirteen valuations with their formulas, the six loans that are only priced, and the tables on the wider market. The assumptions are at the top of its Valuation sheet; change one and every loan is valued again. A green cell is a figure from a source, a yellow one a judgement, and an orange one a formula that takes figures from another sheet.</p>
 		</div>
 	</section>
 	<section class="sec" id="sources">
@@ -18,11 +18,14 @@ const size = `${Math.round(statSync("public/files/ai-data-center-debt.xlsx").siz
 		<div class="body">
 			<ul class="plain">
 				<li><strong>The loans.</strong> Contracts, presentations and quarterly reports that the developers filed with the <a href="https://www.sec.gov/edgar/search/">US Securities and Exchange Commission</a>. Each is linked from its <a href="/loans/">loan</a>.</li>
-				<li><strong>Prices.</strong> Daily holdings of <a href="https://www.ssga.com/us/en/intermediary/etfs/fund-finder">State Street's bond funds</a> (JNK, SPHY and SPIB) on 21 December 2026: market value divided by par value.</li>
+				<li><strong>Prices.</strong> Daily holdings of <a href="https://www.ssga.com/us/en/intermediary/etfs/fund-finder">State Street's bond funds</a> (JNK, SPHY, SPIB and SPBO) on 21 December 2026: market value divided by par value, which leaves accrued interest out.</li>
 				<li><strong>Treasury yields.</strong> <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve">US Department of the Treasury</a>, daily par yield curve, 21 December 2026.</li>
 				<li><strong>Yields of junk bonds by rating.</strong> ICE BofA US High Yield indices, 18 December 2026, from <a href="https://fred.stlouisfed.org/series/BAMLH0A2HYB">FRED</a>, Federal Reserve Bank of St. Louis.</li>
 				<li><strong>Ratings and coverage.</strong> Fitch Ratings, as published or reported by the press, November 2025 to November 2026.</li>
-				<li><strong>AI borrowing.</strong> Bank of America and Morgan Stanley, as reported by the press in December 2026.</li>
+				<li><strong>The wider market.</strong> Bank for International Settlements, <i>Quarterly Review</i>, March 2026; the Federal Reserve's count of debt issued for advanced computing, as reported on 13 November 2026; a Forbes analysis of FactSet data, as reported on 22 October 2026; American Compute, 19 December 2026, for spreads at issue, the investment-grade bonds and the Bank of America basket charted by Apollo.</li>
+				<li><strong>What the companies owe.</strong> Their latest quarterly reports, and Anthropic's amended registration statement of 17 November 2026.</li>
+				<li><strong>The six loans priced but not valued.</strong> Measured AI, 21 December 2026; PitchBook, 17 April 2026; press releases of the issuers and their lawyers.</li>
+				<li><strong>Failed projects.</strong> Moody's, <i>Default and Recovery Rates for Project Finance Bank Loans, 1983-2015</i>.</li>
 				<li><strong>Cyxtera's leases.</strong> Data Center Dynamics, August and September 2023.</li>
 			</ul>
 		</div>

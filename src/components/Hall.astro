@@ -1,7 +1,7 @@
 ---
 // The data hall: one cabinet for each loan, lit from the floor up by one unit for every $50m owed, in the color of the
 // company behind the rent. The same drawing is laid out twice, for wide and for narrow screens.
-import { backers, of, sum, bn, pct } from "../lib/data";
+import { backers, of, sum, bn, pct, pts } from "../lib/data";
 interface Props { narrow?: boolean }
 const { narrow = false } = Astro.props;
 const s = narrow
@@ -24,7 +24,8 @@ const groups = backers.map((b) => {
 const pad = narrow ? 2 : 7;
 ---
 
-<svg class:list={["hall", narrow ? "hall-narrow" : "hall-wide"]} viewBox={`0 0 ${s.W} ${s.H}`} role="group" aria-label="Thirteen data center cabinets, one for each loan, lit by one unit for every $50m owed">
+<div class:list={["hall-wrap", narrow ? "hall-narrow" : "hall-wide"]} data-hall>
+<svg class="hall" viewBox={`0 0 ${s.W} ${s.H}`} role="group" aria-label="Thirteen data center cabinets, one for each loan, lit by one unit for every $50m owed">
 	<defs>
 		{backers.map((b) => (
 			<pattern id={`${s.id}-${b}`} width={s.front} height={s.unit} patternUnits="userSpaceOnUse" y={floor % s.unit}>
@@ -40,8 +41,12 @@ const pad = narrow ? 2 : 7;
 	{groups.map((g) => (
 		<g>
 			{g.cabs.map(({ n, x, units }, i) => (
-				<a href={`/loans/#${n.key}`} class="cab" aria-label={`${n.name}: ${bn(n.size, 2)}, yield ${pct(n.yieldMarket)}, rent from ${n.tenant}`}>
-					<title>{`${n.name}, ${n.site}. ${bn(n.size, 2)} at ${pct(n.yieldMarket)}; rent from ${n.tenant}${n.tenant === n.behind ? "" : `, backed by ${n.behind}`}`}</title>
+				<a href={`/loans/#${n.key}`} class="cab" aria-label={`${n.name}: ${bn(n.size, 2)}, yield ${pct(n.yieldMarket)}, rent from ${n.tenant}`}
+					data-name={n.name}
+					data-what={`${bn(n.size, 2)} of senior secured notes, ${n.coupon}% due ${n.matures.slice(0, 4)}`}
+					data-rent={`Repaid from the rent ${n.tenant} pays ${n.dev === n.tenant ? "its own property company" : n.dev} for ${n.mw.toLocaleString("en-US")} MW${n.tenant === n.behind ? "" : `. ${n.behind} backs the rent once the buildings are delivered`}`}
+					data-where={`${n.site}. ${n.status.split(";")[0]}`}
+					data-nums={`Yields ${pct(n.yieldMarket)} a year, of which ${pts(n.unexplained)} percentage points are not explained by measured risk`}>
 					<line class={`feed c-${g.b}`} x1={x + s.front / 2} x2={x + s.front / 2} y1={s.top - 15} y2={floor - tall - 2 * pad - s.dy / 2} />
 					<polygon class="side" points={`${x + s.front},${floor} ${x + s.front + s.dx},${floor - s.dy} ${x + s.front + s.dx},${floor - tall - 2 * pad - s.dy} ${x + s.front},${floor - tall - 2 * pad}`} />
 					<polygon class="lid" points={`${x},${floor - tall - 2 * pad} ${x + s.dx},${floor - tall - 2 * pad - s.dy} ${x + s.front + s.dx},${floor - tall - 2 * pad - s.dy} ${x + s.front},${floor - tall - 2 * pad}`} />
@@ -59,3 +64,5 @@ const pad = narrow ? 2 : 7;
 		</g>
 	))}
 </svg>
+<div class="hall-card" hidden><strong></strong><p></p><p></p><p></p><p class="nums"></p></div>
+</div>

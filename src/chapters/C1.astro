@@ -1,0 +1,39 @@
+---
+import { notes, also, sum, wider, by, pct, bn, claim } from "../lib/data";
+const { no, title, id } = Astro.props;
+const raylan = by("raylan");
+---
+
+<section class="sec" id={id}>
+	<h2><span class="no">{no}</span>{title}</h2>
+	<div class="body">
+		<p class="lead">A developer signs a long lease with a company that needs computers, then borrows against that lease to build the place they will stand in.</p>
+		<p>A data center is a building full of computers, with the power supply and cooling to run them. AI needs more of both than older buildings can give, and the companies that need it would often rather rent than build. So developers, several of them former bitcoin miners with a power connection to spare, build to order.</p>
+		<p>The borrower is a new company that owns nothing except the site, the lease and a few bank accounts. It sells notes, a kind of bond, to large investors. The rent pays the interest and a little of the principal each year. The rest falls due after about five years, long before the lease ends, and has to be borrowed again.</p>
+		<h3>What lenders can and cannot claim</h3>
+		<p>Lenders have first claim on everything the borrower owns, and on nothing else:</p>
+		<ul class="plain">
+			<li><strong>The lease</strong>, usually for 10 to 20 years, under which the tenant also pays most running costs. The rent is paid into accounts pledged to the lenders.</li>
+			<li><strong>The building</strong>, which they can take over and let to somebody else.</li>
+			<li><strong>The money raised</strong>, which stays in pledged accounts until it is spent on the building, with a reserve of about six months of debt payments.</li>
+			<li><strong>The developer's promise to finish</strong> the building if the money runs out. It is the only claim lenders have on the developer.</li>
+		</ul>
+		<p>They have no claim on the tenant beyond the rent. If the tenant fails, lenders do not stand in line with its other creditors for the debt; they are a landlord with a building and a broken lease. Whether that is better or worse than being an ordinary creditor of the same company is the subject of this report.</p>
+		<h3>Three dates in the life of a loan</h3>
+		<ul class="plain">
+			<li><strong>Delivery.</strong> Until the building is handed over the tenant pays little or nothing, and interest comes out of the money raised.</li>
+			<li><strong>The first date for early repayment</strong>, two years after the loan is sold. From then the borrower may repay at par plus half a year's interest, a year later at par plus a quarter, and after that at par. A borrower whose site is finished and whose tenant is sound will do so, to borrow more cheaply.</li>
+			<li><strong>Maturity</strong>, in 2030 or 2031, when most of the principal is still owed.</li>
+		</ul>
+		<h3>The thirteen loans</h3>
+		<p>{claim(also.length === 6, `The group is made up of the loans of this kind, sold in dollars between October 2025 and December 2026, whose contract, tenant and price could all be found in public. They pay for ${Math.round(sum(notes, (n) => n.mw)).toLocaleString("en-US")} megawatts (MW) of computing load: the electrical power reserved for the computers, which is the unit in which data centers are leased. Where a rating could be found it is in the BB range, the highest below investment grade. Six more loans of the same kind, ${bn(wider.also)} in all, come from private companies that publish no contract. They are priced in section 9 but not valued.`)}</p>
+		<div class="scroll" tabindex="0" role="region" aria-label="The thirteen loans">
+			<table>
+				<thead><tr><th scope="col">Loan</th><th scope="col" class="t">Tenant</th><th scope="col" class="t">Behind the rent</th><th scope="col">Principal</th><th scope="col">Coupon</th><th scope="col">Price</th><th scope="col">Yield</th></tr></thead>
+				<tbody>{[...notes].sort((x, z) => z.size - x.size).map((n) => <tr><th scope="row"><a href={`/loans/#${n.key}`}>{n.name}</a></th><td class="t">{n.tenant}</td><td class="t">{n.behind}</td><td>{bn(n.size, 2)}</td><td>{n.coupon.toFixed(3)}%</td><td>{n.price.toFixed(1)}</td><td>{pct(n.yieldMarket)}</td></tr>)}</tbody>
+			</table>
+		</div>
+		<p>{`Prices come from the daily holdings of State Street's bond funds, which own these notes, on 21 December 2026: the market value of each holding divided by its face value. They leave out interest accrued since the last payment. ${raylan.name}, the largest of the thirteen at ${bn(raylan.size, 2)}, was sold at ${raylan.issue} on 16 December and the funds already hold it at ${raylan.price.toFixed(2)}.`}</p>
+		<p>A yield here is the return a year to maturity at that price, counting the scheduled repayments. For the three loans that trade above par the borrower's right to repay early could lower it a little; the lowest of those returns, the yield to worst, is in the workbook and differs by 0.2 percentage points at most.</p>
+	</div>
+</section>

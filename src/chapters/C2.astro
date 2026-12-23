@@ -1,0 +1,43 @@
+---
+import Wider from "../components/Wider.astro";
+import Signed from "../components/Signed.astro";
+import { notes, ig, wider, weighted as w, word, claim, pts, bn } from "../lib/data";
+const { no, title, id } = Astro.props;
+const withSpread = notes.filter((n) => n.issueSpread);
+const wide = withSpread.filter((n) => (n.yieldMarket - n.treasury) * 10000 > n.issueSpread!);
+const ant = wider.anthropic;
+---
+
+<section class="sec" id={id}>
+	<h2><span class="no">{no}</span>{title}</h2>
+	<div class="body">
+		<p class="lead">{claim(wider.dcjunk > wider.valued, `The thirteen loans are the riskiest public corner of a far larger market. Companies issued about ${bn(wider.fed, 0)} of debt for advanced computing in the first ten months of 2026, five times the amount of 2023.`)}</p>
+		<Wider />
+		<p>Most of that money is borrowed by the large technology companies in their own names. The rest is raised by companies set up to own one campus, and comes in two forms.</p>
+		<h3>The same promise, in two forms</h3>
+		<p>{`The first form is investment grade. Six bonds, ${bn(wider.ig)} in all, each pay for one campus leased to one tenant and are repaid in full from the rent over 10 to 23 years, so nothing is left to refinance.`}</p>
+		<div class="scroll" tabindex="0" role="region" aria-label="Investment-grade bonds on single campuses">
+			<table>
+				<thead><tr><th scope="col">Issuer</th><th scope="col" class="t">Tenant</th><th scope="col">Principal</th><th scope="col">Coupon</th><th scope="col">Repaid by</th><th scope="col" class="t">Rating</th></tr></thead>
+				<tbody>{ig.map((x) => <tr><th scope="row">{x.name}</th><td class="t">{x.tenant}</td><td>{bn(x.size, 1)}</td><td>{x.coupon.toFixed(3)}%</td><td>{x.due}</td><td class="t">{x.rating}</td></tr>)}</tbody>
+			</table>
+		</div>
+		<p>The second form is the subject of this report: five-year notes that repay little before they fall due. Developers and computing companies sold $37bn of them for US data centers in 2026 to mid-October, against $8.6bn in all of 2025. A lease from Amazon does not make such a loan investment grade. Black Pearl Compute and Hut 8's Beacon Point bond were sold four months apart with the same coupon, 6.125% and 6.129%, to tenants of the same quality. The first is rated three notches lower, because its lenders must be refinanced in 2031 and the second's need not be.</p>
+		<p>The Bank for International Settlements calls arrangements like these shadow borrowing: obligations that work like debt for the tenant but sit outside its balance sheet.</p>
+		<h3>The leases behind the loans</h3>
+		<p>{claim(wider.signed > 900000, `The rent that repays these loans is a small part of what the tenants have promised. The five companies behind the thirteen loans have signed ${bn(wider.signed, 0)} of leases that have not yet started. Accounting rules keep a lease off the balance sheet until the building is handed over, so none of this appears as a liability today.`)}</p>
+		<Signed />
+		<p>{`Anthropic, the tenant of the largest loan, is not in the chart because it has no bonds. Its filing for a public listing gives ${bn(ant, 0)} of purchase commitments and leases, mostly for computing, of which $70.7bn falls due within twelve months. It had $131.8bn of cash and revenue of $33.2bn in the first nine months of 2026.`}</p>
+		<h3>How prices moved in 2026</h3>
+		<p>{claim(wider.basket[1] > 2 * wider.basket[0], `Lenders welcomed these loans in the spring and turned on them in the autumn. A basket of 24 high-yield data center bonds kept by Bank of America paid about ${wider.basket[0]} basis points over Treasuries in June (100 basis points are one percentage point) and about ${wider.basket[1]} in mid-December. Junk bonds in general went from ${wider.hy[0]} at their best in August to ${wider.hy[1]}.`)}</p>
+		<p>{`CoreWeave set the pace. Insuring its debt against default for five years cost ${wider.cds[0]} basis points a year in December 2025, ${wider.cds[1]} in June 2026 and a record of about ${wider.cds[2].toLocaleString("en-US")} in mid-October, when a week of selling took average yields on junk-rated data center bonds to nearly 10%. Standard & Poor's cut Oracle to BBB-, the lowest investment grade, in July and put Meta on a negative outlook in November.`}</p>
+		<p>{claim(wide.length === 5 && wide.filter((n) => n.behind === "CoreWeave").length === 3 && wide.some((n) => n.behind === "Oracle"), `The thirteen loans did not all move the same way. Of the ${word(withSpread.length)} whose spread at issue is known, five pay more over Treasuries now than when they were sold: three that rest on CoreWeave, the one that rests on Oracle, and Stingray Compute. Seven pay less. Most of those were sold in late 2025, before their buildings were delivered, or in December 2026 at yields set to clear a wary market. Together the thirteen pay ${pts(w.yieldMarket - w.treasury)} percentage points over Treasuries.`)}</p>
+		<div class="scroll" tabindex="0" role="region" aria-label="Spread at issue and now">
+			<table>
+				<thead><tr><th scope="col">Loan</th><th scope="col" class="t">Sold</th><th scope="col">Issue price</th><th scope="col">Spread at issue</th><th scope="col">Price now</th><th scope="col">Spread now</th></tr></thead>
+				<tbody>{[...notes].sort((x, z) => z.yieldMarket - z.treasury - (x.yieldMarket - x.treasury)).map((n) => <tr><th scope="row">{n.name}</th><td class="t">{n.priced}</td><td>{n.issue}</td><td>{n.issueSpread ?? "not known"}</td><td>{n.price.toFixed(1)}</td><td>{Math.round((n.yieldMarket - n.treasury) * 10000)}</td></tr>)}</tbody>
+			</table>
+		</div>
+		<p>Spreads are in basis points. At issue they are measured against the five-year Treasury yield of the pricing date, as American Compute calculates them; now, against Treasury yields for each loan's own payment dates.</p>
+	</div>
+</section>

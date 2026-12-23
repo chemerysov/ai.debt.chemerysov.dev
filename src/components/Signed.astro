@@ -1,0 +1,22 @@
+---
+// Leases signed but not yet started: obligations that appear on no balance sheet.
+import Fig from "./Fig.astro";
+import Heads from "./Heads.astro";
+import { owing, wider, bn } from "../lib/data";
+const rows = [...owing].sort((a, z) => z.leases_signed - a.leases_signed);
+const w = (x: number) => `${(x / 400000) * 100}%`;
+---
+
+<Fig title="What the five companies behind the rent owe" note={`Latest quarterly reports. Leases signed but not yet started are undiscounted and appear on no balance sheet; together they come to ${bn(wider.signed, 0)}. Debt is long-term debt, for Oracle non-current borrowings, for CoreWeave all debt.`} head={["Company", "At", "Debt", "Leases signed, not started"]} rows={rows.map((r) => [r.name, r.at, bn(r.debt), bn(r.leases_signed)])}>
+	<ul class="key" aria-label="Parts"><li><i class="box c-ink" />debt</li><li><i class="box p-tenantPay" />leases signed but not yet started</li></ul>
+	<div class="rows short">
+		<Heads left="Company" right="Leases" />
+		{rows.map((r) => (
+			<div class="row">
+				<span class="name">{r.name}</span>
+				<svg height="34" width="100%" aria-hidden="true"><rect class="bar c-ink" x="0" width={w(r.debt)} y="3" height="12" /><rect class="bar p-tenantPay" x="0" width={w(r.leases_signed)} y="19" height="12" /></svg>
+				<span class="figure">{bn(r.leases_signed, 0)}</span>
+			</div>
+		))}
+	</div>
+</Fig>

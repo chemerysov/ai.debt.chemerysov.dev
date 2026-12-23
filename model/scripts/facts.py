@@ -29,9 +29,9 @@ def bond(**k): B.append(k)
 
 # cash: cash available for debt service by calendar year. repay: scheduled repayments. est: True where no company forecast is public.
 bond(key='raylan', name='Raylan Finance', site='Hawesville, Kentucky', dev='TeraWulf', tenant='Anthropic', behind='Google', early='BB', mw=401,
-     size=5250, coupon=10.25, issue=97.5, mat=D(2031, 12, 28), accr=D(2026, 12, 28), price=97.5, done=D(2028, 6, 30), lease=D(2048, 3, 31), dsra=275,
+     size=5250, coupon=10.25, issue=97.5, mat=D(2031, 12, 15), accr=D(2026, 12, 28), price=99.751, done=D(2028, 6, 30), lease=D(2048, 3, 31), dsra=275,
      cash=grow(ys(2027, [33, 515, 613, 630, 647]), 2047, .03), repay=ys(2028, [42, 33, 56, 81]), rent=731, noi=613, nyr=2029, signed='Jul 2026', est=False,
-     pricenote='issue price, set on 16 December 2026; the notes close on 28 December 2026 and are in no fund yet',
+     pricenote=FUND + '. The notes were priced at 97.5 on 16 December 2026 and close on 28 December 2026; the funds hold them ahead of closing',
      status='Under construction; buildings due from the fourth quarter of 2027 to the second quarter of 2028',
      behindnote="Google backs the rent of each building only once its last data hall is delivered. Until then the lease rests on Anthropic, which has no rating of its own; the BB index stands in for it",
      cashnote='TeraWulf, financial summary filed 14 December 2026, to 2031; then 3% growth a year, the growth of rent in that table. Offers to buy notes back early are left out',
@@ -114,4 +114,91 @@ bond(key='sting', name='Stingray Compute', site='Andrews, Texas', dev='Cipher Di
      cashnote='Cipher Digital, presentation filed 8 June 2026', repaynote='Cipher Digital, the same table', leasenote='15-year lease, three 5-year extensions',
      src=[('Presentation', '1819989/000095010326008635/dp248110_ex9901.htm'), ('Indenture', '1819989/000095010326008994/dp248453_ex0401.htm')])
 
-ALSO = [dict(name='Edged Compute', size=1300, coupon=7.5, mat=D(2031, 4, 30), price=84.826, note='Aurora, Illinois and Atlanta, Georgia; leased to CoreWeave (72 MW) and Alibaba Cloud (42 MW). The issuer is private and its contract is not public, so the notes are priced here but not valued')]
+
+# ---------------------------------------------------------------- the wider picture (review of 23 December 2026)
+# Each loan can be repaid early from the second anniversary of issue at par plus half the coupon, a year later at par plus a quarter, then at par (indentures, "Optional Redemption").
+# What the companies behind the rent owe, $m, from their latest quarterly reports. leases_signed = leases signed but not yet started, undiscounted, which appear on no balance sheet.
+BACKERS = {
+    'CoreWeave': dict(at='30 September 2026', debt=46873, leases=19346, leases_signed=47400, cash=4122, cfo=None, capex=None, src='CoreWeave, Form 10-Q for September 2026',
+                      note='Recourse debt $41.6bn and non-recourse debt $5.3bn; equity $4.0bn. Third-quarter revenue $3,661m, operating income $207m, net interest expense $846m'),
+    'Oracle': dict(at='30 November 2026', debt=124927, leases=53003, leases_signed=263000, cash=None, cfo=29510, capex=59324, months=6, src='Oracle, Form 10-Q for November 2026',
+                   note='Non-current borrowings only; contracts signed with customers but not yet billed (remaining performance obligations) $638bn'),
+    'Meta': dict(at='30 September 2026', debt=80922, leases=None, leases_signed=355730, cash=None, cfo=96873, capex=83055, months=9, src='Meta Platforms, Form 10-Q for September 2026', note='Long-term debt'),
+    'Google': dict(at='30 September 2026', debt=125102, leases=24213, leases_signed=130500, cash=None, cfo=127149, capex=131953, months=9, src='Alphabet, Form 10-Q for September 2026', note='Long-term debt'),
+    'Amazon': dict(at='30 September 2026', debt=173125, leases=None, leases_signed=164922, cash=None, cfo=168300, capex=215192, months=12, src='Amazon.com, Form 10-Q for September 2026', note='Long-term debt; cash flow and capital expenditure for the twelve months'),
+}
+# The developers, $m: debt of the whole group (the notes valued here included), cash, equity.
+DEVELOPERS = {
+    'TeraWulf': dict(at='30 September 2026', debt=5232, cash=1602, equity=None, note='Of which $2.5bn convertible notes of the parent, which also guarantees completion at Barker and Hawesville'),
+    'Cipher Digital': dict(at='30 September 2026', debt=5560, cash=656, equity=600, note=''),
+    'Applied Digital': dict(at='31 August 2026', debt=6264, cash=2950, equity=1602, note='Before APLD ComputeCo 4'),
+    'Core Scientific': dict(at='30 September 2026', debt=4302, cash=804, equity=-1092, note='Left Chapter 11 in January 2024'),
+    'Galaxy Digital': dict(at='30 September 2026', debt=6748, cash=1325, equity=1914, note=''),
+    'CleanSpark': dict(at='30 September 2026', debt=4081, cash=205, equity=786, note=''),
+}
+# Loans of the same kind that are rated investment grade and repaid in full from rent: the same promise without the balloon.
+HUT8 = [dict(name='Hut 8 DC (River Bend, Louisiana)', size=3250, coupon=6.192, mat=D(2042, 11, 15), priced=D(2026, 4, 28), mw=245, note='Fully repaid from rent by 2042; rated investment grade'),
+        dict(name='Beacon Point DC (Nueces County, Texas)', size=4250, coupon=6.129, mat=D(2042, 11, 30), priced=D(2026, 6, 5), mw=352, note='Tenant rated AA- or higher; fully repaid from rent by 2042')]
+
+# Terms added in the review. call: first date the issuer may repay early at par plus half the coupon (indentures, "Optional Redemption"); a year later the premium halves, then it is par.
+# ispread: spread at issue over the 5-year Treasury, basis points. rating: of the notes, where a public source gives it.
+AMC = 'American Compute, "High Yield Data Center Bonds", 19 December 2026'
+EXTRA = {
+    'raylan': dict(call=D(2028, 12, 15), priced='Dec 2026', ispread=618, rating='', callnote='not yet filed; assumed to follow the other twelve'),
+    'helios': dict(call=D(2028, 8, 1), priced='Jul 2026', ispread=541, rating='BB- (S&P, Fitch)'),
+    'corz': dict(call=D(2028, 5, 15), priced='Apr 2026', ispread=402, rating='BB- (Fitch)', fitx=3.9,
+                 fitnote="CoreWeave paid for the equipment inside these buildings and owns it until its licences end (Core Scientific, description of the sites, 21 April 2026). Of the $5.5bn the sites cost, the owner pays for $1.5m per MW; the rest is about $7.8m per MW, and a new tenant is assumed to buy it from CoreWeave's creditors for half"),
+    'wulf': dict(call=D(2027, 10, 15), priced='Oct 2025', ispread=420, rating='Ba2 (Moody\'s)'),
+    'cc1': dict(call=D(2027, 12, 15), priced='Nov 2025', ispread=634, rating=''),
+    'clsk': dict(call=D(2028, 10, 1), priced='Sep 2026', ispread=338, rating=''),
+    'cc2': dict(call=D(2028, 3, 15), priced='Mar 2026', ispread=356, rating='BB category (Fitch)'),
+    'bp': dict(call=D(2028, 2, 15), priced='Feb 2026', ispread=229, rating='Ba2 (Moody\'s), BB- (Fitch)'),
+    'barber': dict(call=D(2027, 11, 15), priced='Nov 2025', ispread=341, rating='BB- (Fitch)'),
+    'cc3': dict(call=D(2028, 6, 15), priced='Jun 2026', ispread=284, rating='BB- (Fitch)'),
+    'cc4': dict(call=D(2028, 12, 15), priced='Dec 2026', ispread=478, rating='', ispreadnote='own arithmetic: yield at the issue price of 95.607 less the 5-year Treasury yield of 8 December 2026'),
+    'flash': dict(call=D(2027, 12, 31), priced='Dec 2025', ispread=None, rating=''),
+    'sting': dict(call=D(2028, 6, 15), priced='Jun 2026', ispread=188, rating=''),
+}
+for b in B: b.update(EXTRA[b['key']])
+
+CREDIT['Nvidia'] = [(4.5, D(2031, 6, 15), 95.542), (2.0, D(2031, 6, 15), 85.802)]
+
+# Loans of the same kind whose issuers are private: the funds price them, but no contract or forecast is public, so they are priced and not valued.
+ALSO = [
+    dict(name='Meridian Arc HoldCo', size=5700, coupon=6.25, mat=D(2031, 4, 30), price=91.099, mw=430, tenant='Fluidstack', behind='Google', dev='Next Frontier and Fluidstack',
+         note='New Lebanon, Indiana. Leased to Fluidstack for 15 years, the lease guaranteed by Google. Sold at par in April 2026, the largest loan of the kind; Fitch rated it BB and put debt at about 92% of cost',
+         src='PitchBook, 17 April 2026; Latham & Watkins, April 2026'),
+    dict(name='PR RNO Property Owner 1', size=4585, coupon=6.5, mat=D(2031, 5, 1), price=81.733, mw=200, tenant='Nvidia', behind='Nvidia', dev='Fleet Data Centers (Tract Capital)',
+         note='Peru Ridge, Storey County, Nevada. Leased to Nvidia for 16.4 years at a rent of 9.5% of what the campus costs to build. Sold before building permits or a long-term power contract; a ruling on the power supply is due from Nevada\'s utilities commission by 31 December 2026',
+         src='Cahill, 1 May 2026; Measured AI, 21 December 2026'),
+    dict(name='SV RNO Property Owner 1', size=3800, coupon=5.875, mat=D(2031, 3, 1), price=81.297, mw=200, tenant='Nvidia', behind='Nvidia', dev='Fleet Data Centers (Tract Capital)',
+         note='South Valley, Storey County, Nevada. The sister campus of Peru Ridge, on the same terms',
+         src='Cahill, 24 February 2026; Measured AI, 21 December 2026'),
+    dict(name='Zenith Arc', size=2250, coupon=8.875, mat=D(2031, 8, 31), price=86.884, mw=None, tenant='Jane Street', behind=None, dev='',
+         note='Oklahoma; reported to be leased to the trading firm Jane Street, which has no bonds in these funds', src='press reports'),
+    dict(name='Edged Compute', size=1300, coupon=7.5, mat=D(2031, 4, 30), price=84.826, mw=114, tenant='CoreWeave and Alibaba Cloud', behind='CoreWeave', dev='Edged',
+         note='Aurora, Illinois and Atlanta, Georgia; leased to CoreWeave (72 MW) and Alibaba Cloud (42 MW)', src='Bloomberg, 20 April 2026'),
+    dict(name='Yondr JK 1', size=715, coupon=6.875, mat=D(2031, 6, 30), price=85.607, mw=48, tenant='not named', behind=None, dev='Yondr and JK Land Holdings',
+         note='Loudoun County, Virginia; one 48 MW building', src='DatacenterDynamics, 25 June 2026'),
+]
+# Investment-grade bonds on single leased campuses: the same promise, repaid in full from rent over 10 to 23 years. spread: over the 10-year Treasury on the pricing date, basis points.
+IG = [
+    dict(name='Beignet Investor (Hyperion, Louisiana)', tenant='Meta', size=27300, coupon=6.581, due=2049, rating='A+ (S&P)', priced='Oct 2025', spread=None),
+    dict(name='Sopaipilla Investor (El Paso, Texas)', tenant='Meta', size=12500, coupon=7.5, due=2048, rating='A+ (S&P), AA- (Fitch)', priced='Jul 2026', spread=None),
+    dict(name='RD Michigan Property Owner I', tenant='Oracle', size=14000, coupon=7.5, due=2045, rating='BBB (KBRA)', priced='Apr 2026', spread=None),
+    dict(name='QTS Fayetteville I (Georgia)', tenant='Microsoft', size=4600, coupon=5.7, due=2036, rating='Baa2 (Moody\'s)', priced='', spread=None),
+    dict(name='Beacon Point DC (Texas)', tenant='not named, rated AA- or higher', size=4250, coupon=6.129, due=2042, rating='Baa2 (Moody\'s)', priced='Jun 2026', spread=158),
+    dict(name='Hut 8 DC (River Bend, Louisiana)', tenant='Fluidstack, backed by Google', size=3250, coupon=6.192, due=2042, rating='BBB- (S&P, Fitch)', priced='Apr 2026', spread=183),
+]
+IG_SRC = 'American Compute, "Why Data Center Bonds Fell in 2026", 19 December 2026, from issuers\' releases and Apollo, "2027 Data Center Outlook", December 2026; spreads: coupon less the 10-year Treasury yield on the pricing date'
+# The market around the loans.
+MARKET = dict(
+    fed=(680000, 'Debt issued for advanced computing, January to October 2026', 'Federal Reserve count, as reported on 13 November 2026'),
+    dcbonds=(80000, 'Bonds sold to pay for US data centers, 2026 to mid-October', 'Forbes analysis of FactSet data, as reported on 22 October 2026'),
+    dcjunk=(37000, 'Of which rated below investment grade (16 projects)', 'the same analysis; $8.6bn of $36bn in 2025'),
+    anthropic=(900900, 'Anthropic: purchase commitments and leases, mostly for computing, at 30 September 2026', 'Anthropic, amended Form S-1, 17 November 2026; $70.7bn of it falls due within twelve months, against $131.8bn of cash and $33.2bn of revenue in the first nine months of 2026'),
+    basket=((270, 'June 2026'), (580, 'mid-December 2026'), 'Spread of a Bank of America basket of 24 high-yield data center bonds, basis points', 'Apollo, "2027 Data Center Outlook", December 2026, as read by American Compute'),
+    hy=((260, '28 August 2026'), (371, '17 December 2026'), 'Spread of the ICE BofA US High Yield index, basis points', 'FRED'),
+    cds=((881, 'December 2025'), (452, 'June 2026'), (1195, 'mid-October 2026'), 'Cost of insuring CoreWeave\'s debt for five years, basis points a year', 'The Next Web, 11 June 2026; Bloomberg, October 2026'),
+    vol=(0.155, 'Yearly volatility of the yield of BB-rated bonds', 'Standard deviation of daily changes in the logarithm of the ICE BofA BB US High Yield effective yield, December 2023 to December 2026 (FRED), times the square root of 252'),
+)

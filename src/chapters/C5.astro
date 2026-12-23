@@ -1,0 +1,42 @@
+---
+import LoanPerMw from "../components/LoanPerMw.astro";
+import Endings from "../components/Endings.astro";
+import Flex from "../components/Flex.astro";
+import { notes, of, market, assumptions as a, endings, flex, base, allWorse, by, claim, pct, pts, bn } from "../lib/data";
+const { no, title, id } = Astro.props;
+const helios = by("helios"), corz = by("corz");
+const cw = of("CoreWeave");
+const equip = flex.find((f) => f.key === "equip")!;
+const e = endings(helios);
+---
+
+<section class="sec" id={id}>
+	<h2><span class="no">{no}</span>{title}</h2>
+	<div class="body">
+		<p class="lead">If the tenant fails, the loan is worth what the site can still earn.</p>
+		<p>{`Rents differ a good deal. After running costs, Galaxy's Helios site is due to earn $${Math.round(helios.rent)} a month for each kilowatt, and Core Scientific's five sites $${Math.round(corz.rent)}, from the same tenant. The five leases signed by Amazon, Meta and Oracle average $${Math.round(market)}. Those companies could have gone anywhere, so their mean is taken as the market rent for sites like these.`}</p>
+		<p>A rent far above the market helps while the tenant pays and is lost when it stops. What protects a lender then is having lent little for each megawatt.</p>
+		<LoanPerMw />
+		<h3>Four endings</h3>
+		<p>American bankruptcy law gives a failed tenant two choices: keep a lease and pay it in full, or give it up. In practice there is a third, which is to keep it at a lower rent with the landlord's agreement, because the landlord's alternative is an empty building. The valuation therefore asks two questions of every failure, and gives each answer an even chance.</p>
+		<ul class="plain">
+			<li><strong>Is the site kept?</strong> If the tenant or the buyer of its business still needs the computers, rent resumes after {a.dA} months, at the lower of the contract rent and the market rent. If not, the site is let to somebody else after a refit costing ${a.fit}m per megawatt.</li>
+			<li><strong>Is there a glut?</strong> In an ordinary market a new tenant is found in {a.dB} months at the market rent. In a glut it takes {a.dC} months and the rent is {a.cut * 100}% of the market rent.</li>
+		</ul>
+		<p>{`A landlord whose lease is given up also has a claim on the failed tenant for lost rent. The Bankruptcy Code caps it at the greater of one year's rent and ${a.capS * 100}% of the rent still to come, up to three years, and it is paid at whatever rate the tenant's other creditors receive, taken here as ${a.RUc * 100}%.`}</p>
+		<Endings />
+		<p>{claim(e.reletGlut < 0.55 && e.kept > 0.9, `The endings are far apart. If CoreWeave stopped paying at the end of 2027, Galaxy Helios II would recover ${pct(e.kept, 0)} of its debt in the best of them and ${pct(e.reletGlut, 0)} in the worst. For a tenant as safe as Amazon the spread hardly matters, since the chance of ever being in any of them is so small.`)}</p>
+		<h3>Why even odds</h3>
+		<p>These shares are judgements, since no AI tenant of this size has failed yet. The nearest case is Cyxtera, which leased about 40 of its 60 or so data centers and filed for bankruptcy in 2023. Press reports name at least five leases that it gave up. Most of the rest went to the buyer of its business. That would argue for more than an even chance that a site is kept.</p>
+		<p>The argument the other way is that Cyxtera failed under its debts while demand for its data centers held. A company like CoreWeave is more likely to fail because customers stop renting AI computers, and it has $47bn of leases signed and not yet started to choose among. It would keep the cheapest and the busiest. An even chance is where the valuation settles.</p>
+		<h3>A site whose equipment belongs to the tenant</h3>
+		<p>{claim(corz.perMw < 6 && corz.equipment > 0, `Core Scientific's loan looks the safest of the CoreWeave four: $${corz.perMw.toFixed(1)}m of debt per megawatt against $${helios.perMw.toFixed(1)}m at Helios. The reason is that CoreWeave paid for most of the building work, about $4.4bn of the $5.5bn the five sites cost, and the lender financed little more than the shell. CoreWeave owns the equipment it paid for until its contracts end. If it failed and gave up the sites, a new tenant would have to buy that equipment from CoreWeave's creditors or replace it.`)}</p>
+		<p>{claim(equip.worse.notes.corz < equip.better.notes.corz, `The valuation assumes it is bought for half of what it cost, $${corz.equipment}m per megawatt. Without that charge the loan would be covered in almost every ending. With it, the worst ending returns ${pct(corz.backHarsh, 0)}. At the full cost of the equipment the pay not explained on this loan would be ${pts(equip.worse.notes.corz)} percentage points, and at no cost ${pts(equip.better.notes.corz)}.`)}</p>
+		<h3>What today's prices assume</h3>
+		<p>{claim(cw.every((n) => n.recoveryAtPrice < n.recovery), `The prices can also be read backwards, to find what share of their money lenders expect to get back if CoreWeave fails. For its four loans the answers are ${cw.map((n) => pct(n.recoveryAtPrice, 0)).join(", ").replace(/, ([^,]*)$/, " and $1")}. The valuation's own figures are ${cw.map((n) => pct(n.recovery, 0)).join(", ").replace(/, ([^,]*)$/, " and $1")}, each a little higher. The two agree on the order of the loans and differ by a few points on the level.`)}</p>
+		<h3>How much depends on judgement</h3>
+		<p>Each judgement was moved to a worse and a better value, one at a time, and then all of them to the worse value at once.</p>
+		<Flex />
+		<p>{claim(allWorse.coreweave < -0.05 && Math.abs(allWorse.strong) < 0.01, `The two groups part here. For the other nine loans no single change moves the result by more than half a percentage point. For CoreWeave's loans almost every one does, and with all of them at the worse end the pay not explained goes from ${pts(base.coreweave)} percentage points to ${pts(allWorse.coreweave)}. Anyone who expects failed tenants to leave behind buildings that nobody wants can justify today's prices, and much lower ones.`)}</p>
+	</div>
+</section>

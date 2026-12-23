@@ -1,0 +1,45 @@
+---
+import TwoPrices from "../components/TwoPrices.astro";
+import Chances from "../components/Chances.astro";
+import Tex from "../components/Tex.astro";
+import { notes, total, credit, index, of, strong, range, sum, stress, flex, base, recoveryBonds, by, claim, pct, pts, bn } from "../lib/data";
+const { no, title, id } = Astro.props;
+const cw = range(of("CoreWeave"), (n) => n.yieldMarket);
+const over = range(strong, (n) => n.yieldMarket - n.own);
+const share = (b: string) => sum(of(b), (n) => n.size) / total;
+const five = (h: number) => 1 - Math.exp(-5 * h);
+const recov = flex.find((f) => f.key === "recov")!;
+---
+
+<section class="sec" id={id}>
+	<h2><span class="no">{no}</span>{title}</h2>
+	<div class="body">
+		<p class="lead">{claim(share("Google") + share("CoreWeave") > 0.7, `Five companies stand behind all thirteen loans, and two of them behind ${Math.round((share("Google") + share("CoreWeave")) * 100)}% of the money.`)}</p>
+		<p>Amazon and Meta guarantee the rent of their own subsidiaries, and Oracle signs its leases itself. Fluidstack and Anthropic have no public credit rating, so Google backs their rent: if they stop paying, it can take over the lease or pay a fee that covers most or all of the debt. In return it received the right to buy shares in some of the developers. CoreWeave has nobody behind it.</p>
+		<h3>The five, and the two tenants Google backs</h3>
+		<ul class="plain">
+			<li><strong>CoreWeave</strong> ({bn(sum(of("CoreWeave"), (n) => n.size))}, four loans) rents computing power to AI companies. At 30 September 2026 it had $46.9bn of debt and $4.0bn of equity. In the third quarter it earned $207m before interest and paid $846m of interest. Two customers brought 54% of its revenue. Standard & Poor's and Fitch rate it single-B.</li>
+			<li><strong>Google</strong> ({bn(sum(of("Google"), (n) => n.size))}, four loans) is not a tenant. It backs the rent of Fluidstack at three sites and of Anthropic at one, under terms described below.</li>
+			<li><strong>Meta</strong> ({bn(sum(of("Meta"), (n) => n.size))}, two loans) has signed $355.7bn of leases that have not yet started, more than any other company here.</li>
+			<li><strong>Amazon</strong> ({bn(sum(of("Amazon"), (n) => n.size))}, two loans) guarantees the rent of its subsidiary at both sites.</li>
+			<li><strong>Oracle</strong> ({bn(sum(of("Oracle"), (n) => n.size))}, one loan) spent $59.3bn on equipment and buildings in the six months to November 2026 and brought in $29.5bn of cash from its business. Its bonds yield {pct(credit.Oracle.yield_)}.</li>
+			<li><strong>Anthropic</strong>, an AI developer, is the tenant behind the largest loan. Until its buildings are delivered, lenders have only its own promise.</li>
+			<li><strong>Fluidstack</strong>, a privately owned computing company, is tenant at three sites and at one of them is also the owner.</li>
+		</ul>
+		<TwoPrices />
+		<p>{claim(cw[1] < credit.CoreWeave.yield_, `CoreWeave's four loans all yield less than CoreWeave's own bonds. An ordinary bondholder of a failed company waits in line with everyone else. A landlord does not: American bankruptcy law makes the company either keep the lease and pay every dollar of it, or hand the building back.`)}</p>
+		<p>{claim(over[0] > 0, `The other nine all yield more than the company behind them, by ${pts(over[0])} to ${pts(over[1])} percentage points. If the tenant were the only risk, the building would make these loans safer than the company's own bonds, and they would yield less. The rest of the report looks for the reason.`)}</p>
+		<h3>From a bond price to a chance of failure</h3>
+		<p>All five companies have ordinary bonds that trade every day, and their prices say how likely investors think each company is to fail. A bond is worth less than a Treasury bond with the same payments because its issuer may stop paying. The valuation finds the constant yearly chance of failure at which each bond is worth exactly its price, if holders get back {pct(recoveryBonds, 0)} of face value when the company fails.</p>
+		<Tex t={String.raw`\text{price} = (c + R\,h)\,\frac{1 - e^{-(r+h)T}}{r+h} + e^{-(r+h)T}`} />
+		<p>Here c is the coupon, r the Treasury yield for the bond's maturity T, R the share recovered and h the yearly chance of failure. The method is the standard one (Hull, <i>Options, Futures, and Other Derivatives</i>). A shortcut often used instead divides the bond's spread over Treasuries by the share lost. It works for a bond priced near 100 and understates the chance for one priced near 80, as CoreWeave's are: {pct(credit.CoreWeave.spread / (1 - recoveryBonds))} a year by the shortcut against {pct(credit.CoreWeave.chance)}.</p>
+		<Chances />
+		<p>{claim(five(credit.CoreWeave.chance) > 0.59, `For CoreWeave the result is ${pct(credit.CoreWeave.chance)} a year, or a ${pct(five(credit.CoreWeave.chance), 0)} chance of failing within five years. Its credit default swaps, contracts that insure its debt, were reported to imply more than 60% in October 2026, so the two markets agree.`)}</p>
+		<p>These figures are higher than past failure rates, because investors charge something extra for bearing the risk at all. That is what makes them useful here. A loan valued with the same chances is charged the same extra, so whatever pay remains has to be for something else.</p>
+		<h3>How much rests on the 40%</h3>
+		<p>{claim(recov.better.coreweave > base.coreweave && recov.worse.coreweave < base.coreweave, `Forty percent is the convention of the swap market, and it is a guess. CoreWeave's bonds rank behind loans secured on its computers, so their holders might get less. At 25% the same bond prices imply a lower chance of failure, and the pay not explained on the four CoreWeave loans rises from ${pts(base.coreweave)} to ${pts(recov.better.coreweave)} percentage points. At 55% it falls to ${pts(recov.worse.coreweave)}. For the other nine loans the choice moves the result by ${pts(Math.abs(recov.better.strong - recov.worse.strong))} points from end to end.`)}</p>
+		<h3>What Google's backing covers</h3>
+		<p>Google's promise is narrower than a guarantee. It is triggered if the tenant becomes insolvent or stops paying. It starts for each building only when that building's last data hall is handed over. It does not apply if the tenant ends the lease because the building is late. And at the largest site it ends if Anthropic itself earns a rating of BBB+ or better. The valuation therefore treats a Fluidstack or Anthropic site as backed by nobody until it is delivered, and as backed by Google afterwards.</p>
+		<p>{`Before delivery, Fluidstack is given the yearly chance of failure of a single-B company, ${pct(index.B.chance)}, and Anthropic that of a BB company, ${pct(index.BB.chance)}. Both are judgements. Anthropic's is the more favorable because its filing shows $131.8bn of cash, more than the rent on this lease many times over.`}</p>
+	</div>
+</section>

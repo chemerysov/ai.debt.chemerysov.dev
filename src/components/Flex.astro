@@ -3,24 +3,24 @@
 import Fig from "./Fig.astro";
 import Heads from "./Heads.astro";
 import Axis from "./Axis.astro";
-import { flex, base, allWorse, pts } from "../lib/data";
-const from = -3, to = 4, ticks = [-3, -2, -1, 0, 1, 2, 3, 4];
+import { flex, base, pts } from "../lib/data";
+const from = -1, to = 3, ticks = [-1, 0, 1, 2, 3];
 const at = (x: number) => `${((x * 100 - from) / (to - from)) * 100}%`;
-const rows = [...flex.filter((f) => Math.abs(f.coreweave[0] - f.coreweave[1]) > 1e-4), { label: "All eight at the worse end at once", coreweave: [allWorse.coreweave, base.coreweave], strong: [allWorse.strong, base.strong] }];
+const rows = flex.filter((f) => Math.abs(f.worse.all - f.better.all) > 1e-4);
 ---
 
-<Fig title="Pay not explained, in points, when a judgement changes" note="Means of the four loans that rest on CoreWeave and of the other nine. Each line runs from the worse end of the judgement to the better one. The eighth judgement, how uncertain yields are at maturity, moves nothing." head={["Judgement", "CoreWeave: worse", "CoreWeave: better", "Others: worse", "Others: better"]} rows={rows.map((f) => [f.label, ...[...f.coreweave, ...f.strong].map((x) => pts(x))])}>
+<Fig title="Pay not explained, in percentage points, when one judgement changes" note={`Means of the four loans that rest on CoreWeave and of the other nine; today they stand at ${pts(base.coreweave)} and ${pts(base.strong)}. Each line runs from the worse end of the judgement to the better one. The cover a new lender wants and the volatility of yields change the chance of refinancing but not the pay explained.`} head={["Judgement", "CoreWeave: worse", "CoreWeave: better", "Others: worse", "Others: better", "All thirteen, weighted: worse", "better"]} rows={rows.map((f) => [f.label, pts(f.worse.coreweave, 2), pts(f.better.coreweave, 2), pts(f.worse.strong, 2), pts(f.better.strong, 2), pts(f.worse.all, 2), pts(f.better.all, 2)])}>
 	<ul class="key" aria-label="Groups"><li><i class="dot c-CoreWeave" />rent from CoreWeave</li><li><i class="dot c-ink" />rent backed by Google, Meta, Amazon or Oracle</li></ul>
 	<div class="rows tall">
 		<Heads left="Judgement, from its worse to its better value" right="At the worse" />
-		{rows.map((f, i) => (
-			<div class:list={["row", { first: i === rows.length - 1 }]}>
+		{rows.map((f) => (
+			<div class="row">
 				<span class="name">{f.label}</span>
 				<svg height="40" width="100%" aria-hidden="true">
 					{ticks.map((t) => <line class:list={["grid", { mark: t === 0 }]} x1={at(t / 100)} x2={at(t / 100)} y1="0" y2="40" />)}
-					{[[f.coreweave, "c-CoreWeave", 13], [f.strong, "c-ink", 27]].map(([v, c, y]: any) => <><line class={`link thick ${c}`} x1={at(v[0])} x2={at(v[1])} y1={y} y2={y} /><circle class={`dot ${c}`} cx={at(v[0])} cy={y} r="5" /></>)}
+					{[[[f.worse.coreweave, f.better.coreweave], "c-CoreWeave", 13], [[f.worse.strong, f.better.strong], "c-ink", 27]].map(([v, c, y]: any) => <><line class={`link thick ${c}`} x1={at(v[0])} x2={at(v[1])} y1={y} y2={y} /><circle class={`dot ${c}`} cx={at(v[0])} cy={y} r="5" /></>)}
 				</svg>
-				<span class="figure two"><b>{pts(f.coreweave[0])}</b><b>{pts(f.strong[0])}</b></span>
+				<span class="figure two"><b>{pts(f.worse.coreweave)}</b><b>{pts(f.worse.strong)}</b></span>
 			</div>
 		))}
 		<Axis {ticks} {from} {to} unit="" />

@@ -1,0 +1,29 @@
+---
+// The yearly chance of failing that bond prices imply for each company, with the two rating indices for scale.
+import Fig from "./Fig.astro";
+import Heads from "./Heads.astro";
+import Axis from "./Axis.astro";
+import { credit, index, pct } from "../lib/data";
+const to = 20, ticks = [0, 5, 10, 15, 20];
+const w = (x: number) => `${((x * 100) / to) * 100}%`;
+const five = (h: number) => 1 - Math.exp(-5 * h);
+const rows = [
+	...Object.entries(credit).map(([name, c]) => ({ name, chance: c.chance, yield_: c.yield_, cls: name === "Nvidia" ? "c-ink" : `c-${name}` })),
+	{ name: "B-rated bonds", chance: index.B.chance, yield_: NaN, cls: "c-bare" },
+	{ name: "BB-rated bonds", chance: index.BB.chance, yield_: NaN, cls: "c-bare" },
+].sort((a, z) => z.chance - a.chance);
+---
+
+<Fig title="Chance of failing in a year that bond prices imply" note="The constant yearly chance at which each company's bonds due in 2030 to 2032 are worth their price of 21 December 2026, if holders of a failed company's bonds get back 40% of face value. Grey: the ICE BofA indices of BB and B bonds. These chances include what investors charge for bearing the risk, so they are higher than past failure rates." head={["Company", "Yield of its bonds", "Chance of failing in a year", "Chance of failing within five years"]} rows={rows.map((r) => [r.name, Number.isNaN(r.yield_) ? "" : pct(r.yield_), pct(r.chance), pct(five(r.chance), 0)])}>
+	<div class="rows short">
+		<Heads left="Company" right="A year" />
+		{rows.map((r) => (
+			<div class="row">
+				<span class="name">{r.name}</span>
+				<svg height="26" width="100%" aria-hidden="true">{ticks.map((t) => <line class="grid" x1={w(t / 100)} x2={w(t / 100)} y1="0" y2="26" />)}<rect class={`bar ${r.cls}`} x="0" width={w(r.chance)} y="6" height="14" /></svg>
+				<span class="figure">{pct(r.chance)}</span>
+			</div>
+		))}
+		<Axis {ticks} from={0} {to} />
+	</div>
+</Fig>

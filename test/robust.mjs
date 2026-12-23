@@ -45,17 +45,17 @@ async function engine(name, type) {
 	page.on("pageerror", (e) => errors.push(String(e)));
 	await page.goto(site.url + "/");
 	await page.locator(".menu-button").click();
-	say(`${name}, menu opens over the page`, await page.locator("#menu").evaluate((m) => m.getBoundingClientRect().height >= innerHeight && getComputedStyle(m).backgroundColor === "rgb(20, 25, 28)"));
+	say(`${name}, menu opens over the page`, await page.locator("#menu").evaluate((m) => m.getBoundingClientRect().height >= innerHeight && getComputedStyle(m).backgroundColor === "rgb(14, 18, 21)"));
 	await page.locator("#menu a", { hasText: "Full report" }).click();
 	await page.waitForURL("**/report/");
 	const said = {};
-	for (const market of ["glut", "market"])
+	for (const market of ["harsh", "mix"])
 		for (const company of ["Google", "CoreWeave", "Meta", "Amazon", "Oracle"]) {
 			await page.locator(`input[value="${market}"]`).check({ force: true });
 			await page.locator(`input[value="${company}"]`).check({ force: true });
 			said[`${company}, ${market}`] = await page.locator(".failure output").innerText();
 		}
-	say(`${name}, a glut costs at least as much as the market`, Object.keys(said).filter((k) => k.endsWith("glut")).every((k) => dollars(said[k]) >= dollars(said[k.replace("glut", "market")])), JSON.stringify(said));
+	say(`${name}, re-letting in a glut costs at least as much as the mix of endings`, Object.keys(said).filter((k) => k.endsWith("harsh")).every((k) => dollars(said[k]) >= dollars(said[k.replace("harsh", "mix")])), JSON.stringify(said));
 	await page.goto(site.url + "/");
 	await page.locator(".hall-narrow .cab").first().click();
 	say(`${name}, a cabinet leads to its loan`, page.url().endsWith("/loans/#raylan"));
