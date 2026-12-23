@@ -7,7 +7,9 @@ import { chromium } from "playwright";
 import { serve } from "./serve.mjs";
 
 const site = await serve("dist");
-const browser = await chromium.launch();
+// Without the flag, Chrome on Linux rounds the width of each letter to a pixel, and the PDF built on GitHub breaks its
+// lines and pages elsewhere than one built on a Mac.
+const browser = await chromium.launch({ args: ["--font-render-hinting=none"] });
 // bypassCSP for the styles added below, which the site's policy would refuse.
 const page = await browser.newPage({ bypassCSP: true, reducedMotion: "reduce" });
 await mkdir("dist/files", { recursive: true });

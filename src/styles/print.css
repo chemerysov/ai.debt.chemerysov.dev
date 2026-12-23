@@ -8,7 +8,7 @@
 	:root { --page: #fff; --panel: #fff; --tint: #eff2f4; --gutter: 0px; --side: 42mm; }
 	*, *::before, *::after { animation: none !important; transition: none !important; }
 	html, body { background: #fff; }
-	body { font-size: 10.8pt; line-height: 1.46; }
+	body { font-size: 10.8pt; line-height: 1.46; text-rendering: geometricPrecision; }
 	main { overflow: visible; counter-reset: sec; }
 	.top, .drawer, .foot, .no-print, .skip, .failure form, .figures, .hall-card { display: none !important; }
 	.print-only { display: block; }
