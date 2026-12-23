@@ -1,10 +1,11 @@
 ---
 import Site from "../layouts/Site.astro";
 import Hall from "../components/Hall.astro";
+import Scope from "../components/Scope.astro";
 import Breakdown from "../components/Breakdown.astro";
 import TwoPrices from "../components/TwoPrices.astro";
 import YieldParts from "../components/YieldParts.astro";
-import { total, weighted as w, credit, of, strong, notes, also, range, base, allWorse, wall, stress, wider, by, claim, pct, pts, bn } from "../lib/data";
+import { total, weighted as w, credit, of, strong, notes, also, safe, range, base, allWorse, wall, stress, wider, by, claim, pct, pts, bn } from "../lib/data";
 
 const risk = w.yieldMarket - w.treasury, measured = w.tenantPay + w.buildingPay + w.refiPay;
 const cw = of("CoreWeave"), cwYield = range(cw, (n) => n.yieldMarket), cwBack = range(cw, (n) => n.recovery);
@@ -24,17 +25,18 @@ const worst = range(cw, (n) => n.backHarsh);
 	<section class="open">
 		<h1>AI data center debt</h1>
 		<p class="tagline">
-			Thirteen loans, {bn(total)} in all, are to be repaid from the rent of AI data centers.
-			Together they yield <b>{pct(w.yieldMarket)}</b> a year. US Treasury bonds pay <b>{pct(w.treasury)}</b> over the same years. The other <b>{pts(risk)}</b> percentage points are pay for risk: <b>{pts(measured)}</b> for risks that market prices let this report measure, and <b>{pts(w.unexplained)}</b> that those risks do not explain.
+			This report looks at one small part of the borrowing for AI: thirteen loans, <b>{bn(total)}</b> of about <b>{bn(wider.fed, 0)}</b>, each repaid from the rent of a single data center and from nothing else.
 		</p>
 	</section>
+	<Scope />
 	<Hall /><Hall narrow />
 	<p class="under">Each cabinet is one loan, with a light for every $50m owed, in the color of the company whose promise stands behind the rent. <span class="wide-only">Point at a cabinet to see the loan.</span></p>
 
 	<section class="sec">
 		<h2>What the yield pays for</h2>
 		<div class="body">
-			<p class="lead">A loan pays more than a government bond because it might not be repaid. This report asks how much more each of these loans should pay for the risks that can be measured, and compares that with what it does pay.</p>
+			<p class="lead answer">Together the thirteen loans yield <b>{pct(w.yieldMarket)}</b> a year. US Treasury bonds pay <b>{pct(w.treasury)}</b> over the same years. The other <b>{pts(risk)}</b> percentage points are pay for risk: <b>{pts(measured)}</b> for risks that market prices let this report measure, and <b>{pts(w.unexplained)}</b> that those risks do not explain.</p>
+			<p>A loan pays more than a government bond because it might not be repaid. This report asks how much more each of these loans should pay for the risks that can be measured, and compares that with what it does pay.</p>
 			<Breakdown />
 			<p>The loans are five-year notes sold by companies that own one data center site and its lease, and nothing else. Lenders are repaid from the rent and, when the notes fall due in 2030 or 2031, from a new loan. Prices are those of 21 December 2026. The report makes no recommendation: a part that is "not explained" may be pay for a risk that is real and hard to measure.</p>
 		</div>
@@ -75,8 +77,8 @@ const worst = range(cw, (n) => n.backHarsh);
 				<article class="q">
 					<h3>What is the rest of the yield for?</h3>
 					<p class="ans">{claim(wider.basket[1] - wider.hy[1] > 190, `The ${pts(w.unexplained)} percentage points left over are about what the whole market for this kind of debt has lost against other junk bonds since June.`)}</p>
-					<p class="why">{`In June 2026 a basket of high-yield data center bonds paid about the same over Treasuries as junk bonds in general. By mid-December it paid ${((wider.basket[1] - wider.hy[1]) / 100).toFixed(1)} percentage points more. Lenders have been asked to take ${bn(wider.dcjunk, 0)} of these bonds in a year, all exposed to the same demand for AI, and they now charge for it.`}</p>
-					<p class="more"><a href="/report/#rest">What the interest pays for</a></p>
+					<p class="why">{claim(safe.every((x) => x.unexplained > 0.012 && x.unexplained < w.unexplained), `In June 2026 a basket of high-yield data center bonds paid about the same over Treasuries as junk bonds in general. By mid-December it paid ${((wider.basket[1] - wider.hy[1]) / 100).toFixed(1)} percentage points more. The leftover is not pay for the balance that has to be refinanced: two investment-grade bonds that are repaid in full from rent, valued the same way, leave ${pts(safe[0].unexplained)} and ${pts(safe[1].unexplained)} percentage points unexplained.`)}</p>
+					<p class="more"><a href="/report/#rest">What the interest pays for</a> <a href="/report/#safer">The safer form of the same loan</a></p>
 					<p class="stat"><b>{wider.basket[0]} to {wider.basket[1]}</b><span>basis points over Treasuries for a basket of such bonds, June to December 2026 (100 basis points are one percentage point)</span></p>
 				</article>
 			</div>

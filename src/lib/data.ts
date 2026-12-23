@@ -1,7 +1,7 @@
 // The figures, written by tools/export.py from the workbook, and how the site prints them.
 import d from "../data/debt.json";
 
-export const { notes, also, credit, assumptions, weighted, mean, stress, wall, support, flex, base, allWorse, market, index, ig, backers: owing, developers, wider, fit, recoveryBonds } = d;
+export const { notes, also, safe, igPriced, own10, credit, assumptions, weighted, mean, stress, wall, support, flex, base, allWorse, market, index, ig, backers: owing, developers, wider, fit, recoveryBonds } = d;
 export type Note = (typeof notes)[number];
 export type Backer = "Google" | "CoreWeave" | "Meta" | "Amazon" | "Oracle";
 

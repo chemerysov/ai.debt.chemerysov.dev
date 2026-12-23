@@ -21,17 +21,19 @@ const { no, title, id } = Astro.props;
 			<li>Refinancing is tested against each loan's own yield and reported as a chance. The earlier version tested it against a yield capped at that of single-B bonds, below what several of the loans already yield.</li>
 			<li>Six loans of the same kind that had been left out are priced, and the market around the loans is described.</li>
 			<li>Averages are weighted by the size of each loan.</li>
+			<li>Two investment-grade bonds that are repaid in full from rent are valued the same way, and four more are priced.</li>
 		</ul>
 		<h3>What it leaves out</h3>
 		<ul class="plain">
 			<li><strong>Links between risks.</strong> Tenants would tend to fail together. The glut allows for that inside each loan, and section 8 shows the tenants failing together, but the average figures treat the loans one by one.</li>
+			<li><strong>The rest of the market.</strong> The thirteen loans are under 5% of the debt issued for advanced computing in 2026. Nothing here measures the large technology companies' own bonds or private loans.</li>
 			<li><strong>Early repayment.</strong> Borrowers can repay early for a set premium, which limits how far above par a loan can be worth. For this reason the results are given as yields, and not as prices.</li>
 			<li><strong>Estimated rent.</strong> For nine of the sites the developer has published a yearly forecast. For {list(notes.filter((n) => n.estimated).map((n) => n.name))} it is estimated from what they have said about the lease. Coverage of debt payments at two of these comes within 0.25 times of the averages Fitch has published.</li>
 			<li><strong>Contract details.</strong> The leases themselves are mostly not public. The valuation relies on the developers' summaries of when a tenant may leave.</li>
 			<li><strong>Running costs.</strong> Most leases pass power and upkeep to the tenant. Where the owner bears them, as at Core Scientific, the forecast uses the owner's own margin.</li>
 		</ul>
 		<h3>Checks</h3>
-		<p>Every figure is calculated in a workbook that can be <a href="/download/">downloaded</a>. Its 5,900 formulas were calculated twice, by Excel and by a separate program, and agree. Each yield returns the loan's price, and each chance of failure returns the price of the bond it was taken from. Coverage of debt payments was compared with the figures published for six of the loans, and the prices used with the funds' own figures.</p>
+		<p>Every figure is calculated in a workbook that can be <a href="/download/">downloaded</a>. Its 8,000 formulas were calculated twice, by Excel and by a separate program, and agree. Each yield returns the loan's price, and each chance of failure returns the price of the bond it was taken from. Coverage of debt payments was compared with the figures published for six of the loans, and the prices used with the funds' own figures.</p>
 		<h3>Main sources</h3>
 		<ul class="plain">
 			<li>Filings of the developers and the companies behind the rent with the US Securities and Exchange Commission: indentures, investor presentations, and quarterly and annual reports. Each loan's documents are linked from <a href="/loans/">the loans</a>.</li>
@@ -39,6 +41,7 @@ const { no, title, id } = Astro.props;
 			<li>US Department of the Treasury, daily par yield curve rates; ICE BofA indices from FRED, the data service of the Federal Reserve Bank of St. Louis.</li>
 			<li>Bank for International Settlements, "Financing the AI infrastructure boom: on- and off-balance sheet borrowing", <i>Quarterly Review</i>, March 2026.</li>
 			<li>American Compute, "High Yield Data Center Bonds" and "Why Data Center Bonds Fell in 2026", 19 December 2026, for spreads at issue, the investment-grade bonds and the Bank of America basket as charted by Apollo.</li>
+			<li>Hut 8's indentures and quarterly report for its two bonds; Apollo, "2027 Data Center Outlook", 16 December 2026, for the prices of the six investment-grade bonds.</li>
 			<li>Measured AI, "NVIDIA's 400 MW Nevada Data Centers", 21 December 2026; PitchBook, 17 April 2026; press releases of the issuers' lawyers, for the six loans priced but not valued.</li>
 			<li>Moody's, <i>Default and Recovery Rates for Project Finance Bank Loans, 1983-2015</i>; Hull, <i>Options, Futures, and Other Derivatives</i>.</li>
 		</ul>

@@ -1,0 +1,23 @@
+---
+// What the report covers and what it does not: said before anything else on the summary.
+import { wider, total, also, safe, bn } from "../lib/data";
+const share = total / wider.fed;
+const w = (x: number) => `${(x / wider.fed) * 100}%`;
+---
+
+<section class="scope" aria-labelledby="scope-title">
+	<div class="scope-say">
+		<h2 id="scope-title">A small slice, on purpose</h2>
+		<p class="scope-big"><b>{bn(total)}</b> of about <b>{bn(wider.fed, 0)}</b></p>
+		<svg class="scope-bar" width="100%" height="34" role="img" aria-label={`The thirteen loans are ${(share * 100).toFixed(1)}% of the debt issued for advanced computing in the first ten months of 2026`}>
+			<rect class="bar c-bare" x="0" y="0" width="100%" height="34" /><rect class="bar c-ink" x="0" y="0" width={w(total)} height="34" />
+		</svg>
+		<p class="scope-note">The thirteen loans valued here, against all debt issued for advanced computing in the first ten months of 2026 (Federal Reserve count). They are {(share * 100).toFixed(1)}% of it. This report says nothing about whether the other {(100 - share * 100).toFixed(0)}% is sound.</p>
+	</div>
+	<ol class="scope-why">
+		<li><strong>It is the debt that depends on the building.</strong> Most of the {bn(wider.fed, 0)} is borrowed by Amazon, Google, Meta and Oracle in their own names and repaid by the whole company. These loans are repaid by the rent of one data center and by nothing else.</li>
+		<li><strong>It is the debt that can be seen.</strong> The contracts are filed with the US securities regulator and the prices are published every day. Much of the rest is lent privately.</li>
+		<li><strong>It is nearly all of its kind.</strong> With six more loans that are priced here, the report covers {bn(total + wider.also)} of high-yield loans against single data centers. Trouble in this market shows here first.</li>
+		<li><strong>The safer form is here for comparison.</strong> Six investment-grade bonds, {bn(wider.ig)}, make the same promise without a balance to refinance. {safe.length === 2 ? "Two" : safe.length} are valued the same way and four are priced.</li>
+	</ol>
+</section>

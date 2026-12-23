@@ -5,7 +5,7 @@ VAL = D(2026, 12, 21)
 SEC = 'https://www.sec.gov/Archives/edgar/data/'
 FUND = 'State Street, daily holdings of its bond funds, 21 December 2026 (market value divided by par value)'
 
-PAR = [(0.5, 4.65), (1, 4.76), (2, 4.86), (3, 4.86), (5, 4.86), (7, 4.93), (10, 5.02)]
+PAR = [(0.5, 4.65), (1, 4.76), (2, 4.86), (3, 4.86), (5, 4.86), (7, 4.93), (10, 5.02), (20, 5.44), (30, 5.41)]
 PAR_SRC = 'US Department of the Treasury, daily par yield curve rates, 21 December 2026'
 INDEX = {'BB': 2.17, 'B': 4.09}
 B_YIELD = 8.88
@@ -202,3 +202,62 @@ MARKET = dict(
     cds=((881, 'December 2025'), (452, 'June 2026'), (1195, 'mid-October 2026'), 'Cost of insuring CoreWeave\'s debt for five years, basis points a year', 'The Next Web, 11 June 2026; Bloomberg, October 2026'),
     vol=(0.155, 'Yearly volatility of the yield of BB-rated bonds', 'Standard deviation of daily changes in the logarithm of the ICE BofA BB US High Yield effective yield, December 2023 to December 2026 (FRED), times the square root of 252'),
 )
+
+# ---------------------------------------------------------------- the safer form of the same loan (added 23 December 2026)
+# Ordinary bonds of the tenants due in about ten years, the life of an investment-grade bond on a single campus.
+CREDIT10 = {
+    'Google': [(4.7, D(2035, 11, 15), 92.168), (4.8, D(2036, 2, 15), 93.04), (5.45, D(2036, 8, 15), 97.38)],
+    'Meta': [(4.875, D(2035, 11, 15), 91.139), (5.25, D(2036, 5, 15), 93.021), (6.55, D(2036, 11, 15), 100.993)],
+    'Microsoft': [(5.55, D(2036, 11, 3), 99.891)],
+    'Oracle': [(5.7, D(2036, 2, 4), 82.713), (3.85, D(2036, 7, 15), 70.249), (8.0, D(2037, 2, 4), 96.465)],
+}
+CHART = "read off Apollo's chart of Bloomberg prices (\"2027 Data Center Outlook\", 16 December 2026, slide 96) at its last point, about 15 December 2026, to about half a point"
+def ramp(total, first, last, years=15, g=.03):
+    """Yearly cash of a lease whose capacity starts in equal monthly parts from `first` to `last`, each part paying for `years` with rent rising g a year, scaled to `total` over the term."""
+    n = (last.year - first.year) * 12 + last.month - first.month + 1; out = {}
+    for k in range(n):
+        for m in range(years * 12):
+            i = first.month - 1 + k + m; y = first.year + i // 12
+            out[y] = out.get(y, 0) + (1 + g) ** (m // 12)
+    f = total / sum(out.values())
+    return {y: round(v * f, 1) for y, v in sorted(out.items())}
+_rb = [41429039, 44959857, 48409176, 52224919, 55962302, 60082862, 64128650, 68575233, 72951117, 77746332, 82475442, 87643387, 92750384, 98316746, 103827926, 109820080, 115763471, 122210593, 128616075, 135549254, 142448674, 149901037, 157328337, 165335180, 173326533, 181925462, 190519414, 199750491, 208988116, 17033911]
+_bp = [39026381, 82899031, 88390915, 94576416, 100516855, 107180482, 113600729, 120775174, 127708539, 135428624, 142910600, 151213416, 159281822, 168206870, 176901999, 186491349, 195856127, 206154575, 216234728, 227289977, 238134210, 249997049, 261657240, 274381744, 286913138, 98272010]
+def _dates(y, m, d, n): return [D(y + (m - 1 + 6 * i) // 12, (m - 1 + 6 * i) % 12 + 1, d) for i in range(n)]
+SAFE = [
+    dict(key='riverbend', name='Hut 8 DC (River Bend)', site='St. Francisville, Louisiana', dev='Hut 8', tenant='Fluidstack', behind='Google', early='Google', credit='Google', mw=245,
+         size=3250, coupon=6.192, issue=100, mat=D(2042, 11, 15), accr=D(2026, 11, 15), price=92.1, done=D(2028, 5, 15), lease=D(2043, 5, 15), dsra=72, amort=True, call=None,
+         inst=dict(zip(_dates(2028, 5, 15, 30), (x / 1e6 for x in _rb))), cash=ramp(6900, D(2027, 5, 1), D(2028, 4, 1)), noi=None, nyr=2029, signed='Dec 2025', est=True, rent=None,
+         priced='Apr 2026', ispread=183, rating='BBB- (S&P, Fitch)',
+         pricenote=CHART[0].upper() + CHART[1:] + '. Hut 8 put its fair value at $3.05bn, or 93.8, on 30 September 2026 (Form 10-Q)',
+         status='Under construction; the first data hall is due in the second quarter of 2027 and the rest over the following year',
+         behindnote='Google guarantees the lease, by a guarantee of the same date, for its first 15 years; it is taken as in force from the start',
+         cashnote="Estimate: Hut 8's $6.9bn of cash after running costs over the 15-year lease, with rent rising 3% a year, spread over capacity that starts month by month from May 2027 to April 2028",
+         repaynote='Indenture, section 14.02: thirty installments from May 2028 that repay the notes in full', leasenote='15-year lease, three 5-year extensions; the tenant pays the running costs',
+         src=[('Pricing', '1964789/000110465926049810/tm2612880d1_ex99-1.htm'), ('Lease', 'https://canada.hut8.com/resources/press-releases/hut-8-signs-15-year-245-mw-ai-data-center-lease-at-river-bend-campus-with-total-contract-value-of-usd7-0-billion')]),
+    dict(key='beacon', name='Beacon Point DC', site='Nueces County, Texas', dev='Hut 8', tenant='not named', behind='a company rated AA- or higher', early='a company rated AA- or higher', credit='Meta', mw=352,
+         size=4250, coupon=6.129, issue=100, mat=D(2042, 11, 30), accr=D(2026, 11, 30), price=87.7, done=D(2028, 4, 30), lease=D(2043, 4, 30), dsra=85, amort=True, call=None,
+         inst=dict(zip(_dates(2030, 5, 30, 26), (x / 1e6 for x in _bp))), cash=ramp(9800 * 6900 / 7000, D(2027, 8, 1), D(2028, 4, 1)), noi=None, nyr=2029, signed='Mar 2026', est=True, rent=None,
+         priced='Jun 2026', ispread=158, rating="Baa2 (Moody's)",
+         pricenote=CHART[0].upper() + CHART[1:] + '. Hut 8 put its fair value at $3.90bn, or 91.8, on 30 September 2026 (Form 10-Q)',
+         status='Under construction; the first data hall is due in the third quarter of 2027. The reserve for interest runs to about April 2028, taken as the date of full delivery',
+         behindnote="The tenant is not named; the notes say only that it is rated AA- or higher. Its chance of failing is taken as Meta's, the weakest company in this report that fits",
+         cashnote="Estimate: the lease's $9.8bn of rent over 15 years, less running costs in the proportion of River Bend's, with rent rising 3% a year, spread over capacity that starts month by month from August 2027 to April 2028",
+         repaynote='Indenture, section 14.02: twenty-six installments from May 2030 that repay the notes in full', leasenote='15-year lease, three 5-year extensions; the tenant pays the running costs',
+         src=[('Closing', 'https://www.stocktitan.net/news/HUT/hut-8-closes-4-25-billion-of-investment-grade-senior-secured-notes-rne46xy1jowx.html')]),
+]
+for b in SAFE: b['noi'] = b['cash'][2029]; assert abs(sum(b['inst'].values()) - b['size']) < 1e-3, (b['key'], sum(b['inst'].values()))
+# The four other investment-grade bonds: no contract is public, so they are priced and not valued. level: half-yearly level payments assumed to repay the bond, since the schedules are not public (None: repaid at maturity).
+IGP = [
+    dict(name='Beignet Investor (Hyperion, Louisiana)', tenant='Meta', credit='Meta', size=27300, coupon=6.581, mat=D(2049, 5, 30), price=91.2, level=40,
+         note="Meta's leases run for four years at a time, with options to extend, and Meta guarantees part of the campus's value for the first 16 years if it does not renew. The press put the yield at about 7.55% at a price of 91"),
+    dict(name='Sopaipilla Investor (El Paso, Texas)', tenant='Meta', credit='Meta', size=12500, coupon=7.5, mat=D(2048, 6, 30), price=97.8, level=37,
+         note='Sold in July 2026 at a yield of about 7.5%; the coupon and the day of the final maturity are assumed. The lease starts in 2028'),
+    dict(name='RD Michigan Property Owner I', tenant='Oracle', credit='Oracle', size=14000, coupon=7.5, mat=D(2045, 6, 30), price=81.9, level=31,
+         note="Oracle guarantees the four leases. KBRA's rating case has rent covering debt payments 1.14 times on average. The day of the final maturity is assumed"),
+    dict(name='QTS Fayetteville I (Georgia)', tenant='Microsoft', credit='Microsoft', size=4600, coupon=5.7, mat=D(2036, 4, 30), price=88.0, level=None,
+         note='Ten-year notes of April 2026; taken as repaid at maturity, on an assumed day'),
+]
+IGP_SRC = 'Prices: ' + CHART + '. Terms: American Compute, "Why Data Center Bonds Fell in 2026", 19 December 2026'
+for x in IG:
+    x['price'] = {'Beignet': 91.2, 'Sopaipilla': 97.8, 'RD Michigan': 81.9, 'QTS': 88.0, 'Beacon': 87.7, 'Hut 8': 92.1}[next(k for k in ('Beignet', 'Sopaipilla', 'RD Michigan', 'QTS', 'Beacon', 'Hut 8') if x['name'].startswith(k))]

@@ -15,7 +15,7 @@ const cc2 = by("cc2");
 		<p class="lead">{bn(due)} falls due between October 2030 and December 2031, all of it to be borrowed again from lenders who may by then have had enough of AI.</p>
 		<p>{`The amounts come in three waves: ${bn(wall[0])} in the second half of 2030, ${bn(wall[1])} in the first half of 2031 and ${bn(wall[2])} in the second. No loan of this kind has yet been refinanced, because the oldest is fourteen months old.`}</p>
 		<h3>The test</h3>
-		<p>{`A new lender in 2031 will look at the rent still to come under the lease and ask whether it can repay a new loan in full, with something to spare. Hut 8's investment-grade notes of 2026, which are repaid from rent alone, were sized so that rent covers interest and repayments 1.14 times. The valuation uses ${times(a.cov, 2)} and counts no rent after the lease ends.`}</p>
+		<p>{`A new lender in 2031 will look at the rent still to come under the lease and ask whether it can repay a new loan in full, with something to spare. The investment-grade bonds on Oracle's Michigan campus, which are repaid from rent alone, were rated on a case in which rent covers interest and repayments 1.14 times on average. The valuation uses ${times(a.cov, 2)} and counts no rent after the lease ends.`}</p>
 		<p>Whether the rent passes that test depends on the yield the new lender asks. For each loan the valuation finds the highest yield at which the remaining rent would still repay the balance, and compares it with the yield of the same loan today. The yield of BB-rated bonds has moved by about {pct(wider.vol, 0)} of its own level in a typical year since 2023; the yield asked at maturity is given the same room to move, around today's.</p>
 		<Refi />
 		<p>{claim(hard.length === 5 && easy.length >= 6, `The loans fall into two groups. ${word(easy.length, true)} could be refinanced at almost any yield lenders have asked in recent years. Five have a chance of 25% or more of falling short: ${hard.map((n) => `${n.name} (${pct(n.noRefi, 0)})`).join(", ").replace(/, ([^,]*)$/, " and $1")}.`)}</p>
@@ -27,7 +27,7 @@ const cc2 = by("cc2");
 		<ul class="plain">
 			<li><strong>It is why the loans are junk.</strong> The same lease, repaid in full from rent, earns an investment-grade rating. Cut to five years, it does not.</li>
 			<li><strong>Not every holder can wait.</strong> A fund that must sell a bond once it defaults gets that day's price, not the value of the rent. For such a holder the chances in the chart are chances of a real loss.</li>
-			<li><strong>The dates coincide.</strong> All thirteen loans, and the six priced in section 9, fall due within fifteen months of each other. The test above takes each loan alone.</li>
+			<li><strong>The dates coincide.</strong> All thirteen loans, and the six priced in section 10, fall due within fifteen months of each other. The test above takes each loan alone.</li>
 		</ul>
 	</div>
 </section>

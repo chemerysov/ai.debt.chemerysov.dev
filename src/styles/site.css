@@ -158,6 +158,17 @@ circle.dot[class] { stroke: var(--panel); }
 .e-k { fill: #0c8f86; } i.e-k { background: #0c8f86; }
 circle.dot.e-rg, circle.dot.e-kg, circle.dot.e-r, circle.dot.e-k { stroke: var(--panel); stroke-width: 2; }
 
+/* What the report covers, said first */
+.scope { margin: clamp(14px, 2vw, 26px) var(--gutter) 0; background: #fff; border-top: 4px solid var(--ink); padding: 22px 26px 24px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 16px 48px; font-family: var(--sans); }
+.scope h2 { font-size: clamp(1.5rem, 2.2vw, 2rem); margin-bottom: 8px; }
+.scope-big { font-size: 1.25rem; line-height: 1.2; margin-bottom: 12px; } .scope-big b { font-size: clamp(2rem, 3.4vw, 3rem); font-weight: 700; font-stretch: 112%; letter-spacing: -0.02em; }
+.scope-bar { display: block; }
+.scope-note { font-size: 0.9375rem; line-height: 1.45; color: var(--soft); margin-top: 10px; }
+.scope-why { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 32px; counter-reset: why; align-content: start; }
+.scope-why li { font-size: 1rem; line-height: 1.45; border-top: 1px solid var(--line); padding-top: 10px; counter-increment: why; }
+.scope-why strong { display: block; font-size: 1.0625rem; font-weight: 660; margin-bottom: 3px; } .scope-why strong::before { content: counter(why) ". "; color: var(--soft); }
+.answer b { font-family: var(--sans); font-weight: 700; background: #fff; padding: 0.02em 0.2em; white-space: nowrap; }
+
 /* The yield split into its parts */
 .breakdown { background: var(--panel); border-top: 3px solid var(--ink); padding: 20px 22px 18px; font-family: var(--sans); }
 .breakdown .whole { font-size: 1.1875rem; line-height: 1.35; margin-bottom: 14px; } .breakdown .whole b { font-size: 2.5rem; font-weight: 700; font-stretch: 112%; letter-spacing: -0.02em; margin-right: 0.15em; }
@@ -241,6 +252,7 @@ math.tml-display { display: block math; }
 
 @media (max-width: 999px) {
 	.open { grid-template-columns: minmax(0, 1fr); }
+	.scope { grid-template-columns: minmax(0, 1fr); }
 	.breakdown dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 22px; }
 	.foot { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.index { columns: 2; }
@@ -266,6 +278,7 @@ math.tml-display { display: block math; }
 	.q { grid-template-columns: minmax(0, 1fr); padding: 16px 16px 16px 14px; } .q .stat { grid-column: 1; grid-row: auto; margin-top: 8px; }
 	.stats, .fa { grid-template-columns: minmax(0, 1fr); gap: 14px 0; }
 	.hall-card { display: none; }
+	.scope { padding: 16px 16px 18px; } .scope-why { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 359px) { .sheet { grid-template-columns: minmax(0, 1fr); } .sheet .long { grid-column: auto; } }
 
@@ -294,7 +307,9 @@ math.tml-display { display: block math; }
 	.fa, .position { font-size: 9.6pt; break-inside: avoid; } .fa h4, .position h4 { font-size: 7.6pt; } .position { background: #f3f5f6; padding: 2pt 10pt 8pt; }
 	.breakdown { padding: 10pt 12pt; break-inside: avoid; } .breakdown .whole { font-size: 10pt; } .breakdown .whole b { font-size: 20pt; } .breakdown dt { font-size: 8.6pt; } .breakdown dd, .breakdown dd.n { font-size: 8pt; }
 	.plot .tag { font-size: 7.4pt; stroke-width: 2.5px; } .axis text, .plot text { font-size: 7.4pt; }
+	.scope { margin: 12pt 0 0; padding: 10pt 12pt; background: #f3f5f6; break-inside: avoid; } .scope h2 { font-size: 14pt; } .scope-big { font-size: 10pt; } .scope-big b { font-size: 20pt; } .scope-note, .scope-why li { font-size: 8.4pt; } .scope-why strong { font-size: 9pt; }
 	.stats b { font-size: 18pt; } .stats span { font-size: 8pt; } .assume { font-size: 8pt; } .hall-card { display: none !important; }
 }
 .all { grid-column: 1 / -1; }
 td.note { min-width: 22em; font-family: var(--serif); font-size: 0.9375rem; }
+.star { font-family: var(--sans); font-size: 0.8125rem; color: var(--soft); margin-top: 6px; }

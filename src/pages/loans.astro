@@ -1,7 +1,7 @@
 ---
 import Site from "../layouts/Site.astro";
 import Key from "../components/Key.astro";
-import { inOrder, also, bn, pct, pts, signed, times, when } from "../lib/data";
+import { inOrder, also, safe, bn, pct, pts, signed, times, when } from "../lib/data";
 ---
 
 <Site title="The thirteen loans: AI data center debt" description="Site, tenant, terms and result for each of the thirteen AI data center loans.">
@@ -46,6 +46,16 @@ import { inOrder, also, bn, pct, pts, signed, times, when } from "../lib/data";
 				<p class="docs"><span>Filings:</span>{n.docs.map((d) => <a href={d.href}>{d.name}</a>)}</p>
 			</article>
 		))}
+		<article class="loan" id="investment-grade">
+			<h2>Two investment-grade bonds, valued for comparison</h2>
+			<p class="where">Bonds on single campuses that are repaid in full from rent by 2042, valued in the same way as the thirteen. Prices are read off a chart of mid-December 2026.</p>
+			<div class="scroll" tabindex="0" role="region" aria-label="Two investment-grade bonds valued for comparison">
+				<table>
+					<thead><tr><th scope="col">Bond</th><th scope="col" class="t">Site; tenant</th><th scope="col">Principal</th><th scope="col">Coupon</th><th scope="col">Price</th><th scope="col">Yield</th><th scope="col">Not explained, points</th><th scope="col">Per MW</th><th scope="col" class="t">Who stands behind the rent</th></tr></thead>
+					<tbody>{safe.map((x) => <tr><th scope="row">{x.name}</th><td class="t">{x.site}; {x.tenant}</td><td>{bn(x.size, 2)}</td><td>{x.coupon.toFixed(3)}%</td><td>{x.price.toFixed(1)}</td><td>{pct(x.yieldMarket)}</td><td>{pts(x.unexplained, 2)}</td><td>${x.perMw.toFixed(1)}m</td><td class="t note">{x.behindNote}.</td></tr>)}</tbody>
+				</table>
+			</div>
+		</article>
 		<article class="loan" id="priced-only">
 			<h2>Six more loans, priced but not valued</h2>
 			<p class="where">Loans of the same kind from private issuers, which publish no contract or forecast of rent. Prices are from the same funds on the same day.</p>

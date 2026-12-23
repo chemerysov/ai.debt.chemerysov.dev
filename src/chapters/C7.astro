@@ -1,11 +1,10 @@
 ---
 import YieldParts from "../components/YieldParts.astro";
-import { notes, strong, range, weighted as w, mean, base, wider, ig, fit, flex, by, claim, pct, pts, bn } from "../lib/data";
+import { notes, strong, safe, range, weighted as w, mean, base, wider, fit, flex, by, claim, pct, pts, bn } from "../lib/data";
 const { no, title, id } = Astro.props;
 const pearl = by("bp");
 const extra = range(strong, (n) => n.chanceAtPrice);
 const site = flex.find((f) => f.key === "site")!;
-const hut = ig.filter((x) => x.spread).map((x) => x.spread!);
 ---
 
 <section class="sec" id={id}>
@@ -17,7 +16,7 @@ const hut = ig.filter((x) => x.spread).map((x) => x.spread!);
 		<p>{claim(pearl.unexplained < 0.013 && notes.every((n) => n.unexplained > 0.009), `Every loan pays something that the measured risks do not explain. The smallest amounts are ${pts(by("cc1").unexplained)} percentage points at APLD ComputeCo, the one finished site, and ${pts(pearl.unexplained)} at Black Pearl, whose rent Amazon guarantees and whose first hall is already earning.`)}</p>
 		<h3>What would explain the rest</h3>
 		<p>Four explanations are available, and they are not exclusive.</p>
-		<p><strong>The form of the loan.</strong> {claim(hut.length === 2, `Even the safest version of this promise pays more than the tenant's own bonds. Hut 8's two investment-grade bonds were sold in 2026 at ${Math.min(...hut)} and ${Math.max(...hut)} basis points over Treasuries, for rent backed by companies whose own bonds pay about 50 to 70. A buyer of one building's rent, through notes that few investors may hold and that seldom trade, asks about one percentage point for it. That is close to what is left at the best of the thirteen.`)}</p>
+		<p><strong>The kind of debt, in any form.</strong> {claim(safe.every((x) => x.unexplained > 0.012), `Section 9 values two investment-grade bonds that are repaid in full from rent, with no balance to refinance. They leave ${pts(safe[0].unexplained)} and ${pts(safe[1].unexplained)} percentage points unexplained. A buyer of one building's rent, through notes that few investors may hold and that seldom trade, asks about that much whatever the rating. It is close to what is left at the best of the thirteen.`)}</p>
 		<p><strong>The state of this market.</strong> {claim(wider.basket[1] - wider.hy[1] > 190, `In June 2026 high-yield data center bonds paid about what other junk bonds paid. By mid-December they paid ${((wider.basket[1] - wider.hy[1]) / 100).toFixed(1)} percentage points more. Investors have been offered ${bn(wider.dcjunk, 0)} of them in a year. Those who already hold a good deal ask for more to take the next one, and if demand for AI fell, every one of these sites would suffer at once: a risk that cannot be spread by buying all thirteen.`)}</p>
 		<p><strong>Building risk, undercounted.</strong> {claim(fit.slope > 0 && site.worse.all < w.unexplained, `Section 4 gave three reasons to think lenders charge more for an unfinished site than the valuation allows. If the chance of a failed delivery were twice the valuation's, ${pts(w.unexplained - site.worse.all)} of the ${pts(w.unexplained)} percentage points would move from unexplained to explained.`)}</p>
 		<p><strong>Newness.</strong> The oldest of the loans is fourteen months old. Nobody has yet seen one refinanced, or fail, or seen what a bankruptcy court does with an AI lease.</p>

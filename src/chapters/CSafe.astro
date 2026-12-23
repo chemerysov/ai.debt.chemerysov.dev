@@ -1,0 +1,49 @@
+---
+import Safer from "../components/Safer.astro";
+import SafeParts from "../components/SafeParts.astro";
+import { safe, igPriced, notes, wider, weighted as w, own10, credit, by, word, claim, pct, pts, bn, times } from "../lib/data";
+const { no, title, id } = Astro.props;
+const [rb, bp] = safe;
+const all = [...safe.map((x) => ({ price: x.price, over: x.yieldMarket - x.own })), ...igPriced.map((x) => ({ price: x.price, over: x.over }))];
+const prices = [Math.min(...all.map((x) => x.price)), Math.max(...all.map((x) => x.price))];
+const over = [Math.min(...all.map((x) => x.over)), Math.max(...all.map((x) => x.over))];
+const google = ["wulf", "barber", "flash"].map(by);
+const mean = (xs: number[]) => xs.reduce((s, x) => s + x, 0) / xs.length;
+const pick = (name: string) => igPriced.find((x) => x.name.startsWith(name))!;
+const beignet = pick("Beignet"), michigan = pick("RD Michigan"), qts = pick("QTS"), paso = pick("Sopaipilla");
+const now = (x: (typeof safe)[number]) => Math.round((x.yieldMarket - x.treasury) * 10000);
+---
+
+<section class="sec" id={id}>
+	<h2><span class="no">{no}</span>{title}</h2>
+	<div class="body">
+		<p class="lead">{claim(prices[1] < 100, `Six bonds, ${bn(wider.ig)} in all, make the same promise as the thirteen loans in a safer form: the rent of one campus repays them in full, so nothing is left to refinance. All six were rated investment grade when they were sold. By mid-December 2026 they traded at ${prices[0].toFixed(0)} to ${prices[1].toFixed(0)}.`)}</p>
+		<p>They matter here for one reason. The thirteen loans leave {pts(w.unexplained)} percentage points of yield unexplained, and the obvious suspect is the balance that falls due in 2030 or 2031. These bonds have no such balance. If they leave as much unexplained, the suspect is cleared.</p>
+		<h3>Two that can be valued</h3>
+		<p>{`Hut 8, a developer, has filed the contracts of two of them. Hut 8 DC borrowed ${bn(rb.size, 2)} at ${rb.coupon}% against a ${rb.mw} MW campus at River Bend in Louisiana, leased to Fluidstack for 15 years under a guarantee from Google. Beacon Point DC borrowed ${bn(bp.size, 2)} at ${bp.coupon}% against a ${bp.mw} MW campus in Texas, leased for 15 years to a company the notes describe only as rated AA- or higher. Both are repaid in half-yearly installments that end in November 2042, River Bend's from May 2028 and Beacon Point's from May 2030.`}</p>
+		<p>{claim(rb.coverage > 1.2, `Both were valued exactly as the thirteen were: the same chances of failure read from bond prices, the same four endings if a tenant fails, the same chance that a site is not delivered. Only the refinancing test drops out. Their cash is estimated from what Hut 8 has said of each lease: $7.0bn and $9.8bn of rent over 15 years, rising 3% a year. On that estimate rent covers River Bend's debt payments ${times(rb.coverage)} in 2029.`)}</p>
+		<SafeParts />
+		<p>{claim(safe.every((x) => x.unexplained > 0.012) && rb.unexplained < w.unexplained && bp.unexplained < w.unexplained, `River Bend yields ${pct(rb.yieldMarket)} and leaves ${pts(rb.unexplained)} percentage points unexplained. Beacon Point yields ${pct(bp.yieldMarket)} and leaves ${pts(bp.unexplained)}. The three junk loans that Google backs leave ${pts(mean(google.map((n) => n.unexplained)))} on average, and all thirteen ${pts(w.unexplained)}.`)}</p>
+		<p>So the safer form leaves almost as much unexplained as the risky one. Taking away the balance to refinance, and adding an investment-grade rating, removes half a percentage point at most. Most of what the valuation cannot explain is paid by this kind of debt in any form.</p>
+		<h3>What the safer form does not make safer</h3>
+		<ul class="plain">
+			<li>{claim(rb.fail > 0.15 && google.every((n) => n.fail < 0.08), `It runs for longer. The yearly chance that Google fails is the same for River Bend as for the junk loans it backs, but River Bend is exposed for 16 years and they for five. The chance of a failure before the last payment is ${pct(rb.fail, 0)} for River Bend and about ${pct(mean(google.map((n) => n.fail)), 0)} for them. Part of the difference is time and part is building: River Bend is not due to be finished until 2028.`)}</li>
+			<li>{claim(rb.perMw > 12 && bp.perMw > 12, `It lends as much against each megawatt: $${rb.perMw.toFixed(1)}m at River Bend and $${bp.perMw.toFixed(1)}m at Beacon Point, as much as the most heavily indebted of the thirteen. If the tenant failed at the end of 2027 and the site were re-let in a glut, River Bend would recover ${pct(rb.backHarsh, 0)} and Beacon Point ${pct(bp.backHarsh, 0)}.`)}</li>
+			<li>It is just as unfinished. Both campuses are under construction, and neither earns rent before 2027.</li>
+		</ul>
+		<p>What it does remove is the day in 2031 on which somebody must lend again. A holder of these bonds needs the tenant to pay for 16 years, and needs nothing from the market.</p>
+		<h3>Why they fell</h3>
+		<p>{claim(now(rb) > rb.issueSpread && now(bp) > bp.issueSpread, `River Bend was sold at par in April 2026 and Beacon Point in June, at ${rb.issueSpread} and ${bp.issueSpread} basis points over the 10-year Treasury yield. They now trade at ${rb.price.toFixed(1)} and ${bp.price.toFixed(1)}. Part of the fall is the price of time: a bond repaid over 16 years loses about three points of price for each half percentage point that long Treasury yields rise, and the 10-year yield has risen by about half a point since they were sold. The rest is the same repricing that hit the junk loans. Over Treasury yields for their own payment dates the two now pay ${now(rb)} and ${now(bp)} basis points.`)}</p>
+		<h3>All six beside their tenants</h3>
+		<Safer />
+		<p>{claim(over[0] > 0.012 && over[1] < 0.021, `The other four cannot be valued, because their issuers are private. They can be priced. Every one of the six yields ${pts(over[0])} to ${pts(over[1])} percentage points more than its tenant's own bonds due in about ten years. The junk loans backed by the same kind of company yield ${pts(Math.min(...notes.filter((n) => n.behind !== "CoreWeave").map((n) => n.yieldMarket - n.own)))} to ${pts(Math.max(...notes.filter((n) => n.behind !== "CoreWeave").map((n) => n.yieldMarket - n.own)))} more than theirs.`)}</p>
+		<ul class="plain">
+			<li>{`Meta's two campuses, Hyperion in Louisiana (${bn(beignet.size)}) and El Paso (${bn(paso.size)}), yield about ${pct(beignet.yield_)} and ${pct(paso.yield_)} against ${pct(own10.Meta)} on Meta's own ten-year bonds. Meta's leases there run for four years at a time. If it does not renew, it has promised to make good part of the campus's lost value for the first 16 years, so these bondholders rely on Meta's choice as well as its credit. Standard & Poor's moved both bonds to a negative outlook in November.`}</li>
+			<li>{claim(michigan.yield_ > 0.095, `Oracle's Michigan campus is the weakest. Oracle guarantees the leases, and the bonds have fallen to ${michigan.price.toFixed(0)}, a yield of about ${pct(michigan.yield_)}. Oracle's own ten-year bonds yield ${pct(own10.Oracle)}. A bond rated investment grade in April now yields more than all but ${word(notes.filter((n) => n.yieldMarket > michigan.yield_).length)} of the thirteen junk loans.`)}</li>
+			<li>{`The bond on Microsoft's campus in Georgia yields about ${pct(qts.yield_)}, against ${pct(own10.Microsoft)} for Microsoft itself.`}</li>
+		</ul>
+		<h3>What this rests on</h3>
+		<p>The six bonds are not in the funds whose holdings price the thirteen. Their prices are read off a chart of Bloomberg prices that Apollo published on 16 December 2026, to about half a point. Two checks support the reading: Hut 8's own accounts put the two bonds' fair value at 93.8 and 91.8 on 30 September, and the chart shows about 94 and 92 on that day. Half a point of price is about seven hundredths of a percentage point of yield.</p>
+		<p>{`Beacon Point's tenant is given Meta's chance of failing, ${pct(credit.Meta.chance)} a year, because Meta is the weakest company in this report that fits the description. A stronger tenant would leave a little more unexplained. The yields of the four bonds that are only priced assume level repayments, since their schedules are not public; the press put Hyperion's yield at about 7.55% at a price of 91, which agrees.`}</p>
+	</div>
+</section>

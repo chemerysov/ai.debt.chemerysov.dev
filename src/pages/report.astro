@@ -12,12 +12,14 @@ import C7 from "../chapters/C7.astro";
 import C8 from "../chapters/C8.astro";
 import C9 from "../chapters/C9.astro";
 import C10 from "../chapters/C10.astro";
+import CSafe from "../chapters/CSafe.astro";
+import Scope from "../components/Scope.astro";
 import Breakdown from "../components/Breakdown.astro";
 import { total, weighted as w, claim, pct, pts, bn } from "../lib/data";
 
 const sections = [
 	[C1, "how", "How the loans work"], [C2, "market", "The market around them"], [C3, "tenants", "Who pays the rent"], [C4, "building", "The unfinished building"], [C5, "empty", "The empty building"],
-	[C6, "refinancing", "The debt that falls due"], [C7, "rest", "What the interest pays for"], [C8, "bad-year", "One bad year"], [C9, "others", "Six loans left out"], [C10, "method", "Method and limits"],
+	[C6, "refinancing", "The debt that falls due"], [C7, "rest", "What the interest pays for"], [C8, "bad-year", "One bad year"], [CSafe, "safer", "The safer form of the same loan"], [C9, "others", "Six loans left out"], [C10, "method", "Method and limits"],
 ] as const;
 ---
 
@@ -27,6 +29,7 @@ const sections = [
 		<p>{claim(Math.round(w.unexplained * 1000) === 22, `Thirteen loans of ${bn(total)} yield ${pct(w.yieldMarket)} a year together. Treasury bonds pay ${pct(w.treasury)}, and the risks that can be measured explain a further ${pts(w.tenantPay + w.buildingPay + w.refiPay)} percentage points. This report values each loan and asks what the other ${pts(w.unexplained)} are for.`)}</p>
 		<p class="print-only">Andrii Chemerysov. Prices of 21 December 2026. Not investment advice; it makes no recommendation. ai.debt.chemerysov.dev</p>
 	</section>
+	<Scope />
 	<section class="sec no-print">
 		<h2>Contents</h2>
 		<div class="body">

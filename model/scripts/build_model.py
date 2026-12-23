@@ -75,7 +75,7 @@ P1 = r - 1; r += 1
 heads(cr, r, ['Half-year', 'Years', 'Par yield', 'Discount factor', 'Sum of factors']); r += 1
 Z0 = r
 put(cr, f'A{r}', 'Today'); put(cr, f'B{r}', 0, '0.0', color=BLACK); put(cr, f'D{r}', 1, FAC, color=BLACK); put(cr, f'E{r}', 0, FAC, color=BLACK); r += 1
-for i in range(1, 15):
+for i in range(1, 36):
     put(cr, f'A{r}', f'{i}'); put(cr, f'B{r}', f'=B{r - 1}+0.5', '0.0')
     m = f'MATCH(B{r},$A${P0}:$A${P1},1)'; rng = lambda c, k: f'INDEX(${c}${P0}:${c}${P1},{k})'
     put(cr, f'C{r}', f'={rng("B", m)}+(INDEX($B${P0}:$B${P1},{m}+1)-{rng("B", m)})*(B{r}-{rng("A", m)})/(INDEX($A${P0}:$A${P1},{m}+1)-{rng("A", m)})', PCT2)
@@ -122,6 +122,15 @@ for co, bonds in CREDIT.items():
     put(cr, f'A{r}', f'{co}: mean', bold=True); total(cr, r)
     for c in 'FGHI': put(cr, f'{c}{r}', f'=AVERAGE({c}{a0}:{c}{a1})', PCT2, bold=True)
     OWN[co] = f'F{r}'; SPR[co] = f'G{r}'; INT[co] = f'Credit!$H${r}'; YLD[co] = f'$F${r}'; r += 2
+band(cr, r, 'Bonds of the same companies due in about ten years'); r += 1
+note(cr, r, f'{FUND}. For comparison with the investment-grade bonds on single campuses, which are repaid over 10 to 23 years'); r += 1
+OWN10, YLD10 = {}, {}
+for co, bonds in CREDIT10.items():
+    heads(cr, r, [co, 'Coupon', 'Matures', 'Price', 'Years', 'Yield', 'Spread']); r += 1
+    a0, a1 = bondrows(bonds, lambda c, m: f'{co} {c:g}% due {m.year}', hazard=False)
+    put(cr, f'A{r}', f'{co}: mean', bold=True); total(cr, r)
+    for c in 'FG': put(cr, f'{c}{r}', f'=AVERAGE({c}{a0}:{c}{a1})', PCT2, bold=True)
+    OWN10[co] = f'F{r}'; YLD10[co] = f'$F${r}'; r += 2
 band(cr, r, 'Junk bonds by rating'); r += 1
 note(cr, r, INDEX_SRC + '. An index trades near par, so its yearly chance of failing is its spread / (1 - recovery)'); r += 1
 heads(cr, r, ['Rating', '', '', '', '', '', 'Spread', 'Yearly chance of failing']); r += 1
@@ -137,6 +146,28 @@ for q, a in zip(range(a0, a1 + 1), ALSO):
     ALSOROW[a['name']] = q
     if a['behind']: put(cr, f'H{q}', f"={YLD[a['behind']]}", PCT2); put(cr, f'I{q}', f'=F{q}-H{q}', PCT2)
     put(cr, f'J{q}', f"{a['tenant']}{'' if a['behind'] in (None, a['tenant']) else '; ' + a['behind']}. {a['note']}", italic=True, color=GREY, wrap=True)
+
+r = a1 + 2
+band(cr, r, 'Investment-grade bonds on single campuses that are priced here but not valued'); r += 1
+note(cr, r, IGP_SRC + '. Their repayment schedules are not public: the yield takes interest only until level half-yearly payments begin, then the number of level payments in column J that repay the bond in full. QTS Fayetteville is taken as repaid at maturity'); r += 1
+heads(cr, r, ['Notes', 'Coupon', 'Final maturity', 'Price', 'Years', 'Yield', 'Spread', "Yield of the tenant's bonds due in about ten years", 'Bond less tenant', 'Level payments assumed']); r += 1
+IGROW = {}
+for x in IGP:
+    q = r; put(cr, f'A{r}', x['name']); put(cr, f'B{r}', x['coupon'] / 100, '0.000%'); put(cr, f'C{r}', x['mat'], DATE); put(cr, f'D{r}', x['price'], '0.000'); put(cr, f'E{r}', f'=(C{r}-{VD})/365.25', NUM2)
+    n = f'(INT(E{q}*2)+1)'; w = f'(E{q}*2-INT(E{q}*2))'; v_ = lambda y: f'(1/(1+({y})/2))'
+    if x['level']:
+        put(cr, f'J{r}', x['level'], '0', fill=F_KEY); m = f'J{q}'; d_ = f'({n}-{m})'
+        pay = f'(B{q}/2/(1-(1+B{q}/2)^(-{m})))'      # the level payment that repays 1 over m half-years at the coupon
+        val = lambda y: f'({v_(y)}^{w}*(B{q}/2*(1-{v_(y)}^{d_})/(1-{v_(y)})+{pay}*{v_(y)}^{d_}*(1-{v_(y)}^{m})/(1-{v_(y)})))'
+    else: val = lambda y: f'({v_(y)}^{w}*(B{q}/2*(1-{v_(y)}^{n})/(1-{v_(y)})+{v_(y)}^({n}-1)))'
+    prev = f'B{q}+(100-D{q})/100/8'
+    for k in range(7):
+        y = prev if k == 0 else f'{L(12 + k - 1)}{q}'
+        put(cr, f'{L(12 + k)}{q}', f'=({y})+0.0001*((D{q}/100+B{q}/2*(1-{w}))-{val(y)})/({val(f"({y})+0.0001")}-{val(y)})', '0.00000%', color=GREY)
+    put(cr, f'F{q}', f'=R{q}', PCT2); put(cr, f'G{q}', f'=F{q}-{par_at(f"MIN(E{q},10)")}', PCT2); put(cr, f'H{q}', f"={YLD10[x['credit']]}", PCT2); put(cr, f'I{q}', f'=F{q}-H{q}', PCT2)
+    IGROW[x['name']] = q; r += 1
+    across(cr, r, 1, f"{x['tenant']}. {x['note']}", italic=True, color=GREY); r += 1
+note(cr, r, 'Spread: over the 10-year Treasury yield, or that of the maturity if shorter'); r += 1
 
 # ------------------------------------------------------------------ Rents
 rn, r = sheet('Rents', 'What each site earns, and what an empty one could earn', 'Cash after running costs per kW of computing load a month, in 2029 or the first year of full rent',
@@ -155,11 +186,15 @@ for lab, x, why in (('Asking rent in the eight main US markets', 165.31, 'CBRE, 
                     ('Nvidia at Peru Ridge and South Valley, Nevada', 181, 'Measured AI, 21 December 2026: an estimate from a rent set at 9.5% of what the campuses cost to build, about $24m per MW with their own power plants. The tenant pays the running costs'),
                     ('Rent that returns 9.5% a year on $12m per MW', 95, 'The same rule applied to the middle of the $11m to $13m per MW that Applied Digital gives for its campuses')):
     put(rn, f'A{r}', lab, wrap=True); put(rn, f'G{r}', x, '0'); put(rn, f'H{r}', why, italic=True, color=GREY, wrap=True); r += 1
+r += 1; band(rn, r, 'The two investment-grade bonds valued for comparison'); r += 1
+for b in SAFE:
+    put(rn, f'A{r}', b['name']); put(rn, f'B{r}', b['tenant'], align='right'); put(rn, f'C{r}', b['signed'], align='right', wrap=True); put(rn, f'D{r}', b['mw'], '#,##0.0'); put(rn, f'E{r}', b['noi'], NUM)
+    put(rn, f'F{r}', b['nyr'], '0', color=BLACK); put(rn, f'G{r}', f'=E{r}*1000/D{r}/12', '0'); put(rn, f'H{r}', b['cashnote'], italic=True, color=GREY, wrap=True); RENT[b['key']] = f'Rents!$G${r}'; r += 1
 
 # ------------------------------------------------------------------ Valuation
 Y0, Y1 = 2026, 2052; NY = Y1 - Y0 + 1
-va, r = sheet('Valuation', 'Valuation of the thirteen notes', 'Money in $m unless a label says otherwise. Each block runs from the terms of the notes to their value, with years and payment dates across',
-              ['src', 'key', 'link'], [58, *[11.5] * NY], BLUE)
+va, r = sheet('Valuation', 'Valuation of the thirteen notes, and of two investment-grade bonds', 'Money in $m unless a label says otherwise. Each block runs from the terms of the notes to their value, with years and payment dates across. The two investment-grade bonds come last',
+              ['src', 'key', 'link'], [58, *[11.5] * max(NY, 34)], BLUE)
 band(va, r, 'Assumptions used in every block', F_HDR, WHITE); r += 1
 A = {}
 def assume(k, label, v, fmt, why, f=F_KEY):
@@ -188,7 +223,7 @@ assume('ib', 'Yearly chance the site is not delivered and the tenant walks away'
 assume('Rb', 'Share of the notes recovered then', .6, PCT, "Middle of the 51-70% range of Fitch's RR3 recovery rating, which it gave APLD ComputeCo; unspent money stays in accounts pledged to the notes. Project loans that defaulted while being built have recovered less than the 80% average of all project loans (Moody's, Default and Recovery Rates for Project Finance Bank Loans, 1983-2015)")
 sub('Refinancing at maturity')
 assume('t10', '10-year Treasury yield', .0502, PCT2, PAR_SRC, F_SRC)
-assume('cov', 'Remaining rent a new lender wants for each $1 of interest and repayment', 1.15, MULT, "Hut 8's investment-grade notes of 2026, repaid in full from rent, were sized at 1.14x (American Compute, 19 December 2026)")
+assume('cov', 'Remaining rent a new lender wants for each $1 of interest and repayment', 1.15, MULT, "KBRA's rating case for the investment-grade notes on Oracle's Michigan campus, which are repaid in full from rent, has rent covering debt payments 1.14 times on average (KBRA, 1 May 2026)")
 assume('vol', 'Yearly volatility of the yield lenders ask', MARKET['vol'][0], PCT, MARKET['vol'][2], F_SRC)
 sub('One bad year (Stress)')
 assume('sd', 'Date on which the tenants stop paying', D(2027, 12, 31), DATE, "After TeraWulf's schedule has Google covering $1.8bn of Raylan Finance, so a later date would overstate the loss; before most of the building at Hawesville and Dickens County is delivered")
@@ -208,32 +243,33 @@ def paydates(mat):
     out = []; i = 0
     while True:
         n = mat.month - 1 - 6 * i; d = D(mat.year + n // 12, n % 12 + 1, 1) + dt.timedelta(days=mat.day - 1)
-        if d <= VAL or len(out) == 12: return out[::-1]
+        if d <= VAL or len(out) == 40: return out[::-1]
         out.append(d); i += 1
-for b in B:
-    k = b['key']; v = V[k] = {}
-    band(va, r, f"{b['name']} {b['coupon']:g}% due {b['mat'].year}", F_HDR, WHITE); r += 1
+for b in [*B, *SAFE]:
+    k = b['key']; v = V[k] = {}; amort = b.get('amort', False); ck0, ck1 = b.get('credit', b['early']), b.get('credit', b['behind'])
+    band(va, r, f"{b['name']} {b['coupon']:g}% due {b['mat'].year}" + (': investment grade, repaid in full from rent' if amort else ''), F_HDR, WHITE); r += 1
     note(va, r, f"{b['site']}; built by {b['dev']}, leased to {b['tenant']}" + (f", backed by {b['behind']}" if b['behind'] != b['tenant'] else '')); r += 1
     def row(key, label, x, fmt=None, f=None, why='', bold=False):
         global r
         put(va, f'A{r}', label, bold=bold); put(va, f'B{r}', x, fmt, fill=f, bold=bold)
         if why: across(va, r, 3, why, italic=True, color=GREY)
         v[key] = f'$B${r}'; r += 1
-    row('size', 'Principal', b['size'], NUM0, why=f"{SEC}{b['src'][0][1]}")
+    row('size', 'Principal', b['size'], NUM0, why=b['src'][0][1] if b['src'][0][1].startswith('http') else f"{SEC}{b['src'][0][1]}")
     row('c', 'Coupon', b['coupon'] / 100, '0.000%')
     row('mat', 'Maturity', b['mat'], DATE)
     row('acc', 'Interest runs from', b['accr'], DATE)
     row('px', 'Price, % of principal', b['price'], '0.000', why=b.get('pricenote', FUND))
-    row('call', 'May be repaid early from', b['call'], DATE, why='at par plus half the coupon, a year later at par plus a quarter, then at par (indenture)' if not b.get('callnote') else f"indenture {b['callnote']}: at par plus half the coupon, a year later at par plus a quarter, then at par")
+    if b['call']: row('call', 'May be repaid early from', b['call'], DATE, why='at par plus half the coupon, a year later at par plus a quarter, then at par (indenture)' if not b.get('callnote') else f"indenture {b['callnote']}: at par plus half the coupon, a year later at par plus a quarter, then at par")
     row('mw', 'Computing load (MW)', b['mw'], '#,##0.0')
     row('done', 'Fully delivered by', b['done'], DATE, why=b['status'])
     row('end', 'Lease ends', b['lease'], DATE, why=b['leasenote'])
     if b.get('fitx'): row('fitx', 'Cost of the equipment a new tenant must buy ($m per MW)', b['fitx'], '0.0', f=F_KEY, why=b['fitnote'])
     fit = f"({A['fit']}+{v['fitx']})" if b.get('fitx') else A['fit']
     row('dsra', 'Reserve account for debt payments', b['dsra'], NUM0, why='indenture or financial summary; an estimate from the schedule where the contract gives a rule')
-    row('i0', f"Yearly chance of failing before delivery: {b['early'] if b['early'] in CREDIT else b['early'] + '-rated bonds'}", f"={INT[b['early']]}", PCT2, why=b['behindnote'])
-    row('i1', f"Yearly chance of failing after delivery: {b['behind']}", f"={INT[b['behind']]}", PCT2)
-    row('own', f"Yield of {b['behind']}'s own bonds", f"=Credit!{OWN[b['behind']]}", PCT2)
+    row('i0', f"Yearly chance of failing before delivery: {b['early'] if b['early'] in CREDIT or amort else b['early'] + '-rated bonds'}", f"={INT[ck0]}", PCT2, why=b['behindnote'])
+    row('i1', f"Yearly chance of failing after delivery: {b['behind']}", f"={INT[ck1]}", PCT2)
+    if amort: row('own', f"Yield of {ck1}'s bonds due in about ten years", f"=Credit!{OWN10[ck1]}", PCT2)
+    else: row('own', f"Yield of {b['behind']}'s own bonds", f"=Credit!{OWN[b['behind']]}", PCT2)
     r += 1
     put(va, f'A{r}', 'By calendar year', bold=True)
     for i, c in enumerate(HL): put(va, f'{c}{r}', Y0 + i, '0', bold=True, color=BLACK, align='right')
@@ -241,14 +277,15 @@ for b in B:
     put(va, f'A{r}', 'Cash available for debt payments')
     for i, c in enumerate(HL): put(va, f'{c}{r}', b['cash'].get(Y0 + i, 0), NUM0, fill=F_SRC if Y0 + i in b['cash'] else fill('FFFFFF'))
     CF = f'$B${r}:${HL[-1]}${r}'; CFr = r; r += 1; note(va, r, b['cashnote']); r += 1
-    put(va, f'A{r}', 'Scheduled repayments')
-    for i, c in enumerate(HL[:6]):
+    put(va, f'A{r}', 'Scheduled repayments'); NR = b['mat'].year - Y0 + 1          # years in which something is repaid
+    if amort: b['repay'] = {y: round(sum(x for d_, x in b['inst'].items() if d_.year == y), 6) for y in range(Y0, b['mat'].year + 1) if any(d_.year == y for d_ in b['inst'])}
+    for i, c in enumerate(HL[:NR]):
         x = b['repay'].get(Y0 + i, 0)
         if x == 'rule': put(va, f'{c}{r}', f"=MAX(0,{c}{CFr}/{b['cover']}-{v['c']}*{HL[i - 1]}{r + 2})", NUM)
         else: put(va, f'{c}{r}', x, NUM, fill=F_SRC if Y0 + i in b['repay'] else fill('FFFFFF'))
-    RP = f'$B${r}:$G${r}'; RPr = r; r += 1; note(va, r, b['repaynote']); r += 1
+    RP = f'$B${r}:${HL[NR - 1]}${r}'; RPr = r; r += 1; note(va, r, b['repaynote']); r += 1
     put(va, f'A{r}', 'Owed at the end of the year')
-    for i, c in enumerate(HL[:6]): put(va, f'{c}{r}', (f"={v['size']}" if i == 0 else f'={HL[i - 1]}{r}') + f'-{c}{RPr}', NUM0)
+    for i, c in enumerate(HL[:NR]): put(va, f'{c}{r}', (f"={v['size']}" if i == 0 else f'={HL[i - 1]}{r}') + f'-{c}{RPr}', NUM0)
     BL = r; r += 1
     put(va, f'A{r}', 'Cash / interest and repayments')
     for i, c in enumerate(HL[1:5], 1): put(va, f'{c}{r}', f"={c}{CFr}/({v['c']}*({HL[i - 1]}{BL}+{c}{BL})/2+{c}{RPr})", MULT)
@@ -278,24 +315,28 @@ for b in B:
     line('Owed at the start', lambda c, p, j: f'={p}{bal}-{p}{rep}', NUM, first=f"={v['size']}")
     prevd = lambda p: f'{p}{d}' if p else A['val']
     ix = lambda y_: f'INDEX({RP},{y_}-{Y0 - 1})'
-    R['rep'] = line('Repaid on schedule', lambda c, p, j: f"={ix(f'YEAR({prevd(p)})')}*(MIN({c}{d},DATE(YEAR({prevd(p)})+1,1,1))-{prevd(p)})/365.25+IF(YEAR({c}{d})>YEAR({prevd(p)}),{ix(f'YEAR({c}{d})')}*({c}{d}-DATE(YEAR({c}{d}),1,1))/365.25,0)", NUM)
+    if amort:
+        R['rep'] = r; put(va, f'A{r}', 'Repaid on schedule')
+        for c, dd in zip(C, dates): put(va, f'{c}{r}', b['inst'].get(dd, 0), NUM, fill=F_SRC if dd in b['inst'] else fill('FFFFFF'))
+        r += 1
+    else: R['rep'] = line('Repaid on schedule', lambda c, p, j: f"={ix(f'YEAR({prevd(p)})')}*(MIN({c}{d},DATE(YEAR({prevd(p)})+1,1,1))-{prevd(p)})/365.25+IF(YEAR({c}{d})>YEAR({prevd(p)}),{ix(f'YEAR({c}{d})')}*({c}{d}-DATE(YEAR({c}{d}),1,1))/365.25,0)", NUM)
     R['int'] = line('Interest', lambda c, p, j: f"={c}{bal}*{v['c']}/2", NUM, first=f"=B{bal}*{v['c']}*(B{d}-{v['acc']})/365.25")
     R['end'] = line('Repaid at maturity', lambda c, p, j: f'={c}{bal}-{c}{rep}' if c == last else '=0', NUM)
     R['pay'] = line('Promised payments', lambda c, p, j: f"={c}{rep}+{c}{R['int']}+{c}{R['end']}", NUM, bold=True); total(va, r - 1)
     rg = lambda q: f'$B${R[q]}:${last}${R[q]}'
-    K, T = rg('pay'), rg('t'); v['K'], v['T'] = K, T; due = f"{last}{R['end']}"; M = f'{last}{d}'
+    K, T = rg('pay'), rg('t'); v['K'], v['T'], v['RP'] = K, T, RP; due = f"{last}{R['end']}"; M = f'{last}{d}'
     # ---- price and yield
     sub('Price and yield')
     row('ai', 'Interest already accrued', f"={v['size']}*{v['c']}*MAX(0,{A['val']}-{v['acc']})/365.25", NUM)
     newton(va, r, 'Yield to maturity at the market price', f"({v['px']}/100*{v['size']}+{v['ai']})", K, T, v['c']); v['ym'] = f'$B${r}'; r += 1
     worst = [v['ym']]
-    for i, (when, prem) in enumerate((('the first date', '/2'), ('a year later', '/4'), ('two years later, at par', '*0'))):
+    for i, (when, prem) in enumerate((('the first date', '/2'), ('a year later', '/4'), ('two years later, at par', '*0')) if b['call'] else ()):
         cd = D(b['call'].year + i, b['call'].month, b['call'].day)
         if cd not in dates or cd >= dates[-1]: continue
         j = dates.index(cd); cj = C[j]
         fl = line(f'Payments if repaid early on {when}', lambda c, p, jj: f"={c}{R['pay']}" if jj < j else (f"={c}{R['rep']}+{c}{R['int']}+({c}{bal}-{c}{R['rep']})*(1+{v['c']}{prem})" if jj == j else '=0'), NUM, cols=C[:j + 1])
         newton(va, r, f'Yield if repaid early on {when}', f"({v['px']}/100*{v['size']}+{v['ai']})", f'$B${fl}:${cj}${fl}', f'$B${t}:${cj}${t}', v['c']); worst.append(f'$B${r}'); r += 1
-    row('yw', 'Yield to worst', f"=MIN({','.join(worst)})", PCT2, bold=True, why='The lowest of the yields above: what a holder earns if the issuer repays when it suits it best')
+    row('yw', 'Yield to worst', f"=MIN({','.join(worst)})", PCT2, bold=True, why='The lowest of the yields above: what a holder earns if the issuer repays when it suits it best' if b['call'] else 'The same: these notes can be repaid early only at a price that makes holders whole')
     # ---- chances
     sub('Chance that something goes wrong')
     R['pre'] = line('Share of the period before delivery', lambda c, p, j: f"=MAX(0,MIN(1,({v['done']}-{prevd(p)})/({c}{d}-{prevd(p)})))", PCT)
@@ -346,20 +387,21 @@ for b in B:
     W = after(None, C, lambda c: f'{c}{d}', lambda c: f'{c}{bal}')
     R['rec'] = W['rec']
     # ---- refinancing
-    sub('Refinancing at maturity')
-    row('due', 'Owed at maturity', f'={due}', NUM0)
-    row('tm', 'Years to maturity', f'={last}{t}', NUM2)
-    row('left', 'Years of lease left at maturity', f"=({v['end']}-{M})/365.25", NUM, why='Rent after the lease ends is not counted')
-    row('cover', 'Value of the remaining rent at the yield of the notes today / what is owed', f"={pv(M, v['ym'])}/{v['due']}", MULT)
-    put(va, f'A{r}', 'Yield above which a new lender would not repay the notes in full'); prev = v['ym']
-    cap = lambda y_: f"({pv(M, y_)}/{A['cov']}-{v['due']})"
-    for j in range(8):
-        c = L(3 + j)
-        put(va, f'{c}{r}', f'=MAX(0.01,MIN(1,{prev}-0.0001*{cap(prev)}/({cap(f"({prev}+0.0001)")}-{cap(prev)})))', PCT2, color=GREY); prev = f'{c}{r}'
-    put(va, f'B{r}', f'={prev}', PCT2, bold=True); v['be'] = f'$B${r}'; r += 1
-    note(va, r, f"The yield at which the remaining rent, discounted and divided by the cover a new lender wants, is worth just what is owed; found by Newton's method across the row"); r += 1
-    row('pf', 'Chance that lenders then ask more than that', f"=1-NORMSDIST(LN({v['be']}/{v['ym']})/({A['vol']}*SQRT({v['tm']})))", PCT, bold=True, why='The yield lenders ask at maturity is taken as lognormal around the yield of the notes today (Black, Journal of Financial Economics, 1976, for the lognormal form)')
-    row('ext', 'Years to repay from rent instead, at the coupon', f"=-LN(1-MIN(0.99,{v['due']}*{v['c']}/INDEX({CF},YEAR({M})-{Y0 - 2})))/LN(1+{v['c']})", NUM, why='If no new lender is found, holders are repaid from the rent as it comes in, as long as the tenant pays')
+    if not amort:
+        sub('Refinancing at maturity')
+        row('due', 'Owed at maturity', f'={due}', NUM0)
+        row('tm', 'Years to maturity', f'={last}{t}', NUM2)
+        row('left', 'Years of lease left at maturity', f"=({v['end']}-{M})/365.25", NUM, why='Rent after the lease ends is not counted')
+        row('cover', 'Value of the remaining rent at the yield of the notes today / what is owed', f"={pv(M, v['ym'])}/{v['due']}", MULT)
+        put(va, f'A{r}', 'Yield above which a new lender would not repay the notes in full'); prev = v['ym']
+        cap = lambda y_: f"({pv(M, y_)}/{A['cov']}-{v['due']})"
+        for j in range(8):
+            c = L(3 + j)
+            put(va, f'{c}{r}', f'=MAX(0.01,MIN(1,{prev}-0.0001*{cap(prev)}/({cap(f"({prev}+0.0001)")}-{cap(prev)})))', PCT2, color=GREY); prev = f'{c}{r}'
+        put(va, f'B{r}', f'={prev}', PCT2, bold=True); v['be'] = f'$B${r}'; r += 1
+        note(va, r, f"The yield at which the remaining rent, discounted and divided by the cover a new lender wants, is worth just what is owed; found by Newton's method across the row"); r += 1
+        row('pf', 'Chance that lenders then ask more than that', f"=1-NORMSDIST(LN({v['be']}/{v['ym']})/({A['vol']}*SQRT({v['tm']})))", PCT, bold=True, why='The yield lenders ask at maturity is taken as lognormal around the yield of the notes today (Black, Journal of Financial Economics, 1976, for the lognormal form)')
+        row('ext', 'Years to repay from rent instead, at the coupon', f"=-LN(1-MIN(0.99,{v['due']}*{v['c']}/INDEX({CF},YEAR({M})-{Y0 - 2})))/LN(1+{v['c']})", NUM, why='If no new lender is found, holders are repaid from the rent as it comes in, as long as the tenant pays')
     # ---- value
     sub('Value')
     DF, DM, SV, QT, QB, RC = (rg(q) for q in ('df', 'dm', 's', 'qt', 'qb', 'rec')); BA = f'$B${bal}:${last}${bal}'
@@ -367,8 +409,10 @@ for b in B:
     row('exp', 'Promised payments, each times the chance it is made', f'=SUMPRODUCT({K}*{DF}*{SV})', NUM)
     row('rt', 'Recovered after a tenant failure', f'=SUMPRODUCT({QT}*{DM}*{RC}*{BA})', NUM)
     row('rb', 'Recovered after an undelivered site', f"=SUMPRODUCT({QB}*{DM}*{BA})*{A['Rb']}", NUM)
-    row('rf', 'Less: cost of waiting if the notes cannot be refinanced', f"={v['pf']}*{last}{s}*{last}{R['df']}*{v['due']}*{v['ext']}/2*MAX(0,{v['i1']}*(1-{last}{R['rec']})-({v['c']}-{A['t10']}))", NUM,
-        why='Chance of no refinancing x half the debt for the years of waiting x the yearly loss expected from the tenant beyond what the coupon pays over Treasuries. Nil where the coupon already covers that loss')
+    if amort: row('rf', 'Less: cost of waiting if the notes cannot be refinanced', 0, NUM, f=fill('FFFFFF'), why='Nothing is left to refinance: the installments repay the notes in full by maturity')
+    else:
+        row('rf', 'Less: cost of waiting if the notes cannot be refinanced', f"={v['pf']}*{last}{s}*{last}{R['df']}*{v['due']}*{v['ext']}/2*MAX(0,{v['i1']}*(1-{last}{R['rec']})-({v['c']}-{A['t10']}))", NUM,
+            why='Chance of no refinancing x half the debt for the years of waiting x the yearly loss expected from the tenant beyond what the coupon pays over Treasuries. Nil where the coupon already covers that loss')
     row('value', 'Value, % of principal', f"=({v['exp']}+{v['rt']}+{v['rb']}-{v['rf']}-{v['ai']})/{v['size']}*100", '0.0', bold=True); total(va, r - 1)
     row('lt', 'Expected loss: tenant', f'=SUMPRODUCT({QT}*{DM}*(1-{RC})*{BA})', NUM)
     row('lb', 'Expected loss: undelivered site', f"=SUMPRODUCT({QB}*{DM}*{BA})*(1-{A['Rb']})", NUM)
@@ -435,13 +479,14 @@ for key in ('fed', 'dcbonds', 'dcjunk'):
 put(mk_, f'A{r}', 'The thirteen notes valued here'); put(mk_, f'B{r}', '=' + '+'.join(vr(b['key'], 'size') for b in B), NUM0); MK['valued'] = f'Market!$B${r}'; r += 1
 put(mk_, f'A{r}', 'Six more notes of the same kind, priced but not valued'); put(mk_, f'B{r}', '=' + '+'.join(str(a['size']) for a in ALSO), NUM0, fill=F_SRC); put(mk_, f'H{r}', 'Credit; press releases of the issuers and their lawyers', italic=True, color=GREY, wrap=True); MK['also'] = f'Market!$B${r}'; r += 2
 band(mk_, r, 'Investment-grade bonds on single leased campuses: the same promise, repaid in full from rent'); r += 1
-heads(mk_, r, ['Issuer', 'Principal ($m)', 'Coupon', 'Final maturity', 'Priced', 'Spread at issue (basis points)', '', 'Tenant; rating'], text='EH'); r += 1; g0 = r
+heads(mk_, r, ['Issuer', 'Principal ($m)', 'Coupon', 'Final maturity', 'Priced', 'Spread at issue (basis points)', 'Price in mid-December 2026', 'Tenant; rating'], text='EH'); r += 1; g0 = r
 for x in IG:
     put(mk_, f'A{r}', x['name']); put(mk_, f'B{r}', x['size'], NUM0); put(mk_, f'C{r}', x['coupon'] / 100, '0.000%'); put(mk_, f'D{r}', x['due'], '0', color=BLACK); put(mk_, f'E{r}', x['priced'], align='right')
     if x['spread']: put(mk_, f'F{r}', x['spread'], '0')
+    put(mk_, f'G{r}', x['price'], '0.0')
     put(mk_, f'H{r}', f"{x['tenant']}; {x['rating']}", italic=True, color=GREY, wrap=True); r += 1
 put(mk_, f'A{r}', 'Total', bold=True); put(mk_, f'B{r}', f'=SUM(B{g0}:B{r - 1})', NUM0, bold=True); total(mk_, r); MK['ig'] = f'Market!$B${r}'; r += 1
-note(mk_, r, IG_SRC); r += 2
+note(mk_, r, IG_SRC + '. Prices: ' + CHART); r += 2
 band(mk_, r, 'What the companies behind the rent owe'); r += 1
 heads(mk_, r, ['Company', 'Debt', 'Leases on the balance sheet', 'Leases signed but not yet started', 'Cash from operations', 'Capital expenditure', 'Months of cash flow shown', 'Source and notes'], text='H'); r += 1; o0 = r
 for co, x in BACKERS.items():
@@ -482,10 +527,18 @@ for a in ALSO:
     put(bo, f'A{r}', a['name'], bold=True, wrap=True); put(bo, f'B{r}', a['dev'], wrap=True); put(bo, f'D{r}', a['tenant'] + (f"; {a['behind']}" if a['behind'] not in (None, a['tenant']) else ''), wrap=True)
     if a['mw']: put(bo, f'E{r}', a['mw'], '#,##0.0')
     put(bo, f'F{r}', a['size'], NUM0); put(bo, f'G{r}', a['coupon'] / 100, '0.000%'); put(bo, f'H{r}', a['price'], '0.000'); put(bo, f'I{r}', a['mat'], DATE); put(bo, f'N{r}', a['note'], wrap=True); put(bo, f'O{r}', a['src'] + '; price: ' + FUND, wrap=True); r += 1
+r += 1; band(bo, r, 'Two investment-grade bonds valued for comparison'); r += 1
+heads(bo, r, ['Notes', 'Site', 'Developer', 'Tenant; backer', 'Load (MW)', 'Principal ($m)', 'Coupon', 'Issue price', 'Matures', 'Priced', 'Spread at issue (basis points)', '', 'Rating', 'Where the site stands', 'Who stands behind the rent'], text='BCDJMNO'); r += 1
+for b in SAFE:
+    put(bo, f'A{r}', b['name'], bold=True, wrap=True); put(bo, f'B{r}', b['site'], wrap=True); put(bo, f'C{r}', b['dev'], wrap=True)
+    put(bo, f'D{r}', b['tenant'] + (f"; {b['behind']}" if b['behind'] != b['tenant'] else ''), wrap=True); put(bo, f'E{r}', b['mw'], '#,##0.0'); put(bo, f'F{r}', b['size'], NUM0); put(bo, f'G{r}', b['coupon'] / 100, '0.000%')
+    put(bo, f'H{r}', b['issue'], '0.000'); put(bo, f'I{r}', b['mat'], DATE); put(bo, f'J{r}', b['priced']); put(bo, f'K{r}', b['ispread'], '0'); put(bo, f'M{r}', b['rating'], wrap=True); put(bo, f'N{r}', b['status'], wrap=True); put(bo, f'O{r}', b['behindnote'], wrap=True); r += 1
+note(bo, r, 'Spread at issue: coupon less the 10-year Treasury yield on the pricing date. These notes can be repaid early only at a price that makes holders whole'); r += 1
 r += 1; band(bo, r, 'Documents, on the website of the US Securities and Exchange Commission'); r += 1
-for b in B:
+for b in [*B, *SAFE]:
     for i, (n, p) in enumerate(b['src']):
-        put(bo, f'A{r}', b['name'] if i == 0 else None); put(bo, f'B{r}', n); across(bo, r, 3, SEC + p, color=LINK); bo[f'C{r}'].hyperlink = SEC + p; bo[f'C{r}'].font = font(LINK); r += 1
+        u = p if p.startswith('http') else SEC + p
+        put(bo, f'A{r}', b['name'] if i == 0 else None); put(bo, f'B{r}', n); across(bo, r, 3, u, color=LINK); bo[f'C{r}'].hyperlink = u; bo[f'C{r}'].font = font(LINK); r += 1
 
 # ------------------------------------------------------------------ Results
 re_, r = sheet('Results', 'Results', 'What each set of notes pays, and what that pay is for. Yields are a year, to maturity, with scheduled repayments', ['src', 'link'], [38, 10, 9, 9, 9, 10, 9, 9, 11, 10, 11, 9, 11, 11, 12, 11, 10, 10, 10], NAVY)
@@ -527,6 +580,22 @@ for q in (('Yield', 'the return a year to maturity at the price of 21 December 2
           ('Loss in the bad year', 'CoreWeave, Fluidstack and Anthropic all stop paying on 31 December 2027 and every site is re-let in a glut (Stress)')):
     put(re_, f'A{r}', q[0], wrap=True); across(re_, r, 2, q[1], italic=True, color=GREY); r += 1
 r += 1
+band(re_, r, 'Two investment-grade bonds repaid in full from rent, valued the same way'); r += 1
+heads(re_, r, ['Notes (company behind the rent)', 'Principal ($m)', 'Price', 'Yield', '', 'Treasury yield', 'Tenant risk', 'Building risk', '', 'Not explained', "Yield of the backer's bonds due in about ten years", 'Notes less backer', 'Chance of a failure before maturity', 'Recovered if the tenant fails', '', '', 'Principal per MW ($m)', 'Cash / principal', 'Spread at issue (basis points)']); r += 1
+SR = {}
+for b in SAFE:
+    k = b['key']; put(re_, f'A{r}', f"{b['name']} ({b['behind']})", wrap=True); put(re_, f'B{r}', f"={vr(k, 'size')}", NUM0); put(re_, f'C{r}', b['price'], '0.0')
+    for c, q in dict(D='ym', F='ys', G='pt', H='pb', J='px_').items(): put(re_, f'{c}{r}', f'={vr(k, q)}', PCT2, bold=c in 'DJ')
+    put(re_, f'K{r}', f"={vr(k, 'own')}", PCT2); put(re_, f'L{r}', f'=D{r}-K{r}', '+0.00%;-0.00%;0.00%'); put(re_, f'M{r}', f"={vr(k, 'fail')}", PCT); put(re_, f'N{r}', f"={vr(k, 'Rmean')}", PCT)
+    put(re_, f'Q{r}', f"={vr(k, 'permw')}", NUM); put(re_, f'R{r}', f"={vr(k, 'dy')}", PCT); put(re_, f'S{r}', b['ispread'], '0'); SR[k] = r; r += 1
+note(re_, r, 'Prices are ' + CHART + ". Their chance of a failure runs over 16 years, not five. The tenant of Beacon Point is not named and is given Meta's chance of failing"); r += 2
+band(re_, r, 'Four more investment-grade bonds on single campuses, priced but not valued'); r += 1
+heads(re_, r, ['Notes (tenant)', 'Principal ($m)', 'Price', 'Yield', '', 'Spread over Treasuries', '', '', '', '', "Yield of the tenant's bonds due in about ten years", 'Notes less tenant']); r += 1
+GR = {}
+for x in IGP:
+    q = IGROW[x['name']]; put(re_, f'A{r}', f"{x['name']} ({x['tenant']})", wrap=True); put(re_, f'B{r}', x['size'], NUM0); put(re_, f'C{r}', x['price'], '0.0')
+    put(re_, f'D{r}', f'=Credit!F{q}', PCT2, bold=True); put(re_, f'F{r}', f'=Credit!G{q}', PCT2); put(re_, f'K{r}', f'=Credit!H{q}', PCT2); put(re_, f'L{r}', f'=Credit!I{q}', '+0.00%;-0.00%;0.00%'); GR[x['name']] = r; r += 1
+note(re_, r, 'Their repayment schedules are not public, so these yields rest on the level payments assumed on Credit'); r += 2
 band(re_, r, 'Six more notes of the same kind, priced but not valued'); r += 1
 heads(re_, r, ['Notes (tenant)', 'Principal ($m)', 'Price', 'Yield', '', 'Spread over Treasuries', '', '', '', '', "Yield of the backer's own bonds", 'Notes less backer', '', '', '', '', 'Principal per MW ($m)']); r += 1
 AR = {}
@@ -549,6 +618,11 @@ for b in B:
     k = b['key']; chk(f"{b['name']}: losses and value add up to the certain value", f"=({vr(k, 'value')}*{b['size']}/100+{vr(k, 'ai')})/{vr(k, 'safe')}+0", f"=({vr(k, 'exp')}+{vr(k, 'rt')}+{vr(k, 'rb')}-{vr(k, 'rf')})/{vr(k, 'safe')}", 1e-9, '0.0000')
 for b in B:
     k = b['key']; chk(f"{b['name']}: the price is recovered from the yield to maturity", f"=SUMPRODUCT({'Valuation!' + V[k]['K']}*(1+{vr(k, 'ym')}/2)^(-2*{'Valuation!' + V[k]['T']}))/{b['size']}*100-{vr(k, 'ai')}/{b['size']}*100", b['price'], 1e-4, '0.000')
+for b in SAFE:
+    k = b['key']
+    chk(f"{b['name']}: the parts of the yield add up to the yield", f"={vr(k, 'ys')}+{vr(k, 'pt')}+{vr(k, 'pb')}+{vr(k, 'pr')}+{vr(k, 'px_')}", f"={vr(k, 'ym')}", 1e-6, '0.0000%')
+    chk(f"{b['name']}: the price is recovered from the yield to maturity", f"=SUMPRODUCT({'Valuation!' + V[k]['K']}*(1+{vr(k, 'ym')}/2)^(-2*{'Valuation!' + V[k]['T']}))/{b['size']}*100-{vr(k, 'ai')}/{b['size']}*100", b['price'], 1e-4, '0.000')
+    chk(f"{b['name']}: the installments repay the notes in full", f"=SUM({'Valuation!' + V[k]['RP']})", b['size'], 1e-3)
 for q, nm in HZ:
     c = lambda x: f'Credit!{x}{q}'
     chk(f'{nm}: the price is recovered from the yearly chance of failing', f"=(({c('B')}+Credit!{RU}*{c('H')})*(1-EXP(-({c('S')}+{c('H')})*{c('E')}))/({c('S')}+{c('H')})+EXP(-({c('S')}+{c('H')})*{c('E')}))*100", f"={c('D')}", 1e-3, '0.000')
@@ -579,6 +653,7 @@ def group(t, rows, link=False):
 group('Background', [
     ('The notes', 'A developer signs a long lease for an AI data center, then borrows against it through a company that owns nothing but the site and the lease. Lenders are repaid from the rent and, at maturity in 2030 or 2031, from a new loan. They have no claim on the developer beyond its promise to finish the building, and none on the tenant beyond the rent'),
     ('The group', f'Thirteen sets of notes with ${sum(b["size"] for b in B) / 1000:.1f}bn of principal, sold in dollars between October 2025 and December 2026: those of their kind whose contract, tenant and price are all public. Six more, with ${sum(a["size"] for a in ALSO) / 1000:.1f}bn of principal, come from private issuers; they are priced on Credit and Results but not valued'),
+    ('The safer form', 'Six investment-grade bonds, each on one campus, are repaid in full from rent over 10 to 23 years. Two of them, sold by Hut 8, have public contracts and are valued in the same way as the thirteen, at the end of Valuation; the other four are priced on Credit'),
     ('The market', 'These notes are the high-yield corner of a much larger market. Investment-grade bonds on single campuses, the technology companies\' own bonds and the leases they have signed but not yet started are set out on Market'),
     ('CoreWeave', 'Rents computing power to AI companies. It pays the rent behind four of the thirteen sets; its own bonds yield about 15%'),
     ('Fluidstack; Anthropic', 'An AI computing company and an AI developer, neither with a public credit rating. Google backs their rent once the buildings are delivered')])
@@ -595,7 +670,7 @@ group('Terms', [
     ('Cash available for debt payments', 'rent less running costs, land rent and upkeep'),
     ('Glut', 'more data centers than tenants want, so that an empty site waits longer and earns less'),
     ('Basis point', 'a hundredth of a percentage point')])
-group('Sheets', [('Results', 'yield, its parts and the main tests for each set of notes'), ('Valuation', 'assumptions, then one block for each set of notes'), ('Stress', 'one bad year, one company at a time, and the money due in 2030 and 2031'), ('Credit', "Treasury yields, the bonds of the companies behind the rent, and the six notes that are only priced"), ('Rents', 'cash per kW at each site and the market rent'),
+group('Sheets', [('Results', 'yield, its parts and the main tests for each set of notes'), ('Valuation', 'assumptions, then one block for each set of notes'), ('Stress', 'one bad year, one company at a time, and the money due in 2030 and 2031'), ('Credit', "Treasury yields, the bonds of the companies behind the rent, and the notes and bonds that are only priced"), ('Rents', 'cash per kW at each site and the market rent'),
                  ('Market', 'the wider market, what the companies behind the rent owe, and how prices have moved'), ('Bonds', 'terms, status and documents'), ('Checks', 'tests of the model')], link=True)
 band(bg, r, 'Colour code'); r += 1
 for k_ in ('src', 'key', 'link', None): put(bg, f'A{r}', LEGEND[k_][0].split(':')[0], fill=LEGEND[k_][1]); put(bg, f'B{r}', LEGEND[k_][0].split(': ')[1]); r += 1
@@ -619,5 +694,5 @@ for ws in wb:
 wb._sheets = [wb[n] for n in ('Background', 'Results', 'Valuation', 'Stress', 'Credit', 'Rents', 'Market', 'Bonds', 'Checks')]
 wb.save(OUT)
 import json
-json.dump(dict(V=V, RS=RS, RM=RM, RW=RW, S=S_, ST=ST, BEH=BEH, w0=w0, RENT=RENT, MKT=MKT, OWN=OWN, SPR=SPR, A=A, INT=INT, CK=CK, RU='Credit!' + RU, ALSOROW=ALSOROW, MK=MK, AR=AR, X=[XI, XS, XR], x0=x0), open(os.path.join(os.path.dirname(OUT), 'refs.json'), 'w'))
+json.dump(dict(V=V, RS=RS, RM=RM, RW=RW, S=S_, ST=ST, BEH=BEH, w0=w0, RENT=RENT, MKT=MKT, OWN=OWN, SPR=SPR, A=A, INT=INT, CK=CK, RU='Credit!' + RU, ALSOROW=ALSOROW, MK=MK, AR=AR, X=[XI, XS, XR], x0=x0, IGROW=IGROW, OWN10=OWN10), open(os.path.join(os.path.dirname(OUT), 'refs.json'), 'w'))
 print('saved', OUT)

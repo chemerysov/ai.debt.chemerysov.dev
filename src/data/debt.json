@@ -1253,6 +1253,154 @@
 			"perMw": 14.895833333333334
 		}
 	],
+	"safe": [
+		{
+			"key": "riverbend",
+			"name": "Hut 8 DC (River Bend)",
+			"site": "St. Francisville, Louisiana",
+			"dev": "Hut 8",
+			"tenant": "Fluidstack",
+			"behind": "Google",
+			"credit": "Google",
+			"mw": 245,
+			"size": 3250,
+			"coupon": 6.192,
+			"price": 92.1,
+			"matures": "2042-11-15",
+			"done": "2028-05-15",
+			"leaseEnd": "2043-05-15",
+			"priced": "Apr 2026",
+			"issueSpread": 183,
+			"rating": "BBB- (S&P, Fitch)",
+			"status": "Under construction; the first data hall is due in the second quarter of 2027 and the rest over the following year",
+			"behindNote": "Google guarantees the lease, by a guarantee of the same date, for its first 15 years; it is taken as in force from the start",
+			"cashNote": "Estimate: Hut 8's $6.9bn of cash after running costs over the 15-year lease, with rent rising 3% a year, spread over capacity that starts month by month from May 2027 to April 2028",
+			"repayNote": "Indenture, section 14.02: thirty installments from May 2028 that repay the notes in full",
+			"priceNote": "Read off Apollo's chart of Bloomberg prices (\"2027 Data Center Outlook\", 16 December 2026, slide 96) at its last point, about 15 December 2026, to about half a point. Hut 8 put its fair value at $3.05bn, or 93.8, on 30 September 2026 (Form 10-Q)",
+			"firstRepaid": "2028-05-15",
+			"yieldMarket": 0.07339863015507114,
+			"treasury": 0.05088833691714402,
+			"tenantPay": 0.0020738814236571186,
+			"buildingPay": 0.005582396921811524,
+			"unexplained": 0.01485401489245848,
+			"own": 0.05812223890301677,
+			"fail": 0.20923904559130524,
+			"recovery": 0.6298156015530243,
+			"coverage": 1.3104562415543133,
+			"cashYield": 0.11830769230769231,
+			"perMw": 13.26530612244898,
+			"value": 102.47161839319594,
+			"backHarsh": 0.4427848114731623,
+			"backMix": 0.6797545746271423,
+			"i1": 0.008765971758989277,
+			"rent": 130.78231292517006
+		},
+		{
+			"key": "beacon",
+			"name": "Beacon Point DC",
+			"site": "Nueces County, Texas",
+			"dev": "Hut 8",
+			"tenant": "not named",
+			"behind": "a company rated AA- or higher",
+			"credit": "Meta",
+			"mw": 352,
+			"size": 4250,
+			"coupon": 6.129,
+			"price": 87.7,
+			"matures": "2042-11-30",
+			"done": "2028-04-30",
+			"leaseEnd": "2043-04-30",
+			"priced": "Jun 2026",
+			"issueSpread": 158,
+			"rating": "Baa2 (Moody's)",
+			"status": "Under construction; the first data hall is due in the third quarter of 2027. The reserve for interest runs to about April 2028, taken as the date of full delivery",
+			"behindNote": "The tenant is not named; the notes say only that it is rated AA- or higher. Its chance of failing is taken as Meta's, the weakest company in this report that fits",
+			"cashNote": "Estimate: the lease's $9.8bn of rent over 15 years, less running costs in the proportion of River Bend's, with rent rising 3% a year, spread over capacity that starts month by month from August 2027 to April 2028",
+			"repayNote": "Indenture, section 14.02: twenty-six installments from May 2030 that repay the notes in full",
+			"priceNote": "Read off Apollo's chart of Bloomberg prices (\"2027 Data Center Outlook\", 16 December 2026, slide 96) at its last point, about 15 December 2026, to about half a point. Hut 8 put its fair value at $3.90bn, or 91.8, on 30 September 2026 (Form 10-Q)",
+			"firstRepaid": "2030-05-30",
+			"yieldMarket": 0.07868125201303706,
+			"treasury": 0.05098557680760274,
+			"tenantPay": 0.0026829421512603517,
+			"buildingPay": 0.005166065775550317,
+			"unexplained": 0.019846667278623657,
+			"own": 0.06279081107195533,
+			"fail": 0.2547215712896136,
+			"recovery": 0.6892538857915806,
+			"coverage": 2.0588715172804313,
+			"cashYield": 0.12618823529411763,
+			"perMw": 12.073863636363637,
+			"value": 101.8977568776757,
+			"backHarsh": 0.4801867432725046,
+			"backMix": 0.7363009965091938,
+			"i1": 0.012634704431732511,
+			"rent": 126.96496212121212
+		}
+	],
+	"igPriced": [
+		{
+			"name": "Beignet Investor (Hyperion, Louisiana)",
+			"tenant": "Meta",
+			"size": 27300,
+			"coupon": 6.581,
+			"due": 2049,
+			"price": 91.2,
+			"note": "Meta's leases run for four years at a time, with options to extend, and Meta guarantees part of the campus's value for the first 16 years if it does not renew. The press put the yield at about 7.55% at a price of 91",
+			"yield_": 0.07632021233511606,
+			"spread": 0.02612021233511607,
+			"own": 0.06279081107195533,
+			"over": 0.013529401263160726,
+			"level": 40
+		},
+		{
+			"name": "Sopaipilla Investor (El Paso, Texas)",
+			"tenant": "Meta",
+			"size": 12500,
+			"coupon": 7.5,
+			"due": 2048,
+			"price": 97.8,
+			"note": "Sold in July 2026 at a yield of about 7.5%; the coupon and the day of the final maturity are assumed. The lease starts in 2028",
+			"yield_": 0.07765248748946524,
+			"spread": 0.02745248748946525,
+			"own": 0.06279081107195533,
+			"over": 0.014861676417509906,
+			"level": 37
+		},
+		{
+			"name": "RD Michigan Property Owner I",
+			"tenant": "Oracle",
+			"size": 14000,
+			"coupon": 7.5,
+			"due": 2045,
+			"price": 81.9,
+			"note": "Oracle guarantees the four leases. KBRA's rating case has rent covering debt payments 1.14 times on average. The day of the final maturity is assumed",
+			"yield_": 0.10210360126815686,
+			"spread": 0.05190360126815687,
+			"own": 0.08475183259566976,
+			"over": 0.017351768672487097,
+			"level": 31
+		},
+		{
+			"name": "QTS Fayetteville I (Georgia)",
+			"tenant": "Microsoft",
+			"size": 4600,
+			"coupon": 5.7,
+			"due": 2036,
+			"price": 88.0,
+			"note": "Ten-year notes of April 2026; taken as repaid at maturity, on an assumed day",
+			"yield_": 0.07506380761439255,
+			"spread": 0.025056415417267303,
+			"own": 0.055635284933713974,
+			"over": 0.019428522680678573,
+			"level": null
+		}
+	],
+	"own10": {
+		"Google": 0.05812223890301677,
+		"Meta": 0.06279081107195533,
+		"Microsoft": 0.055635284933713974,
+		"Oracle": 0.08475183259566976
+	},
 	"assumptions": {
 		"wA": 0.5,
 		"pg": 0.5,
@@ -2069,7 +2217,8 @@
 			"due": 2049,
 			"rating": "A+ (S&P)",
 			"priced": "Oct 2025",
-			"spread": null
+			"spread": null,
+			"price": 91.2
 		},
 		{
 			"name": "Sopaipilla Investor (El Paso, Texas)",
@@ -2079,7 +2228,8 @@
 			"due": 2048,
 			"rating": "A+ (S&P), AA- (Fitch)",
 			"priced": "Jul 2026",
-			"spread": null
+			"spread": null,
+			"price": 97.8
 		},
 		{
 			"name": "RD Michigan Property Owner I",
@@ -2089,7 +2239,8 @@
 			"due": 2045,
 			"rating": "BBB (KBRA)",
 			"priced": "Apr 2026",
-			"spread": null
+			"spread": null,
+			"price": 81.9
 		},
 		{
 			"name": "QTS Fayetteville I (Georgia)",
@@ -2099,7 +2250,8 @@
 			"due": 2036,
 			"rating": "Baa2 (Moody's)",
 			"priced": "",
-			"spread": null
+			"spread": null,
+			"price": 88.0
 		},
 		{
 			"name": "Beacon Point DC (Texas)",
@@ -2109,7 +2261,8 @@
 			"due": 2042,
 			"rating": "Baa2 (Moody's)",
 			"priced": "Jun 2026",
-			"spread": 158
+			"spread": 158,
+			"price": 87.7
 		},
 		{
 			"name": "Hut 8 DC (River Bend, Louisiana)",
@@ -2119,7 +2272,8 @@
 			"due": 2042,
 			"rating": "BBB- (S&P, Fitch)",
 			"priced": "Apr 2026",
-			"spread": 183
+			"spread": 183,
+			"price": 92.1
 		}
 	],
 	"backers": [

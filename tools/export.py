@@ -30,6 +30,18 @@ for a in F.ALSO:
     q = R['ALSOROW'][a['name']]; c = lambda col: wb['Credit'][f'{col}{q}'].value
     also.append(dict(name=a['name'], size=a['size'], coupon=a['coupon'], price=a['price'], matures=a['mat'].isoformat(), mw=a['mw'], tenant=a['tenant'], behind=a['behind'], dev=a['dev'], note=a['note'], source=a['src'],
                      yield_=c('F'), spread=c('G'), own=c('H'), over=c('I'), perMw=a['size'] / a['mw'] if a['mw'] else None))
+# The two investment-grade bonds valued the same way, and the four that are only priced.
+SAFE = dict(yieldMarket='ym', treasury='ys', tenantPay='pt', buildingPay='pb', unexplained='px_', own='own', fail='fail', recovery='Rmean', coverage='dscr29', cashYield='dy', perMw='permw', value='value', backHarsh='sHarsh', backMix='sMix', i1='i1')
+safe = []
+for b in F.SAFE:
+    k = b['key']; v = lambda q: g('Valuation', R['V'][k][q])
+    safe.append(dict(key=k, name=b['name'], site=b['site'], dev=b['dev'], tenant=b['tenant'], behind=b['behind'], credit=b['credit'], mw=b['mw'], size=b['size'], coupon=b['coupon'], price=b['price'], matures=b['mat'].isoformat(),
+        done=b['done'].isoformat(), leaseEnd=b['lease'].isoformat(), priced=b['priced'], issueSpread=b['ispread'], rating=b['rating'], status=b['status'], behindNote=b['behindnote'], cashNote=b['cashnote'], repayNote=b['repaynote'],
+        priceNote=b['pricenote'], firstRepaid=min(b['inst']).isoformat(), **{q: v(p) for q, p in SAFE.items()}, rent=ref(R['RENT'][k])))
+igp = []
+for x in F.IGP:
+    q = R['IGROW'][x['name']]; c = lambda col: wb['Credit'][f'{col}{q}'].value
+    igp.append(dict(name=x['name'], tenant=x['tenant'], size=x['size'], coupon=x['coupon'], due=x['mat'].year, price=x['price'], note=x['note'], yield_=c('F'), spread=c('G'), own=c('H'), over=c('I'), level=x['level']))
 grp = dict(coreweave=[x['key'] for x in notes if x['behind'] == 'CoreWeave'], strong=[x['key'] for x in notes if x['behind'] != 'CoreWeave'])
 avg = lambda o, ks, q='px_': sum(o[k][q] for k in ks) / len(ks)
 side = lambda o: dict(coreweave=avg(o, grp['coreweave']), strong=avg(o, grp['strong']), all=o['_']['unexplained'], tenant=o['_']['tenant'], building=o['_']['building'], loss=o['_']['loss'], lossMix=o['_']['lossMix'],
@@ -37,7 +49,7 @@ side = lambda o: dict(coreweave=avg(o, grp['coreweave']), strong=avg(o, grp['str
 assert abs(X['base']['_']['unexplained'] - g('Results', f"J{R['RW']}")) < 1e-9, 'run flex.py again'
 w = lambda c, row='RW': g('Results', f"{c}{R[row]}")
 mean = lambda row: dict(yieldMarket=w('D', row), yieldWorst=w('E', row), treasury=w('F', row), tenantPay=w('G', row), buildingPay=w('H', row), refiPay=w('I', row), unexplained=w('J', row))
-out = dict(date=F.VAL.isoformat(), notes=notes, also=also, assumptions=A, market=ref(R['MKT']),
+out = dict(date=F.VAL.isoformat(), notes=notes, also=also, safe=safe, igPriced=igp, own10={c: g('Credit', a) for c, a in R['OWN10'].items()}, assumptions=A, market=ref(R['MKT']),
     credit={c: dict(yield_=g('Credit', R['OWN'][c]), spread=g('Credit', R['SPR'][c]), chance=ref(R['INT'][c])) for c in F.CREDIT}, index={k: dict(spread=F.INDEX[k] / 100, chance=ref(R['INT'][k])) for k in F.INDEX},
     recoveryBonds=ref(R['RU']), flex=[dict(key=k, label=r['label'], worse=side(r['worse']), better=side(r['better'])) for k, r in X['runs'].items()], base=side(X['base']), allWorse=side(X['all']),
     weighted=mean('RW'), mean=mean('RM'), fit=dict(zip(('intercept', 'slope', 'r2'), (g('Results', f'C{r}') for r in R['X']))),

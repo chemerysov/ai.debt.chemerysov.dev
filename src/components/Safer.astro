@@ -1,0 +1,35 @@
+---
+// The six investment-grade bonds on single campuses: their yield beside the yield of the tenant's own ten-year bonds.
+import Fig from "./Fig.astro";
+import Heads from "./Heads.astro";
+import Axis from "./Axis.astro";
+import { safe, igPriced, own10, pct, bn, signed } from "../lib/data";
+const from = 4, to = 11, ticks = [4, 5, 6, 7, 8, 9, 10, 11];
+const at = (x: number) => `${((x * 100 - from) / (to - from)) * 100}%`;
+const cls: Record<string, string> = { Google: "c-Google", Meta: "c-Meta", Oracle: "c-Oracle", Microsoft: "c-ink" };
+const rows = [
+	...safe.map((x) => ({ name: x.name, tenant: x.key === "beacon" ? "not named, rated AA- or higher" : `${x.tenant}, guaranteed by ${x.behind}`, credit: x.credit, size: x.size, price: x.price, y: x.yieldMarket, own: x.own, valued: true })),
+	...igPriced.map((x) => ({ name: x.name, tenant: x.tenant, credit: x.tenant, size: x.size, price: x.price, y: x.yield_, own: x.own, valued: false })),
+].sort((a, z) => a.y - z.y);
+---
+
+<Fig title="Six investment-grade bonds on single campuses: yield, and the yield of the tenant's own ten-year bonds" note={`Prices read off Apollo's chart of Bloomberg prices at about 15 December 2026, to about half a point. The two Hut 8 bonds are valued in full; the yields of the other four rest on assumed repayment schedules. Beacon Point's tenant is not named and is compared with Meta (${pct(own10.Meta)}), the weakest company here that fits its description.`} head={["Bond", "Tenant", "Principal", "Price", "Yield", "Tenant's ten-year yield", "Difference, points"]} rows={rows.map((r) => [r.name, r.tenant, bn(r.size, 1), r.price.toFixed(1), pct(r.y), pct(r.own), signed(r.y - r.own)])}>
+	<ul class="key" aria-label="Marks"><li><i class="dot c-Google" />Google</li><li><i class="dot c-Meta" />Meta</li><li><i class="dot c-Oracle" />Oracle</li><li><i class="dot c-ink" />Microsoft</li><li><i class="ring" />the tenant's own bonds due in about ten years</li></ul>
+	<div class="rows tall">
+		<Heads left="Bond" right="Yield" />
+		{rows.map((r) => (
+			<div class="row">
+				<span class="name">{r.name}{r.valued ? "" : " *"}</span>
+				<svg height="26" width="100%" aria-hidden="true">
+					{ticks.map((t) => <line class="grid" x1={at(t / 100)} x2={at(t / 100)} y1="0" y2="26" />)}
+					<line class={`link ${cls[r.credit]}`} x1={at(r.own)} x2={at(r.y)} y1="13" y2="13" />
+					<circle class={`ring ${cls[r.credit]}`} cx={at(r.own)} cy="13" r="5" />
+					<circle class={`dot ${cls[r.credit]}`} cx={at(r.y)} cy="13" r="6" />
+				</svg>
+				<span class="figure">{pct(r.y)}</span>
+			</div>
+		))}
+		<Axis {ticks} {from} {to} />
+	</div>
+	<p class="star">* priced, not valued</p>
+</Fig>
