@@ -1,7 +1,6 @@
 ---
 // The full report on one page, and the source of its PDF.
 import Site from "../layouts/Site.astro";
-import Questions from "../chapters/Questions.astro";
 import C1 from "../chapters/C1.astro";
 import C2 from "../chapters/C2.astro";
 import C3 from "../chapters/C3.astro";
@@ -15,6 +14,7 @@ import C10 from "../chapters/C10.astro";
 import CSafe from "../chapters/CSafe.astro";
 import Scope from "../components/Scope.astro";
 import Breakdown from "../components/Breakdown.astro";
+import Five from "../components/Five.astro";
 import { total, weighted as w, claim, pct, pts, bn } from "../lib/data";
 
 const sections = [
@@ -23,7 +23,7 @@ const sections = [
 ] as const;
 ---
 
-<Site title="Full report: AI data center debt" description="How the loans behind AI data centers work, who pays them, what could go wrong, and how much of their interest that explains.">
+<Site title="Full report: AI data center debt" description="How the loans behind AI data centers work, who pays them, what could go wrong, and how much of their interest that explains." sections={sections.map(([, id, title], i) => ({ id, no: i + 1, title }))}>
 	<section class="page-head">
 		<h1>AI data center debt: what the rent is worth to a lender</h1>
 		<p>{claim(Math.round(w.unexplained * 1000) === 22, `Thirteen loans of ${bn(total)} yield ${pct(w.yieldMarket)} a year together. Treasury bonds pay ${pct(w.treasury)}, and the risks that can be measured explain a further ${pts(w.tenantPay + w.buildingPay + w.refiPay)} percentage points. This report values each loan and asks what the other ${pts(w.unexplained)} are for.`)}</p>
@@ -33,7 +33,7 @@ const sections = [
 	<section class="sec no-print">
 		<h2>Contents</h2>
 		<div class="body">
-			<ol class="contents"><li><a href="#questions"><span></span>The questions that decide the result</a></li>{sections.map(([, id, s], i) => <li><a href={`#${id}`}><span>{i + 1}</span>{s}</a></li>)}</ol>
+			<ol class="contents">{sections.map(([, id, s], i) => <li><a href={`#${id}`}><span>{i + 1}</span>{s}</a></li>)}</ol>
 			<p><a class="button" href="/files/ai-data-center-debt.pdf" download>Download the report (PDF)</a></p>
 		</div>
 	</section>
@@ -41,6 +41,10 @@ const sections = [
 		<h2>The result</h2>
 		<div class="body"><Breakdown /></div>
 	</section>
-	<Questions />
+	<!-- The printed report opens with the argument in brief; on the site each judgement is made in its own section. -->
+	<section class="sec print-only">
+		<h2>The argument in five questions</h2>
+		<div class="body"><Five at="" /></div>
+	</section>
 	{sections.map(([C, id, s], i) => <C no={i + 1} title={s} id={id} />)}
 </Site>

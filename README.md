@@ -2,7 +2,7 @@
 
 A valuation of thirteen loans that pay for AI data centers, presented as a website at [ai.debt.chemerysov.dev](https://ai.debt.chemerysov.dev). Built with Astro.
 
-`model/scripts/facts.py` holds what the filings, fund files and rate tables say, with sources. `model/scripts/build_model.py` writes the workbook from it, `model/scripts/flex.py` moves the judgements, and `tools/export.py` writes `src/data/debt.json`, the figures the site shows. `pnpm build` also prints the report as a PDF and the preview image with Playwright's Chromium.
+`model/scripts/facts.py` holds what the filings, fund files and rate tables say, with sources. `model/scripts/build_model.py` writes the workbook from it, `model/scripts/flex.py` moves the judgements, and `tools/export.py` writes `src/data/debt.json`, the figures the site shows. `pnpm build` also prints the report as a PDF and the preview image with Playwright's Chromium. The filings and fund files the figures were read from are public documents of others and are not in the repository.
 
 ## Local
 

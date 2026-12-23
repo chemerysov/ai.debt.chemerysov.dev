@@ -2,7 +2,7 @@
 import TwoPrices from "../components/TwoPrices.astro";
 import Chances from "../components/Chances.astro";
 import Tex from "../components/Tex.astro";
-import { notes, total, credit, index, of, strong, range, sum, stress, flex, base, recoveryBonds, by, claim, pct, pts, bn } from "../lib/data";
+import { total, credit, index, of, strong, range, sum, flex, base, recoveryBonds, claim, pct, pts, bn } from "../lib/data";
 const { no, title, id } = Astro.props;
 const cw = range(of("CoreWeave"), (n) => n.yieldMarket);
 const over = range(strong, (n) => n.yieldMarket - n.own);
@@ -35,9 +35,20 @@ const recov = flex.find((f) => f.key === "recov")!;
 		<p>Here c is the coupon, r the Treasury yield for the bond's maturity T, R the share recovered and h the yearly chance of failure. The method is the standard one (Hull, <i>Options, Futures, and Other Derivatives</i>). A shortcut often used instead divides the bond's spread over Treasuries by the share lost. It works for a bond priced near 100 and understates the chance for one priced near 80, as CoreWeave's are: {pct(credit.CoreWeave.spread / (1 - recoveryBonds))} a year by the shortcut against {pct(credit.CoreWeave.chance)}.</p>
 		<Chances />
 		<p>{claim(five(credit.CoreWeave.chance) > 0.59, `For CoreWeave the result is ${pct(credit.CoreWeave.chance)} a year, or a ${pct(five(credit.CoreWeave.chance), 0)} chance of failing within five years. Its credit default swaps, contracts that insure its debt, were reported to imply more than 60% in October 2026, so the two markets agree.`)}</p>
-		<p>These figures are higher than past failure rates, because investors charge something extra for bearing the risk at all. That is what makes them useful here. A loan valued with the same chances is charged the same extra, so whatever pay remains has to be for something else.</p>
-		<h3>How much rests on the 40%</h3>
-		<p>{claim(recov.better.coreweave > base.coreweave && recov.worse.coreweave < base.coreweave, `Forty percent is the convention of the swap market, and it is a guess. CoreWeave's bonds rank behind loans secured on its computers, so their holders might get less. At 25% the same bond prices imply a lower chance of failure, and the pay not explained on the four CoreWeave loans rises from ${pts(base.coreweave)} to ${pts(recov.better.coreweave)} percentage points. At 55% it falls to ${pts(recov.worse.coreweave)}. For the other nine loans the choice moves the result by ${pts(Math.abs(recov.better.strong - recov.worse.strong))} points from end to end.`)}</p>
+		<h3 id="judge-tenant">Is the bond market the right judge?</h3>
+		<p>The valuation takes these chances as they stand. It is the first of four judgements on which the result rests, and there is a case on each side.</p>
+		<div class="fa">
+			<div><h4>For</h4><ul>
+				<li>The bonds and the loans are priced by the same investors on the same day, so the loans are measured against a view of the tenant that the market already holds.</li>
+				<li>The chances are higher than past failure rates, because investors charge something extra for bearing the risk at all. A loan valued with the same chances is charged the same extra, so whatever pay remains has to be for something else.</li>
+			</ul></div>
+			<div><h4>Against</h4><ul>
+				<li>A bond's spread also pays for being hard to sell. Counting all of it as risk of failure overstates that risk.</li>
+				<li>{`The ${pct(recoveryBonds, 0)} recovered is the convention of the swap market, and it is a guess. CoreWeave has about ${bn(46873, 0)} of debt, much of it secured on its computers and ranking ahead of these bonds, so their holders might get less.`}</li>
+			</ul></div>
+		</div>
+		<p>{claim(recov.better.coreweave > base.coreweave && recov.worse.coreweave < base.coreweave, `The recovery can be tested. At 25% the same bond prices imply a lower chance of failure, and the pay not explained on the four CoreWeave loans rises from ${pts(base.coreweave)} to ${pts(recov.better.coreweave)} percentage points. At 55% it falls to ${pts(recov.worse.coreweave)}. For the other nine loans the choice moves the result by ${pts(Math.abs(recov.better.strong - recov.worse.strong))} points from end to end.`)}</p>
+		<div class="position"><h4>Position</h4><p>The market's view is used as it stands, with {pct(recoveryBonds, 0)} recovered. The choice matters only for the four CoreWeave loans, and there the swap market points to the same chance of failure. For the other nine, the tenant's part of the yield is small on any reading.</p></div>
 		<h3>What Google's backing covers</h3>
 		<p>Google's promise is narrower than a guarantee. It is triggered if the tenant becomes insolvent or stops paying. It starts for each building only when that building's last data hall is handed over. It does not apply if the tenant ends the lease because the building is late. And at the largest site it ends if Anthropic itself earns a rating of BBB+ or better. The valuation therefore treats a Fluidstack or Anthropic site as backed by nobody until it is delivered, and as backed by Google afterwards.</p>
 		<p>{`Before delivery, Fluidstack is given the yearly chance of failure of a single-B company, ${pct(index.B.chance)}, and Anthropic that of a BB company, ${pct(index.BB.chance)}. Both are judgements. Anthropic's is the more favorable because its filing shows $131.8bn of cash, more than the rent on this lease many times over.`}</p>

@@ -10,15 +10,17 @@ interface Props {
 	description: string;
 	// Kept out of search results, with no address of its own: the 404.
 	noindex?: boolean;
+	// The sections of a long page, for a menu in the header that names the one being read.
+	sections?: { id: string; no: number; title: string }[];
 }
-const { title, description, noindex = false } = Astro.props;
+const { title, description, noindex = false, sections } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const path = Astro.url.pathname;
 const here = (href: string) => (path === href ? "page" : undefined);
 ---
 
 <!doctype html>
-<html lang="en-US">
+<html lang="en-US" class:list={{ "has-chap": sections }}>
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -44,6 +46,12 @@ const here = (href: string) => (path === href ? "page" : undefined);
 		<a class="skip" href="#content">Skip to content</a>
 		<header class="top">
 			<a class="brand" href="/">AI data center debt</a>
+			{sections && (
+				<details class="chap" data-chapters>
+					<summary aria-label="Sections of the report"><span data-now>Sections</span></summary>
+					<ol>{sections.map((s) => <li><a href={`#${s.id}`} data-label={`${s.no}\u2002${s.title}`}><span>{s.no}</span>{s.title}</a></li>)}</ol>
+				</details>
+			)}
 			<nav aria-label="Main">
 				{pages.filter((p) => p.strip).map((p) => <a class="wide-only" href={p.href} aria-current={here(p.href)}>{p.title}</a>)}
 				<button class="menu-button" type="button" popovertarget="menu">Menu</button>
@@ -70,6 +78,7 @@ const here = (href: string) => (path === href ? "page" : undefined);
 			import "../scripts/failure.ts";
 			import "../scripts/hall.ts";
 			import "../scripts/print.ts";
+			import "../scripts/chapters.ts";
 		</script>
 	</body>
 </html>

@@ -23,11 +23,18 @@ const cc2 = by("cc2");
 		<h3>What a failed refinancing costs</h3>
 		<p>A borrower that cannot repay at maturity has defaulted, whatever rent it earns. But its lenders are not in the position of lenders to a failed company. They hold first claim on a lease with years left to run, and can take the rent as it comes in until they are repaid.</p>
 		<p>Waiting has a cost only if the tenant fails during the wait, and only to the extent that the coupon, which keeps being paid, does not already cover that risk. {claim(w.refiPay < 0.0005, `On that measure refinancing explains less than 0.01 percentage points of yield across the group. Asking for more cover and allowing yields to move half as much again raises the average chance of a shortfall from ${pct(base.noRefi, 0)} to ${pct(refi.worse.noRefi, 0)}, and still explains almost nothing.`)}</p>
-		<h3>Why it matters all the same</h3>
-		<ul class="plain">
-			<li><strong>It is why the loans are junk.</strong> The same lease, repaid in full from rent, earns an investment-grade rating. Cut to five years, it does not.</li>
-			<li><strong>Not every holder can wait.</strong> A fund that must sell a bond once it defaults gets that day's price, not the value of the rent. For such a holder the chances in the chart are chances of a real loss.</li>
-			<li><strong>The dates coincide.</strong> All thirteen loans, and the six priced in section 10, fall due within fifteen months of each other. The test above takes each loan alone.</li>
-		</ul>
+		<h3 id="judge-refinancing">A risk of loss, or of delay?</h3>
+		<p>Counting a failed refinancing as a wait, not a loss, is a judgement. It is also the reason the loans are junk: the same lease, repaid in full from rent, earns an investment-grade rating, and cut to five years it does not.</p>
+		<div class="fa">
+			<div><h4>For delay</h4><ul>
+				<li>{claim(Math.min(...notes.map((n) => n.leaseLeft)) > 6, `When the notes fall due the leases still have ${Math.min(...notes.map((n) => n.leaseLeft)).toFixed(0)} to ${Math.max(...notes.map((n) => n.leaseLeft)).toFixed(0)} years to run, and lenders hold first claim on the rent.`)}</li>
+				<li>The same kind of loan already exists in a form that repays itself: the two Hut 8 bonds of section 9 are repaid from rent alone by 2042.</li>
+			</ul></div>
+			<div><h4>For loss</h4><ul>
+				<li>Not every holder can wait. A fund that must sell a bond once it defaults gets that day's price, not the value of the rent. For such a holder the chances in the chart are chances of a real loss.</li>
+				<li>The dates coincide. All thirteen loans, and the six priced in section 10, fall due within fifteen months of each other, in one industry. The test above takes each loan alone.</li>
+			</ul></div>
+		</div>
+		<div class="position"><h4>Position</h4><p>{claim(by("cc2").noRefi === Math.max(...notes.map((n) => n.noRefi)), `Delay, in most cases. The valuation therefore prices refinancing at almost nothing and reports the chance of a shortfall beside it: ${pct(base.noRefi, 0)} on average and ${pct(cc2.noRefi, 0)} at the highest. Anyone who must be repaid on the day should read that chance as a risk the yield has to pay for, and it would absorb part of what is left unexplained.`)}</p></div>
 	</div>
 </section>

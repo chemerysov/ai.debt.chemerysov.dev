@@ -34,7 +34,18 @@ const nevada = also.filter((x) => x.tenant === "Nvidia");
 		<p>{claim(fit.slope > 0.004, `The second is the whole group. Set against the years of building left, the pay that the valuation cannot explain rises by ${pts(fit.slope)} percentage points for each year. The fit is loose and thirteen loans are few, but the direction is what building risk would produce.`)}</p>
 		<Left />
 		<p>{claim(nevada.every((x) => x.over! > 0.055), `The third is the strongest and lies outside the group. Fleet Data Centers sold ${bn(nevada.reduce((s, x) => s + x.size, 0))} of notes in early 2026 against two campuses in Nevada that Nvidia has leased for 16 years. Nvidia's own bonds yield ${pct(credit.Nvidia.yield_)}. The two loans yield ${pct(nevada[1].yield_)} and ${pct(nevada[0].yield_)}. They were sold before the campuses had building permits or a long-term power contract, and Nevada's utilities commission has yet to rule on the power supply. Nvidia pays no rent on capacity it has not received.`)}</p>
-		<p>Building risk is therefore the first place to look for the pay the valuation leaves unexplained. A stricter assumption was not adopted because no source supports a particular figure; the tests above say only that the right figure is higher.</p>
+		<h3 id="judge-building">{`Is ${pct(a.ib)} a year enough?`}</h3>
+		<div class="fa">
+			<div><h4>For</h4><ul>
+				<li>Until delivery lenders rely on the developer, and the developers are young, indebted companies of about single-B quality.</li>
+				<li>The money to finish each site was raised at the start and sits in accounts pledged to lenders, so a stalled site still holds much of the loan in cash.</li>
+			</ul></div>
+			<div><h4>Against</h4><ul>
+				<li>All three tests say that lenders charge more than this for an unfinished site.</li>
+				<li>{`The valuation allows ${pts(w.buildingPay)} percentage points of yield for building risk on average. The Nevada loans alone pay about ten times that over Nvidia's own bonds.`}</li>
+			</ul></div>
+		</div>
+		<div class="position"><h4>Position</h4><p>{claim(site.worse.all < w.unexplained && (nevada[1].over! > 9 * w.buildingPay), `The assumption is kept because it has a source, and no source supports a particular higher figure. It is probably too low: building risk is the first place to look for the pay the valuation cannot explain. Doubling the chance moves the unexplained part from ${pts(w.unexplained)} to ${pts(site.worse.all)} percentage points.`)}</p></div>
 		<h3>A site that waits on a regulator</h3>
 		<p>About $1bn of the money raised for APLD ComputeCo 4 in Louisiana stays in escrow until the state's Public Service Commission approves the contract for its power. The risk to lenders is small: without approval by 30 June 2027 they are repaid at about 96% of principal, close to what they paid.</p>
 	</div>

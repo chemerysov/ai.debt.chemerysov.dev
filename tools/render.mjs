@@ -37,6 +37,12 @@ try {
 		await page.evaluate(async () => {
 			window.dispatchEvent(new Event("beforeprint"));
 			await document.fonts.ready;
+			// Links to the site's other pages name the site, not the server this build is printed from.
+			const site = new URL(document.querySelector('link[rel="canonical"]').href).origin;
+			for (const a of document.querySelectorAll("a[href]")) {
+				const to = new URL(a.href);
+				if (to.origin === location.origin && to.pathname !== location.pathname) a.href = site + to.pathname + to.search + to.hash;
+			}
 		});
 		await page.pdf({ path: `dist/files/${job.file}`, preferCSSPageSize: true, printBackground: true, tagged: true, outline: true });
 		console.log(`dist/files/${job.file}`);
