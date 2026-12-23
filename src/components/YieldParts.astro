@@ -19,12 +19,12 @@ const parts = [["treasury", "Treasury yield"], ["tenantPay", "tenant risk"], ["b
 			return (
 				<div class="row">
 					<span class="name">{n.name}</span>
-					<svg height="26" width="100%" aria-hidden="true">
-						{ticks.map((t) => <line class="grid" x1={w(t / 100)} x2={w(t / 100)} y1="0" y2="26" />)}
+					<svg height="32" width="100%" aria-hidden="true">
+						{ticks.map((t) => <line class="grid" x1={w(t / 100)} x2={w(t / 100)} y1="0" y2="32" />)}
 						{parts.map(([k]) => {
 							const at = x;
 							x += n[k];
-							return n[k] > 0.0002 && <rect class={`part p-${k}`} x={w(at)} width={w(n[k])} y="5" height="16" />;
+							return n[k] > 0.0002 && <rect class={`part p-${k}`} x={w(at)} width={w(n[k])} y="7" height="18" />;
 						})}
 					</svg>
 					<span class="figure">{pts(n.unexplained)}</span>

@@ -16,9 +16,9 @@ const rows = flex.filter((f) => Math.abs(f.worse.all - f.better.all) > 1e-4);
 		{rows.map((f) => (
 			<div class="row">
 				<span class="name">{f.label}</span>
-				<svg height="40" width="100%" aria-hidden="true">
-					{ticks.map((t) => <line class:list={["grid", { mark: t === 0 }]} x1={at(t / 100)} x2={at(t / 100)} y1="0" y2="40" />)}
-					{[[[f.worse.coreweave, f.better.coreweave], "c-CoreWeave", 13], [[f.worse.strong, f.better.strong], "c-ink", 27]].map(([v, c, y]: any) => <><line class={`link thick ${c}`} x1={at(v[0])} x2={at(v[1])} y1={y} y2={y} /><circle class={`dot ${c}`} cx={at(v[0])} cy={y} r="5" /></>)}
+				<svg height="54" width="100%" aria-hidden="true">
+					{ticks.map((t) => <line class:list={["grid", { mark: t === 0 }]} x1={at(t / 100)} x2={at(t / 100)} y1="0" y2="54" />)}
+					{[[[f.worse.coreweave, f.better.coreweave], "c-CoreWeave", 19], [[f.worse.strong, f.better.strong], "c-ink", 35]].map(([v, c, y]: any) => <><line class={`link thick ${c}`} x1={at(v[0])} x2={at(v[1])} y1={y} y2={y} /><circle class={`dot ${c}`} cx={at(v[0])} cy={y} r="6" /></>)}
 				</svg>
 				<span class="figure two"><b>{pts(f.worse.coreweave)}</b><b>{pts(f.worse.strong)}</b></span>
 			</div>

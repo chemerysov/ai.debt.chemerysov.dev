@@ -14,7 +14,7 @@ const w = (x: number) => `${(x / 400000) * 100}%`;
 		{rows.map((r) => (
 			<div class="row">
 				<span class="name">{r.name}</span>
-				<svg height="34" width="100%" aria-hidden="true"><rect class="bar c-ink" x="0" width={w(r.debt)} y="3" height="12" /><rect class="bar p-tenantPay" x="0" width={w(r.leases_signed)} y="19" height="12" /></svg>
+				<svg height="42" width="100%" aria-hidden="true"><rect class="bar c-ink" x="0" width={w(r.debt)} y="5" height="14" /><rect class="bar p-tenantPay" x="0" width={w(r.leases_signed)} y="23" height="14" /></svg>
 				<span class="figure">{bn(r.leases_signed, 0)}</span>
 			</div>
 		))}

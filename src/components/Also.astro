@@ -3,6 +3,7 @@
 import Fig from "./Fig.astro";
 import Heads from "./Heads.astro";
 import Axis from "./Axis.astro";
+import Arrows from "./Arrows.astro";
 import { also, pct, bn, signed } from "../lib/data";
 const from = 4, to = 16, ticks = [4, 6, 8, 10, 12, 14, 16];
 const at = (x: number) => `${((x * 100 - from) / (to - from)) * 100}%`;
@@ -10,16 +11,17 @@ const cls = (a: (typeof also)[number]) => (a.behind === "Google" || a.behind ===
 ---
 
 <Fig title="Six more loans of the same kind: yield, and the yield of the tenant's own bonds" note="Prices of 21 December 2026 from the same funds. Each yield treats the loan as repaid in full at maturity. Jane Street and Yondr's tenant have no bonds in these funds." head={["Loan", "Tenant", "Principal", "Price", "Yield", "Tenant's or backer's own yield", "Difference, points"]} rows={also.map((a) => [a.name, a.behind && a.behind !== a.tenant ? `${a.tenant}; ${a.behind}` : a.tenant, bn(a.size, 2), a.price.toFixed(1), pct(a.yield_), a.own ? pct(a.own) : "", a.over ? signed(a.over) : ""])}>
-	<ul class="key" aria-label="Marks"><li><i class="dot c-ink" />the loan</li><li><i class="ring" />the tenant's or backer's own bonds</li></ul>
+	<ul class="key" aria-label="Marks"><li><i class="dot c-ink" />the loan</li><li><i class="ring" />the tenant's or backer's own bonds</li><li><i class="to" />to the loan</li></ul>
+	<Arrows id="also" colors={["c-Google", "c-CoreWeave", "c-ink"]} />
 	<div class="rows">
 		<Heads right="Loan's yield" />
 		{also.map((a) => (
 			<div class="row">
 				<span class="name">{a.name}</span>
-				<svg height="26" width="100%" aria-hidden="true">
-					{ticks.map((t) => <line class="grid" x1={at(t / 100)} x2={at(t / 100)} y1="0" y2="26" />)}
-					{a.own && <><line class={`link ${cls(a)}`} x1={at(a.own)} x2={at(a.yield_)} y1="13" y2="13" /><circle class={`ring ${cls(a)}`} cx={at(a.own)} cy="13" r="5" /></>}
-					<circle class={`dot ${cls(a)}`} cx={at(a.yield_)} cy="13" r="6" />
+				<svg height="32" width="100%" aria-hidden="true">
+					{ticks.map((t) => <line class="grid" x1={at(t / 100)} x2={at(t / 100)} y1="0" y2="32" />)}
+					{a.own && <><line class={`link to ${cls(a)}`} x1={at(a.own)} x2={at(a.yield_)} y1="16" y2="16" marker-end={`url(#also-${cls(a)})`} /><circle class={`ring ${cls(a)}`} cx={at(a.own)} cy="16" r="6" /></>}
+					<circle class={`dot ${cls(a)}`} cx={at(a.yield_)} cy="16" r="7" />
 				</svg>
 				<span class="figure">{pct(a.yield_)}</span>
 			</div>

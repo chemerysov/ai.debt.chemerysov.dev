@@ -3,19 +3,19 @@
 import Fig from "./Fig.astro";
 import Key from "./Key.astro";
 import { notes, fit, pts } from "../lib/data";
-const X = [0, 1.8], Y = [0, 4], H = 380, top = 14, foot = 40;
+const X = [0, 1.8], Y = [0, 4], H = 440, top = 16, foot = 46;
 const x = (v: number) => `${((v - X[0]) / (X[1] - X[0])) * 100}%`;
 const y = (v: number) => top + (1 - (v - Y[0]) / (Y[1] - Y[0])) * (H - top - foot);
 const line = (v: number) => (fit.intercept + fit.slope * v) * 100;
 // Where a label goes, when not to the right of its dot: [dx, dy, anchor].
-const place: Record<string, [number, number, string]> = { raylan: [-11, 5, "end"], helios: [-11, 5, "end"], clsk: [-11, 5, "end"], cc4: [-11, 5, "end"], wulf: [-11, 0, "end"], sting: [11, 2, "start"], barber: [11, 9, "start"], cc3: [11, -5, "start"], corz: [11, 17, "start"], bp: [11, 21, "start"] };
+const place: Record<string, [number, number, string]> = { raylan: [-11, -5, "end"], helios: [11, 19, "start"], clsk: [-11, 5, "end"], cc4: [-11, 5, "end"], wulf: [-11, -5, "end"], sting: [11, 2, "start"], barber: [11, 9, "start"], cc3: [11, -5, "start"], corz: [11, 17, "start"], bp: [11, 21, "start"] };
 ---
 
 <Fig title="Pay not explained, and years of building left" note={`Each dot is one loan. The line is fitted by least squares: ${pts(fit.intercept)} percentage points for a finished site and ${pts(fit.slope)} more for each year of building left. It accounts for ${Math.round(fit.r2 * 100)}% of the differences between the loans.`} head={["Loan", "Years until fully delivered", "Not explained, points"]} rows={[...notes].sort((a, z) => a.yearsLeft - z.yearsLeft).map((n) => [n.name, n.yearsLeft.toFixed(2), pts(n.unexplained, 2)])}>
 	<Key />
 	<svg class="plot" width="100%" height={H} role="img" aria-label="Scatter chart of unexplained pay against years of building left, with a rising fitted line.">
 		{[0, 1, 2, 3, 4].map((t) => <><line class="grid" x1="0" x2="100%" y1={y(t)} y2={y(t)} /><text x="0" y={y(t) - 5}>{t}</text></>)}
-		{[0.5, 1, 1.5].map((t) => <><line class="grid" x1={x(t)} x2={x(t)} y1={top} y2={H - foot} /><text x={x(t)} y={H - foot + 18} text-anchor="middle">{t}</text></>)}
+		{[0.5, 1, 1.5].map((t) => <><line class="grid" x1={x(t)} x2={x(t)} y1={top} y2={H - foot} /><text x={x(t)} y={H - foot + 21} text-anchor="middle">{t}</text></>)}
 		<text x="100%" y={H - 4} text-anchor="end">Years until the site is fully delivered</text>
 		<line class="fitline" x1={x(0)} x2={x(1.7)} y1={y(line(0))} y2={y(line(1.7))} />
 		{notes.map((n) => <g><circle class={`dot c-${n.behind}`} cx={x(n.yearsLeft)} cy={y(n.unexplained * 100)} r="7"><title>{`${n.name}: ${n.yearsLeft.toFixed(1)} years, ${pts(n.unexplained)} points`}</title></circle><text class:list={["tag", { "wide-only": !["raylan", "cc1", "cc2"].includes(n.key) }]} x={x(n.yearsLeft)} y={y(n.unexplained * 100)} dx={(place[n.key] ?? [11])[0]} dy={(place[n.key] ?? [11, 5])[1]} text-anchor={(place[n.key] ?? [11, 5, "start"])[2]}>{n.name}</text></g>)}

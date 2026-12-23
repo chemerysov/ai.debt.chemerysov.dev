@@ -27,12 +27,12 @@ const total = (v: Record<string, any>) => parts.reduce((s, [k]) => s + v[k], 0);
 			return (
 				<div class:list={["row", { first: r.first }]}>
 					<span class="name">{r.name}</span>
-					<svg height="26" width="100%" aria-hidden="true">
-						{ticks.map((t) => <line class="grid" x1={x(t / 100)} x2={x(t / 100)} y1="0" y2="26" />)}
+					<svg height="32" width="100%" aria-hidden="true">
+						{ticks.map((t) => <line class="grid" x1={x(t / 100)} x2={x(t / 100)} y1="0" y2="32" />)}
 						{parts.map(([k]) => {
 							const from = at;
 							at += r.v[k];
-							return r.v[k] > 0.0002 && <rect class={`part p-${k}`} x={x(from)} width={x(r.v[k])} y="5" height="16" />;
+							return r.v[k] > 0.0002 && <rect class={`part p-${k}`} x={x(from)} width={x(r.v[k])} y="7" height="18" />;
 						})}
 					</svg>
 					<span class="figure">{pts(r.v.unexplained)}</span>

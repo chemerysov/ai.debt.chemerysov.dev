@@ -20,7 +20,7 @@ const rows = [
 		{rows.map((r) => (
 			<div class="row">
 				<span class="name">{r.name}</span>
-				<svg height="26" width="100%" aria-hidden="true">{ticks.map((t) => <line class="grid" x1={w(t / 100)} x2={w(t / 100)} y1="0" y2="26" />)}<rect class={`bar ${r.cls}`} x="0" width={w(r.chance)} y="6" height="14" /></svg>
+				<svg height="32" width="100%" aria-hidden="true">{ticks.map((t) => <line class="grid" x1={w(t / 100)} x2={w(t / 100)} y1="0" y2="32" />)}<rect class={`bar ${r.cls}`} x="0" width={w(r.chance)} y="8" height="16" /></svg>
 				<span class="figure">{pct(r.chance)}</span>
 			</div>
 		))}

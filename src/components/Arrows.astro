@@ -1,0 +1,15 @@
+---
+// Arrowheads for the lines that run from a company's own bonds to a loan, one for each color. The tip stops at the
+// edge of the loan's dot, 9 pixels before the end of the line. `id` keeps the names apart between figures.
+const { id, colors } = Astro.props as { id: string; colors: string[] };
+---
+
+<svg class="defs" aria-hidden="true">
+	<defs>
+		{colors.map((c) => (
+			<marker id={`${id}-${c}`} markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" viewBox="0 0 11 10" refX="20" refY="5" orient="auto">
+				<path class={`head ${c}`} d="M0 0L11 5L0 10z" />
+			</marker>
+		))}
+	</defs>
+</svg>

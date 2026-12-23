@@ -1,12 +1,13 @@
 ---
 // The data hall: one cabinet for each loan, lit from the floor up by one unit for every $50m owed, in the color of the
-// company behind the rent. The same drawing is laid out twice, for wide and for narrow screens.
+// company behind the rent. The same drawing is laid out twice, for wide and for narrow screens; on narrow ones the
+// companies are named in a list under it, where the names have room at a readable size.
 import { backers, of, sum, bn, pct, pts } from "../lib/data";
 interface Props { narrow?: boolean }
 const { narrow = false } = Astro.props;
 const s = narrow
-	? { id: "n", W: 390, H: 330, front: 20, dx: 5, dy: 4, gap: 1.5, group: 9, unit: 2.1, foot: 58, top: 34, left: 4 }
-	: { id: "w", W: 1440, H: 500, front: 73, dx: 18, dy: 12, gap: 5, group: 20, unit: 3.4, foot: 66, top: 40, left: 58 };
+	? { id: "n", W: 390, H: 292, front: 20, dx: 5, dy: 4, gap: 1.5, group: 9, unit: 2.1, foot: 20, top: 34, left: 4 }
+	: { id: "w", W: 1440, H: 520, front: 73, dx: 18, dy: 12, gap: 5, group: 20, unit: 3.4, foot: 86, top: 40, left: 58 };
 const tall = 108 * s.unit;
 const floor = s.H - s.foot;
 let x = s.left;
@@ -59,10 +60,11 @@ const pad = narrow ? 2 : 7;
 				</a>
 			))}
 			<line class={`bracket c-${g.b}`} x1={g.x0} x2={g.x1} y1={floor + (narrow ? 9 : 14)} y2={floor + (narrow ? 9 : 14)} />
-			<text class="who" text-anchor={g.b === "Oracle" ? "end" : "start"} x={g.b === "Oracle" ? g.x1 : g.x0} y={floor + (narrow ? 23 : 36)}>{g.b}</text>
-			<text class="sum" text-anchor={g.b === "Oracle" ? "end" : "start"} x={g.b === "Oracle" ? g.x1 : g.x0} y={floor + (narrow ? 36 : 55)}>{bn(g.owed)}</text>
+			{!narrow && <text class="who" text-anchor={g.b === "Oracle" ? "end" : "start"} x={g.b === "Oracle" ? g.x1 : g.x0} y={floor + 38}>{g.b}</text>}
+			{!narrow && <text class="sum" text-anchor={g.b === "Oracle" ? "end" : "start"} x={g.b === "Oracle" ? g.x1 : g.x0} y={floor + 61}>{bn(g.owed)}</text>}
 		</g>
 	))}
 </svg>
+{narrow && <ul class="key hall-key">{groups.map((g) => <li><i class={`box c-${g.b}`} />{g.b} <b>{bn(g.owed)}</b></li>)}</ul>}
 <div class="hall-card" hidden><strong></strong><p></p><p></p><p></p><p class="nums"></p></div>
 </div>

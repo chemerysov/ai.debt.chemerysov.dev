@@ -19,10 +19,10 @@ const marks = [["reletGlut", "e-rg", "re-let in a glut"], ["keptGlut", "e-kg", "
 			return (
 				<div class="row">
 					<span class="name">{n.name}</span>
-					<svg height="26" width="100%" aria-hidden="true">
-						{ticks.map((t) => <line class="grid" x1={at(t / 100)} x2={at(t / 100)} y1="0" y2="26" />)}
-						<rect class="bar c-bare" x="0" width={at(n.backMix)} y="9" height="8" />
-						{marks.map(([k, c]) => <circle class={`dot ${c}`} cx={at(e[k])} cy="13" r="5.5" />)}
+					<svg height="32" width="100%" aria-hidden="true">
+						{ticks.map((t) => <line class="grid" x1={at(t / 100)} x2={at(t / 100)} y1="0" y2="32" />)}
+						<rect class="bar c-bare" x="0" width={at(n.backMix)} y="11" height="10" />
+						{marks.map(([k, c]) => <circle class={`dot ${c}`} cx={at(e[k])} cy="16" r="6.5" />)}
 					</svg>
 					<span class="figure">{pct(n.backMix, 0)}</span>
 				</div>

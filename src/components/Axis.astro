@@ -7,6 +7,6 @@ const say = (t: number) => (unit === "$" ? `$${t}bn` : `${String(t).replace("-",
 
 <div class="row axis" aria-hidden="true">
 	<span></span>
-	<svg height="18" width="100%">{ticks.map((t) => <text x={at(t)} y="13" text-anchor="middle">{say(t)}</text>)}</svg>
+	<svg height="24" width="100%">{ticks.map((t) => <text x={at(t)} y="18" text-anchor="middle">{say(t)}</text>)}</svg>
 	<span></span>
 </div>

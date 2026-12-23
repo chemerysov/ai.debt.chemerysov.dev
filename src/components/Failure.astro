@@ -26,7 +26,7 @@ const hit = inOrder.filter((n) => n.behind === "CoreWeave");
 		{inOrder.map((n) => (
 			<div class:list={["row", { "is-hit": n.behind === "CoreWeave" }]} data-behind={n.behind} data-owed={n.owed} data-harsh={n.backHarsh} data-mix={n.backMix}>
 				<span class="name">{n.name}</span>
-				<svg height="24" width="100%" aria-hidden="true"><rect class="bar c-bare" x="0" width={w(n.owed)} y="5" height="14" /><rect class="bar loss c-lost" x="0" width={w(loss(n))} y="5" height="14" /></svg>
+				<svg height="32" width="100%" aria-hidden="true"><rect class="bar c-bare" x="0" width={w(n.owed)} y="8" height="16" /><rect class="bar loss c-lost" x="0" width={w(loss(n))} y="8" height="16" /></svg>
 				<span class="figure">{n.behind === "CoreWeave" ? (loss(n) > 0.5 ? mn(loss(n)) : "none") : "pays"}</span>
 			</div>
 		))}

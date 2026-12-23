@@ -16,7 +16,7 @@ const w = (x: number) => `${(x / wider.fed) * 100}%`;
 <Fig title="Where the thirteen loans sit in the borrowing for AI data centers" note="Federal Reserve count as reported on 13 November 2026; Forbes analysis of FactSet data, 22 October 2026; American Compute, 19 December 2026. The categories overlap and cover different dates, so they do not add up." head={["", "Amount"]} rows={rows.map((r) => [r[0], bn(r[1])])}>
 	<div class="rows tall money">
 		{rows.map((r) => (
-			<div class="row"><span class="name">{r[0]}</span><svg height="26" width="100%" aria-hidden="true"><rect class={`bar ${r[2]}`} x="0" width={w(r[1])} y="6" height="14" /></svg><span class="figure">{bn(r[1], r[1] > 100000 ? 0 : 1)}</span></div>
+			<div class="row"><span class="name">{r[0]}</span><svg height="30" width="100%" aria-hidden="true"><rect class={`bar ${r[2]}`} x="0" width={w(r[1])} y="5" height="20" /></svg><span class="figure">{bn(r[1], r[1] > 100000 ? 0 : 1)}</span></div>
 		))}
 	</div>
 </Fig>
