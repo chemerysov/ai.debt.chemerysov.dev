@@ -2,7 +2,7 @@
 // The five questions that decide the result, each with its answer in two sentences and one figure. They are the
 // summary page's argument, and the printed report opens with them; `at` is the address of the report's sections.
 import Turn from "./Turn.astro";
-import { total, weighted as w, credit, of, notes, also, safe, range, allWorse, wall, wider, by, claim, pct, pts, bn } from "../lib/data";
+import { total, weighted as w, credit, of, notes, also, safe, range, base, allWorse, wall, wider, by, claim, pct, pts, bn } from "../lib/data";
 // `nos` numbers the sections, for a printed page, where a link says where to turn.
 const { at = "/report/", nos } = Astro.props as { at?: string; nos?: Record<string, number> };
 const cw = of("CoreWeave"), cwBack = range(cw, (n) => n.recovery);
@@ -25,7 +25,7 @@ const worst = range(cw, (n) => n.backHarsh);
 	<article class="q">
 		<h3>What is an empty AI data center worth?</h3>
 		<p class="ans">{claim(cwBack[0] > 0.6 && cwBack[1] < 0.9, `Enough, on the valuation's assumptions, to return ${pct(cwBack[0], 0)} to ${pct(cwBack[1], 0)} of a CoreWeave loan if CoreWeave failed. In the worst ending, ${pct(worst[0], 0)} to ${pct(worst[1], 0)}.`)}</p>
-		<p class="why">{claim(allWorse.coreweave < -0.05 && allWorse.strong > -0.01, `No AI tenant of this size has failed, so this is the judgement on which the four CoreWeave loans turn. With every judgement in the valuation set to its worse end, their yields would be ${pts(-allWorse.coreweave, 0)} percentage points too low for their risk. The other nine loans would hardly change, because their tenants are so unlikely to fail.`)}</p>
+		<p class="why">{claim(allWorse.coreweave < -0.05 && allWorse.strong > 0 && allWorse.strong < 0.005 && base.strong > 0.02, `No AI tenant of this size has failed, so this is the judgement on which the four CoreWeave loans turn. With every judgement in the valuation set to its worse end, their yields would be ${pts(-allWorse.coreweave, 0)} percentage points too low for their risk. The other nine loans would still pay for theirs, because their tenants are so unlikely to fail, though with ${pts(allWorse.strong)} percentage points to spare, not ${pts(base.strong)}.`)}</p>
 		<p class="more"><Turn id="empty" {at} {nos}>The empty building</Turn></p>
 		<p class="stat"><b>{pct(by("helios").backHarsh, 0)}</b><span>of Galaxy Helios II recovered if CoreWeave failed at the end of 2027 and the site were re-let in a glut</span></p>
 	</article>

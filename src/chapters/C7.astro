@@ -1,6 +1,6 @@
 ---
 import YieldParts from "../components/YieldParts.astro";
-import { notes, strong, safe, range, weighted as w, mean, base, wider, fit, flex, by, claim, pct, pts, bn } from "../lib/data";
+import { notes, strong, safe, range, weighted as w, mean, base, allWorse, wider, fit, flex, by, claim, pct, pts, bn } from "../lib/data";
 const { no, title, id } = Astro.props;
 const pearl = by("bp");
 const extra = range(strong, (n) => n.chanceAtPrice);
@@ -22,6 +22,7 @@ const site = flex.find((f) => f.key === "site")!;
 		<p><strong>Newness.</strong> The oldest of the loans is fourteen months old. Nobody has yet seen one refinanced, or fail, or seen what a bankruptcy court does with an AI lease.</p>
 		<h3>How large a hidden risk would close the gap</h3>
 		<p>{claim(extra[0] > 0.08, `One way to state the gap is to ask how large a further risk would close it. Lenders to the nine sites not let to CoreWeave would need to see an extra chance of ${pct(extra[0], 0)} to ${pct(extra[1], 0)} of losing 40% of their money at once, on top of everything above. That seems too much to be a single overlooked danger at buildings whose rent is backed by some of the strongest companies in the world. It is easier to believe as the sum of the four explanations.`)}</p>
+		<p>{claim(allWorse.strong > 0 && allWorse.strong < 0.005 && flex.every((f) => base.strong - f.worse.strong < 0.005), `A second way is to move every judgement of sections 3 to 6 to its worse end at once. No single one moves these nine loans by more than half a percentage point, but together they take what is left from ${pts(base.strong)} percentage points to ${pts(allWorse.strong)}. A lender who takes the cautious view of every open question at the same time is paid for the risk and little more.`)}</p>
 		<p>{claim(base.coreweave < base.strong, `For the four CoreWeave loans the picture is different. Their measured risks are large, and what is left, ${pts(base.coreweave)} percentage points on average, is smaller than for the others. Their prices are a view on one question, what an empty AI data center is worth, and section 5 shows how far the answer can move them.`)}</p>
 	</div>
 </section>
