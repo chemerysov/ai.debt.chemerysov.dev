@@ -1,0 +1,6 @@
+---
+// A link to a section of the report; with `nos`, its number and, once tools/render.mjs has counted, its page.
+const { id, at = "", nos } = Astro.props as { id: string; at?: string; nos?: Record<string, number> };
+---
+
+<a href={`${at}#${id}`}>{nos && <span class="turn">{`Section ${nos[id]}, page `}<span data-page-of={id}></span></span>}<slot /></a>

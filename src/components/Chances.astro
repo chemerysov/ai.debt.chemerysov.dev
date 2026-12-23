@@ -14,7 +14,7 @@ const rows = [
 ].sort((a, z) => z.chance - a.chance);
 ---
 
-<Fig title="Chance of failing in a year that bond prices imply" note="The constant yearly chance at which each company's bonds due in 2030 to 2032 are worth their price of 21 December 2026, if holders of a failed company's bonds get back 40% of face value. Grey: the ICE BofA indices of BB and B bonds. These chances include what investors charge for bearing the risk, so they are higher than past failure rates." head={["Company", "Yield of its bonds", "Chance of failing in a year", "Chance of failing within five years"]} rows={rows.map((r) => [r.name, Number.isNaN(r.yield_) ? "" : pct(r.yield_), pct(r.chance), pct(five(r.chance), 0)])}>
+<Fig title="Chance of failing in a year that bond prices imply" note="The yearly chance at which each company's bonds due in 2030 to 2032 are worth their price if 40% of face value is recovered. Gray: ICE BofA indices of BB and B bonds. The chances include what investors charge for bearing risk, so they exceed past failure rates." head={["Company", "Yield of its bonds", "Chance of failing in a year", "Chance of failing within five years"]} rows={rows.map((r) => [r.name, Number.isNaN(r.yield_) ? "" : pct(r.yield_), pct(r.chance), pct(five(r.chance), 0)])}>
 	<div class="rows short">
 		<Heads left="Company" right="A year" />
 		{rows.map((r) => (

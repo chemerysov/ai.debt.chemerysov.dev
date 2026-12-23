@@ -10,7 +10,7 @@ const w = (x: number) => `${(x / 0.8) * 100}%`;
 const rows = [...notes].sort((p, q) => q.noRefi - p.noRefi);
 ---
 
-<Fig title="Chance that the balance could not be refinanced in full at maturity" note={`The chance that lenders at maturity ask a yield at which the rent left under the lease, divided by the ${times(a.cov, 2)} cover a new lender wants, would not repay the balance. The yield asked is taken to vary around each loan's yield today as the yield of BB bonds has varied since 2023.`} head={["Loan", "Owed at maturity", "Years of lease left then", "Loan's yield today", "Highest yield at which it can be refinanced", "Chance of no full refinancing"]} rows={rows.map((n) => [n.name, bn(n.due), n.leaseLeft.toFixed(1), pct(n.yieldMarket), pct(n.sink), pct(n.noRefi, 0)])}>
+<Fig title="Chance that the balance could not be refinanced in full at maturity" note={`The chance that lenders at maturity ask a higher yield than the rent left under the lease can carry with ${times(a.cov, 2)} cover. The yield asked is taken to vary around each loan's yield today as the yield of BB bonds has varied since 2023.`} head={["Loan", "Owed at maturity", "Years of lease left then", "Loan's yield today", "Highest yield at which it can be refinanced", "Chance of no full refinancing"]} rows={rows.map((n) => [n.name, bn(n.due), n.leaseLeft.toFixed(1), pct(n.yieldMarket), pct(n.sink), pct(n.noRefi, 0)])}>
 	<Key />
 	<div class="rows">
 		<Heads right="Chance" />

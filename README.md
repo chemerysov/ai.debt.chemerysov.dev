@@ -22,4 +22,4 @@ pnpm preview      # http://localhost:8019, when the dev server is not running
 
 ## License
 
-The code is under the MIT License. The text of the report, its figures and the workbook are © 2026 Andrii Chemerysov, all rights reserved. The fonts are under the licenses in `public/fonts/`.
+The code is under the MIT License. The text of the report, its figures and the workbook are © 2026 Andrii Chemerysov, all rights reserved. The fonts, and the fixed weights of them in `tools/fonts/`, are under the licenses in `public/fonts/`.

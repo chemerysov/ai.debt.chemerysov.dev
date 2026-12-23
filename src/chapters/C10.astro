@@ -1,28 +1,17 @@
 ---
+import M from "../components/M.astro";
 import Tex from "../components/Tex.astro";
 import { notes, list } from "../lib/data";
 const { no, title, id } = Astro.props;
 ---
 
 <section class="sec" id={id}>
-	<h2><span class="no">{no}</span>{title}</h2>
+	<h2><span class="no">{no}{" "}</span>{title}</h2>
 	<div class="body">
 		<p class="lead">The valuation adds up every payment a lender might receive, each times its chance and discounted at Treasury yields.</p>
 		<Tex t={String.raw`\text{value} = \sum_t D_t \left( S_t\,P_t + Q_t\,R_t\,B_t + U_t\,F\,B_t \right) - W`} />
-		<p>For each payment date, D is the Treasury discount factor, S the chance that the loan is still paying, P the payment promised and B the debt then owed. Q is the chance that the tenant fails in the period and R the share of the debt recovered from the site, averaged over the four endings. U is the chance that the site is not delivered and F the 60% recovered then. W is the cost of waiting if the loan cannot be refinanced. Using chances read from bond prices together with Treasury discount rates is the standard approach of Jarrow and Turnbull (<i>Journal of Finance</i>, 1995); it avoids charging for the same risk twice.</p>
+		<p>For each payment date <M t="t" />, <M t="D" /> is the Treasury discount factor, <M t="S" /> the chance that the loan is still paying, <M t="P" /> the payment promised and <M t="B" /> the debt then owed. <M t="Q" /> is the chance that the tenant fails in the period and <M t="R" /> the share of the debt recovered from the site, averaged over the four endings. <M t="U" /> is the chance that the site is not delivered and <M t="F" /> the 60% recovered then. <M t="W" /> is the cost of waiting if the loan cannot be refinanced. Using chances read from bond prices together with Treasury discount rates is the standard approach of Jarrow and Turnbull (<i>Journal of Finance</i>, 1995); it avoids charging for the same risk twice.</p>
 		<p>The yield at the price, less the yield at the value, is the pay not explained. The gap between the yield at the value and the Treasury yield is split between the risks in proportion to the losses expected from each.</p>
-		<h3>What changed in this version</h3>
-		<p>An earlier version of this report, of 22 December 2026, was reviewed and rebuilt. The main changes:</p>
-		<ul class="plain">
-			<li>Raylan Finance is valued at its price in the funds, 99.75, and no longer at its issue price of 97.5.</li>
-			<li>The chance that a company fails is solved from the price of its bonds. The shortcut used before understated it for CoreWeave.</li>
-			<li>A failed tenant that keeps a site now pays the lower of its contract rent and the market rent, a failure is as likely as not to come in a glut, an unfinished site earns nothing until it is finished, and the landlord's capped claim for a rejected lease is counted.</li>
-			<li>Core Scientific's sites are charged for the equipment that CoreWeave owns. The earlier version showed no loss there in any ending.</li>
-			<li>Refinancing is tested against each loan's own yield and reported as a chance. The earlier version tested it against a yield capped at that of single-B bonds, below what several of the loans already yield.</li>
-			<li>Six loans of the same kind that had been left out are priced, and the market around the loans is described.</li>
-			<li>Averages are weighted by the size of each loan.</li>
-			<li>Two investment-grade bonds that are repaid in full from rent are valued the same way, and four more are priced.</li>
-		</ul>
 		<h3>What it leaves out</h3>
 		<ul class="plain">
 			<li><strong>Links between risks.</strong> Tenants would tend to fail together. The glut allows for that inside each loan, and section 8 shows the tenants failing together, but the average figures treat the loans one by one.</li>

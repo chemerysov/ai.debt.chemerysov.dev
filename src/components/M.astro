@@ -1,0 +1,7 @@
+---
+// A symbol of a formula inside a sentence, set as the formula sets it.
+import { tex } from "../lib/math";
+const { t } = Astro.props as { t: string };
+---
+
+<Fragment set:html={tex(t)} />

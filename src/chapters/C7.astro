@@ -8,7 +8,7 @@ const site = flex.find((f) => f.key === "site")!;
 ---
 
 <section class="sec" id={id}>
-	<h2><span class="no">{no}</span>{title}</h2>
+	<h2><span class="no">{no}{" "}</span>{title}</h2>
 	<div class="body">
 		<p class="lead">{claim(Math.abs(w.tenantPay + w.buildingPay - 0.0209) < 0.0006, `Tenant risk explains ${pts(w.tenantPay)} percentage points of the ${pct(w.yieldMarket)} and building risk ${pts(w.buildingPay)}. Together they are about half of what the loans pay above Treasuries.`)}</p>
 		<YieldParts />

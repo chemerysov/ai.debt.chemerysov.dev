@@ -1,0 +1,21 @@
+---
+// The cover of the printed report, one page to its edges. The part of the market it covers is said before the drawing.
+import Hall from "./Hall.astro";
+import { total, weighted as w, wider, pct, pts, bn } from "../lib/data";
+---
+
+<section class="cover print-only" data-part="cover">
+	<p class="cover-top"><span>Full report</span><span>21 December 2026</span></p>
+	<h1>AI data center debt{" "}<span class="sub">What the rent is worth to a lender</span></h1>
+	<p class="cover-say">One small part of the borrowing for AI: thirteen loans, <b>{bn(total)}</b> of about <b>{bn(wider.fed, 0)}</b>, each repaid from the rent of the buildings it pays for and from nothing else.</p>
+	<Hall />
+	<div class="cover-floor">
+		<p class="cover-key">Each cabinet is one loan, with a light for every $50m owed, in the color of the company whose promise stands behind the rent.</p>
+		<dl>
+			<div><dd>{pct(w.yieldMarket)}</dd><dt>a year is what the thirteen loans yield together</dt></div>
+			<div><dd>{pct(w.treasury)}</dd><dt>is what US Treasury bonds yield over the same years</dt></div>
+			<div><dd>{pts(w.unexplained)}</dd><dt>percentage points of the difference are not explained by the risks that can be measured</dt></div>
+		</dl>
+		<p class="cover-foot"><span><b>Andrii Chemerysov</b></span><span>ai.debt.chemerysov.dev</span><span>No recommendation, and not investment advice</span></p>
+	</div>
+</section>

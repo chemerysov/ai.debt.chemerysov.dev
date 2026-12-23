@@ -22,6 +22,9 @@ for (const box of document.querySelectorAll<HTMLElement>("[data-failure]")) {
 			const said = row.querySelector(".figure");
 			if (said) said.textContent = hit ? money(loss) : "pays";
 		}
+		// The printed page has no buttons to show the choice, so it is written out.
+		const chosen = box.querySelector("[data-case]");
+		if (chosen) chosen.textContent = `${choice.get("company")} stops paying, and ${ending === "mix" ? "its sites end in the mix of endings" : "every site is re-let in a glut"}: `;
 		const total = box.querySelector("output");
 		if (total) total.textContent = `${lost < 0.5 ? "No loss" : `${lost < 100 ? money(lost) : `$${(lost / 1000).toFixed(1)}bn`} lost`} on $${(owed / 1000).toFixed(1)}bn owed`;
 	};

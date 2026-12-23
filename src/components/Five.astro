@@ -1,8 +1,10 @@
 ---
 // The five questions that decide the result, each with its answer in two sentences and one figure. They are the
 // summary page's argument, and the printed report opens with them; `at` is the address of the report's sections.
+import Turn from "./Turn.astro";
 import { total, weighted as w, credit, of, notes, also, safe, range, allWorse, wall, wider, by, claim, pct, pts, bn } from "../lib/data";
-const { at = "/report/" } = Astro.props as { at?: string };
+// `nos` numbers the sections, for a printed page, where a link says where to turn.
+const { at = "/report/", nos } = Astro.props as { at?: string; nos?: Record<string, number> };
 const cw = of("CoreWeave"), cwBack = range(cw, (n) => n.recovery);
 const five = (h: number) => 1 - Math.exp(-5 * h);
 const due = wall.reduce((a, b) => a + b, 0);
@@ -17,35 +19,35 @@ const worst = range(cw, (n) => n.backHarsh);
 		<h3>Will the tenants keep paying?</h3>
 		<p class="ans">{claim(credit.CoreWeave.chance > 0.17 && credit.Google.chance < 0.011 && credit.Amazon.chance < 0.011, `For nine loans, almost certainly. For the four that rest on CoreWeave, the bond market puts the chance that it fails at ${pct(credit.CoreWeave.chance, 0)} a year.`)}</p>
 		<p class="why">{claim(five(credit.CoreWeave.chance) > 0.59, `CoreWeave rents computing power to AI companies and owes ${bn(46873, 0)} of debt. Its own bonds yield ${pct(credit.CoreWeave.yield_)}, a price that implies a ${pct(five(credit.CoreWeave.chance), 0)} chance of failure within five years. For Google, Meta and Amazon the same arithmetic gives about 1% a year, and for Oracle ${pct(credit.Oracle.chance, 0)}.`)}</p>
-		<p class="more"><a href={`${at}#tenants`}>Who pays the rent</a></p>
+		<p class="more"><Turn id="tenants" {at} {nos}>Who pays the rent</Turn></p>
 		<p class="stat"><b>{bn(of("CoreWeave").reduce((s, n) => s + n.size, 0))}</b><span>of the {bn(total)} depends on rent from CoreWeave</span></p>
 	</article>
 	<article class="q">
 		<h3>What is an empty AI data center worth?</h3>
 		<p class="ans">{claim(cwBack[0] > 0.6 && cwBack[1] < 0.9, `Enough, on the valuation's assumptions, to return ${pct(cwBack[0], 0)} to ${pct(cwBack[1], 0)} of a CoreWeave loan if CoreWeave failed. In the worst ending, ${pct(worst[0], 0)} to ${pct(worst[1], 0)}.`)}</p>
 		<p class="why">{claim(allWorse.coreweave < -0.05 && allWorse.strong > -0.01, `No AI tenant of this size has failed, so this is the judgement on which the four CoreWeave loans turn. With every judgement in the valuation set to its worse end, their yields would be ${pts(-allWorse.coreweave, 0)} percentage points too low for their risk. The other nine loans would hardly change, because their tenants are so unlikely to fail.`)}</p>
-		<p class="more"><a href={`${at}#empty`}>The empty building</a></p>
+		<p class="more"><Turn id="empty" {at} {nos}>The empty building</Turn></p>
 		<p class="stat"><b>{pct(by("helios").backHarsh, 0)}</b><span>of Galaxy Helios II recovered if CoreWeave failed at the end of 2027 and the site were re-let in a glut</span></p>
 	</article>
 	<article class="q">
 		<h3>Will the buildings be delivered?</h3>
 		<p class="ans">{claim(unfinished === 12, "Twelve of the thirteen sites are unfinished, and lenders charge more for that than the developers' own credit explains.")}</p>
 		<p class="why">{claim(nevada.length === 2 && nevada.every((a) => a.over! > 0.055), `Until a building is handed over, the tenant owes little or nothing and can walk away if delivery is late. The clearest price for this risk is outside the thirteen: two campuses in Nevada, leased to Nvidia but sold to investors before they had building permits or a power contract, yield ${pct(nevada[1].yield_)} and ${pct(nevada[0].yield_)}. Nvidia's own bonds yield ${pct(credit.Nvidia.yield_)}.`)}</p>
-		<p class="more"><a href={`${at}#building`}>The unfinished building</a></p>
+		<p class="more"><Turn id="building" {at} {nos}>The unfinished building</Turn></p>
 		<p class="stat"><b>{pts(nevada[1].over!)} to {pts(nevada[0].over!)}</b><span>percentage points more than Nvidia pays, on loans against campuses that Nvidia has leased</span></p>
 	</article>
 	<article class="q">
 		<h3>Can the debt be refinanced?</h3>
 		<p class="ans">{claim(hard.length === 5, `${bn(due)} falls due within fifteen months of 2030 and 2031. For five loans there is a chance of 25% or more that the lease could not carry a full refinancing.`)}</p>
 		<p class="why">A loan that cannot be refinanced is in default, but its holders keep the rent. They wait longer for their money, and lose only if the tenant also fails before they are repaid. Measured that way, refinancing adds almost nothing to the pay these loans deserve. It is still the reason they are rated below investment grade.</p>
-		<p class="more"><a href={`${at}#refinancing`}>The debt that falls due</a></p>
+		<p class="more"><Turn id="refinancing" {at} {nos}>The debt that falls due</Turn></p>
 		<p class="stat"><b>{pct(by("cc2").noRefi, 0)}</b><span>chance that APLD ComputeCo 2 could not be refinanced in full, the highest of the thirteen</span></p>
 	</article>
 	<article class="q">
 		<h3>What is the rest of the yield for?</h3>
 		<p class="ans">{claim(wider.basket[1] - wider.hy[1] > 190, `The ${pts(w.unexplained)} percentage points left over are about what the whole market for this kind of debt has lost against other junk bonds since June.`)}</p>
 		<p class="why">{claim(safe.every((x) => x.unexplained > 0.012 && x.unexplained < w.unexplained), `In June 2026 a basket of high-yield data center bonds paid about the same over Treasuries as junk bonds in general. By mid-December it paid ${((wider.basket[1] - wider.hy[1]) / 100).toFixed(1)} percentage points more. The leftover is not pay for the balance that has to be refinanced: two investment-grade bonds that are repaid in full from rent, valued the same way, leave ${pts(safe[0].unexplained)} and ${pts(safe[1].unexplained)} percentage points unexplained.`)}</p>
-		<p class="more"><a href={`${at}#rest`}>What the interest pays for</a> <a href={`${at}#safer`}>The safer form of the same loan</a></p>
+		<p class="more"><Turn id="rest" {at} {nos}>What the interest pays for</Turn> <Turn id="safer" {at} {nos}>The safer form of the same loan</Turn></p>
 		<p class="stat"><b>{wider.basket[0]} to {wider.basket[1]}</b><span>basis points over Treasuries for a basket of such bonds, June to December 2026 (100 basis points are one percentage point)</span></p>
 	</article>
 </div>

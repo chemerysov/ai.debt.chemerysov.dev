@@ -12,7 +12,7 @@ const atPrice = range(cw, (n) => n.recoveryAtPrice), model = range(cw, (n) => n.
 ---
 
 <section class="sec" id={id}>
-	<h2><span class="no">{no}</span>{title}</h2>
+	<h2><span class="no">{no}{" "}</span>{title}</h2>
 	<div class="body">
 		<p class="lead">If the tenant fails, the loan is worth what the site can still earn.</p>
 		<p>{`Rents differ a good deal. After running costs, Galaxy's Helios site is due to earn $${Math.round(helios.rent)} a month for each kilowatt, and Core Scientific's five sites $${Math.round(corz.rent)}, from the same tenant. The five leases signed by Amazon, Meta and Oracle average $${Math.round(market)}. Those companies could have gone anywhere, so their mean is taken as the market rent for sites like these.`}</p>

@@ -1,0 +1,100 @@
+/* The printed report: A4, white paper, type in points. The headings of the parts of a section stand in a column on the
+   left with the text beside them, and figures and tables run across both. tools/render.mjs adds the fonts, the running
+   feet and the page numbers of the contents. */
+@page { size: A4; margin: 17mm 16mm 19mm; @bottom-left { content: "AI data center debt"; font: 8.5pt "Report Sans", "Archivo Variable", sans-serif; color: #4a565e; } @bottom-right { content: counter(page); font: 8.5pt "Report Sans", "Archivo Variable", sans-serif; color: #4a565e; } }
+@page cover { margin: 0; }
+
+@media print {
+	:root { --page: #fff; --panel: #fff; --tint: #eff2f4; --gutter: 0px; --side: 42mm; }
+	*, *::before, *::after { animation: none !important; transition: none !important; }
+	html, body { background: #fff; }
+	body { font-size: 10.8pt; line-height: 1.46; }
+	main { overflow: visible; counter-reset: sec; }
+	.top, .drawer, .foot, .no-print, .skip, .failure form, .figures, .hall-card { display: none !important; }
+	.print-only { display: block; }
+	a { text-decoration: none; }
+	p, li { orphans: 3; widows: 3; text-wrap: pretty; }
+	[data-part] { break-before: page; }
+	[data-part="cover"] { break-before: auto; }
+
+	/* The cover */
+	.cover { page: cover; position: relative; height: 297mm; overflow: hidden; background: #e6eaec; font-family: var(--sans); break-after: page; }
+	.cover-top { display: flex; justify-content: space-between; padding: 15mm 16mm 0; font-size: 10.5pt; font-weight: 600; }
+	.cover h1 { white-space: pre-wrap; padding: 20mm 16mm 0; font-size: 55pt; font-stretch: 112%; letter-spacing: -0.03em; line-height: 0.98; }
+	.cover h1 .sub { display: block; margin-top: 6mm; font-size: 21pt; letter-spacing: -0.012em; line-height: 1.15; }
+	.cover-say { padding: 8mm 16mm 0; max-width: 168mm; font-family: var(--serif); font-size: 14.5pt; line-height: 1.42; } .cover-say b { white-space: nowrap; }
+	.cover .hall-wrap { position: absolute; left: 0; right: 0; bottom: 84mm; margin: 0; }
+	.cover .led { opacity: 0.9; }
+	.cover-floor { position: absolute; left: 0; right: 0; bottom: 0; height: 84.4mm; padding: 1mm 16mm 0; background: #d4dbdf; }
+	.cover-key { font-size: 9.5pt; line-height: 1.4; color: var(--soft); max-width: 128mm; }
+	.cover dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 9mm; margin-top: 8mm; }
+	.cover dl div { border-top: 2pt solid var(--ink); padding-top: 3mm; }
+	.cover dd { font-size: 34pt; font-weight: 660; font-stretch: 112%; letter-spacing: -0.02em; line-height: 1; } .cover dt { margin-top: 2.5mm; font-size: 10pt; line-height: 1.38; color: var(--ink); }
+	.cover-foot { position: absolute; left: 16mm; right: 16mm; bottom: 12mm; display: flex; justify-content: space-between; font-size: 9.5pt; }
+
+	/* The contents, and what the report covers */
+	.turn-to h2 { font-size: 25pt; margin-bottom: 5mm; }
+	.turn-to ol { font-family: var(--sans); font-size: 11pt; line-height: 1.3; border-bottom: 0.75pt solid var(--ink); border-top: 2pt solid var(--ink); }
+	.turn-to li + li { border-top: 0.5pt solid var(--line); }
+	.turn-to a { display: flex; align-items: baseline; padding: 1.75mm 0; } .turn-to .no { width: 11mm; color: var(--soft); } .turn-to .dots { flex: 1; } .turn-to .page { font-variant-numeric: tabular-nums; font-weight: 600; }
+	.scope { display: block; margin: 11mm 0 0; padding: 0; border: 0; }
+	.scope h2 { font-size: 19pt; margin-bottom: 3mm; }
+	.scope-big { font-size: 13pt; margin-bottom: 2.5mm; } .scope-big b { font-size: 25pt; }
+	.scope-note { font-size: 9.6pt; line-height: 1.42; margin-top: 2.5mm; }
+	.scope-why { gap: 4mm 9mm; margin-top: 6mm; } .scope-why li { font-size: 9.8pt; line-height: 1.42; padding-top: 2mm; } .scope-why strong { font-size: 10.6pt; margin-bottom: 1mm; }
+
+	/* Sections: the number and the title across the page, then a column for headings and one for text */
+	.sec { display: block; padding: 0; }
+	.sec > h2 { position: static; display: grid; grid-template-columns: var(--side) minmax(0, 1fr); align-items: baseline; margin: 0 0 7mm; padding-top: 3.5mm; border-top: 2.5pt solid var(--ink); font-size: 22pt; break-after: avoid; }
+	.sec > h2:not(:has(.no)) { display: block; margin-bottom: 4mm; font-size: 19pt; }
+	.sec h2 .no { white-space: pre-wrap; font-size: 22pt; font-weight: 640; margin: 0; }
+	.sec + .sec { margin-top: 9mm; }
+	.body > * + * { margin-top: 2.6mm; }
+	.body > p, .body > ul.plain, .body > ol.plain, .body > .fa, .body > .position, .body > .formula, .body > p.lead { max-width: none; margin-left: var(--side); }
+	.lead { font-size: 14.2pt; line-height: 1.38; break-inside: avoid; } .body > .lead + * { margin-top: 4.5mm; }
+	.body > h3 { height: 0; width: calc(var(--side) - 6mm); max-width: none; margin: 6.5mm 0 0; font-family: var(--sans); font-size: 10.6pt; font-stretch: 100%; line-height: 1.32; break-after: avoid; }
+	.body > h3 + * { margin-top: 0; }
+	/* A heading with a figure or a table under it, which run across both columns, stands above it. */
+	.body > h3:has(+ .fig), .body > h3:has(+ .scroll) { height: auto; width: auto; font-size: 12.5pt; } .body > h3 + .fig, .body > h3 + .scroll { margin-top: 3mm; }
+	.body ul.plain { padding-left: 4.2mm; } .plain li + li { margin-top: 1.4mm; } .plain li { break-inside: avoid; }
+
+	/* Figures and tables, numbered within their section and open at the sides */
+	.sec[id] { counter-increment: sec; counter-reset: fig tab; }
+	.fig { border-top: 1.25pt solid var(--ink); padding: 2.6mm 0 0; break-inside: avoid; } .body > .fig { margin: 5.5mm 0 6mm; }
+	.fig h3 { margin-bottom: 2.6mm; font-size: 11pt; line-height: 1.3; } .fig h3::before { counter-increment: fig; content: "Figure " counter(sec) "." counter(fig) "\2002"; color: var(--soft); }
+	.key { font-size: 9.4pt; gap: 1mm 3.6mm; margin-bottom: 2.6mm; }
+	figcaption { max-width: none; margin-top: 2.4mm; font-size: 8.8pt; line-height: 1.4; }
+	.row { grid-template-columns: 45mm minmax(0, 1fr) 15mm; font-size: 9.8pt; } .row.heads { font-size: 8.8pt; padding-bottom: 1mm; }
+	.tall .row { grid-template-columns: 72mm minmax(0, 1fr) 14mm; } .short { max-width: none; } .failure .row { grid-template-columns: 45mm minmax(0, 1fr) 18mm; }
+	/* On paper only the loans of the company that fails. */
+	.failure .row:not(.is-hit) { display: none; }
+	/* The rows are drawn 32 px high and stand 22 px apart on paper; the lines of the scale are cut to the row, so that
+	   those of one row do not cross the bars of the next. */
+	.row:not(.heads):not(.axis) svg { margin: -5px 0; } .row:has(.two) svg { margin: -6px 0 !important; } .row:not(.heads) svg[height="42"] { margin: 0 !important; }
+	.row .grid { transform-box: view-box; transform-origin: center; transform: scaleY(0.6875); } .row:has(.two) .grid { transform: scaleY(0.7778); }
+	.axis text, .plot text { font-size: 9pt; } .plot .tag { font-size: 9pt; stroke-width: 3px; } .figure.two { font-size: 9pt; }
+	.tall.money .row { grid-template-columns: 72mm minmax(0, 1fr) 14mm; } .money .row .name, .money .row .figure { padding: 0.9mm 0; } .money .row svg { grid-column: 2; grid-row: 1; } .money .row .figure { grid-column: 3; }
+	.total { font-size: 11.2pt; font-stretch: 100%; margin-bottom: 2mm; } .total .print-only { display: inline; } .star { font-size: 8.8pt; margin-top: 1.5mm; }
+	.scroll { overflow: visible; } .body > .scroll { margin: 5.5mm 0 6mm; border-top: 1.25pt solid var(--ink); }
+	.body > .scroll::before { counter-increment: tab; content: "Table " counter(sec) "." counter(tab) "\2002" attr(aria-label); display: block; padding: 2.6mm 0 1.4mm; font-family: var(--sans); font-size: 11pt; font-weight: 640; line-height: 1.3; break-after: avoid; }
+	table { font-size: 9.4pt; line-height: 1.32; } th, td { padding: 1.3mm 0 1.3mm 4mm; } thead { display: table-header-group; } tr { break-inside: avoid; }
+	tbody tr:nth-child(-n + 3) { break-after: avoid; } tbody tr:nth-last-child(-n + 3) { break-before: avoid; }
+	tbody tr:last-child > * { border-bottom: 0.75pt solid var(--ink); }
+
+	/* The case on each side of a judgement, and where the valuation stands */
+	.fa { gap: 0 7mm; font-size: 9.8pt; line-height: 1.45; break-inside: avoid; } .body > .fa { margin-top: 4mm; }
+	.body > h3 + .fa { margin-top: 0; }
+	.fa h4, .position h4 { font-size: 8.8pt; margin-bottom: 1mm; } .fa h4 { border-top-width: 1.25pt; padding-top: 1.6mm; } .fa li + li { margin-top: 1.5mm; }
+	.position { padding: 0 4.5mm 3.4mm; background: var(--tint); break-inside: avoid; break-before: avoid; } .position h4 { padding-top: 3mm; } .body > .position { margin-top: 4mm; margin-bottom: 4mm; }
+	.formula { padding: 2.8mm 4mm; background: var(--tint); font-size: 10.8pt; overflow: visible; break-inside: avoid; }
+
+	/* The result and the five questions */
+	.breakdown { padding: 0; border: 0; break-inside: avoid; } .breakdown .whole { font-size: 12.5pt; margin-bottom: 3mm; } .breakdown .whole b { font-size: 27pt; }
+	.breakdown dl { gap: 0 5mm; margin-top: 3.4mm; } .breakdown dt { font-size: 10.4pt; } .breakdown dd { font-size: 9.2pt; } .breakdown dd.n { font-size: 10pt; margin: 0.6mm 0 1mm; }
+	.split text.in { font-size: 14pt; } .split text.small { display: block; }
+	.qs { display: block; }
+	.q { background: none; border-left: 0; border-top: 0.75pt solid var(--line); padding: 4mm 0 5mm; grid-template-columns: minmax(0, 1fr) 42mm; gap: 1.2mm 9mm; break-inside: avoid; } .q:first-child { border-top: 0; padding-top: 0; }
+	.q h3 { font-size: 14pt; } .q .ans { font-size: 11.2pt; line-height: 1.42; margin: 0; } .q .why { font-size: 10.8pt; line-height: 1.48; }
+	.q .stat { border-top: 2pt solid var(--ink); padding-top: 2mm; } .q .stat b { font-size: 21pt; } .q .stat span { font-size: 9.2pt; margin-top: 1.4mm; }
+	.q .more { font-size: 9.2pt; margin: 0.4mm 0 0; color: var(--soft); } .q .more a + a { margin-left: 0; } .q .more a { display: block; } .q .more .turn::after { content: ": "; }
+}

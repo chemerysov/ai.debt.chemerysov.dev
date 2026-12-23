@@ -15,7 +15,7 @@ const rows = [
 ---
 
 <Fig title="Six investment-grade bonds on single campuses: yield, and the yield of the tenant's own ten-year bonds" note={`Prices read off Apollo's chart of Bloomberg prices at about 15 December 2026, to about half a point. The two Hut 8 bonds are valued in full; the yields of the other four rest on assumed repayment schedules. Beacon Point's tenant is not named and is compared with Meta (${pct(own10.Meta)}), the weakest company here that fits its description.`} head={["Bond", "Tenant", "Principal", "Price", "Yield", "Tenant's ten-year yield", "Difference, points"]} rows={rows.map((r) => [r.name, r.tenant, bn(r.size, 1), r.price.toFixed(1), pct(r.y), pct(r.own), signed(r.y - r.own)])}>
-	<ul class="key" aria-label="Marks"><li><i class="dot c-Google" />Google</li><li><i class="dot c-Meta" />Meta</li><li><i class="dot c-Oracle" />Oracle</li><li><i class="dot c-ink" />Microsoft</li><li><i class="ring" />the tenant's own bonds due in about ten years</li><li><i class="to" />to the bond on the campus</li></ul>
+	<ul class="key" aria-label="Marks"><li><i class="dot c-Google" />Google</li><li><i class="dot c-Meta" />Meta</li><li><i class="dot c-Oracle" />Oracle</li><li><i class="dot c-ink" />Microsoft</li><li><i class="ring" />the tenant's own ten-year bonds</li><li><i class="to" />to the bond</li></ul>
 	<Arrows id="safer" colors={Object.values(cls)} />
 	<div class="rows tall">
 		<Heads left="Bond" right="Yield" />

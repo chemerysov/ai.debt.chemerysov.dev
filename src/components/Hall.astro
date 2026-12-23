@@ -23,17 +23,13 @@ const groups = backers.map((b) => {
 	return g;
 });
 const pad = narrow ? 2 : 7;
+// One unit of a cabinet: a light and the dark gap under it.
+const dash = `${(s.unit * 0.68).toFixed(3)} ${(s.unit * 0.32).toFixed(3)}`;
 ---
 
 <div class:list={["hall-wrap", narrow ? "hall-narrow" : "hall-wide"]} data-hall>
 <svg class="hall" viewBox={`0 0 ${s.W} ${s.H}`} role="group" aria-label="Thirteen data center cabinets, one for each loan, lit by one unit for every $50m owed">
 	<defs>
-		{backers.map((b) => (
-			<pattern id={`${s.id}-${b}`} width={s.front} height={s.unit} patternUnits="userSpaceOnUse" y={floor % s.unit}>
-				<rect class={`lit c-${b}`} width={s.front} height={s.unit * 0.68} />
-			</pattern>
-		))}
-		<pattern id={`${s.id}-off`} width={s.front} height={s.unit} patternUnits="userSpaceOnUse" y={floor % s.unit}><rect class="off" width={s.front} height={s.unit * 0.68} /></pattern>
 		<pattern id={`${s.id}-tile`} width={narrow ? 6 : 12} height={narrow ? 4 : 8} patternUnits="userSpaceOnUse"><circle class="hole" cx="3" cy="2" r={narrow ? 0.7 : 1.3} /><circle class="hole" cx={narrow ? 6 : 9} cy={narrow ? 4 : 6} r={narrow ? 0.7 : 1.3} /></pattern>
 	</defs>
 	<rect class="floor" x="0" y={floor - s.dy} width={s.W} height={s.foot + s.dy} />
@@ -53,8 +49,8 @@ const pad = narrow ? 2 : 7;
 					<polygon class="lid" points={`${x},${floor - tall - 2 * pad} ${x + s.dx},${floor - tall - 2 * pad - s.dy} ${x + s.front + s.dx},${floor - tall - 2 * pad - s.dy} ${x + s.front},${floor - tall - 2 * pad}`} />
 					<rect class="front" x={x} y={floor - tall - 2 * pad} width={s.front} height={tall + 2 * pad} />
 					<svg x={x + pad} y={floor - tall - pad} width={s.front - 2 * pad} height={tall}>
-						<rect width="100%" height={tall} fill={`url(#${s.id}-off)`} />
-						<rect class={`up u${i}`} width="100%" y={tall - units * s.unit} height={units * s.unit} fill={`url(#${s.id}-${g.b})`} />
+						<line class="off" x1="50%" x2="50%" y1="0" y2={tall} stroke-width={s.front - 2 * pad} stroke-dasharray={dash} />
+						<g class={`up u${i}`}><rect width="100%" y={tall - units * s.unit} height={units * s.unit} class="unlit" /><line class={`lit c-${g.b}`} x1="50%" x2="50%" y1={tall - units * s.unit} y2={tall} stroke-width={s.front - 2 * pad} stroke-dasharray={dash} /></g>
 						{!narrow && Array.from({ length: Math.min(14, Math.ceil(units / 5)) }, (_, k) => <rect class={`led b${(k * 7 + i * 3) % 6}`} x={(k * 13 + i * 5) % 3 === 0 ? 3 : 48} y={tall - (((k * 37 + i * 11) % units) + 0.92) * s.unit} width="6" height={s.unit * 0.5} />)}
 					</svg>
 				</a>

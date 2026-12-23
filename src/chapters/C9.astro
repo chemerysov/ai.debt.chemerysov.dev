@@ -7,7 +7,7 @@ const pr = pick("PR RNO"), sv = pick("SV RNO"), mer = pick("Meridian"), edged = 
 ---
 
 <section class="sec" id={id}>
-	<h2><span class="no">{no}</span>{title}</h2>
+	<h2><span class="no">{no}{" "}</span>{title}</h2>
 	<div class="body">
 		<p class="lead">{claim(also.filter((x) => x.yield_ > w.yieldMarket).length === 5, `Six more loans of the same kind, ${bn(wider.also)} in all, trade in the same funds. Their issuers are private and publish no contract or forecast, so they cannot be valued here. All but one yield more than the thirteen do on average.`)}</p>
 		<Also />

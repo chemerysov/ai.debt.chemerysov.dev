@@ -1,0 +1,10 @@
+---
+// The contents of the printed report. tools/render.mjs writes the page numbers, which are known only once it is printed.
+const { sections } = Astro.props as { sections: { id: string; no: number; title: string }[] };
+const lines = [{ id: "summary", no: "", title: "The result, and five questions" }, ...sections];
+---
+
+<section class="print-only turn-to">
+	<h2>Contents</h2>
+	<ol>{lines.map((s) => <li><a href={`#${s.id}`}><span class="no">{s.no}</span><span>{s.title}</span><span class="dots"></span><span class="page" data-page-of={s.id}></span></a></li>)}</ol>
+</section>

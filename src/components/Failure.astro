@@ -20,7 +20,7 @@ const hit = inOrder.filter((n) => n.behind === "CoreWeave");
 			<label><input type="radio" name="market" value="mix" /><span>The mix of endings</span></label>
 		</fieldset>
 	</form>
-	<p class="total"><output>{bn(hit.reduce((s, n) => s + loss(n), 0))} lost on {bn(hit.reduce((s, n) => s + n.owed, 0))} owed</output></p>
+	<p class="total"><span class="print-only" data-case>CoreWeave stops paying, and every site is re-let in a glut: </span><output>{bn(hit.reduce((s, n) => s + loss(n), 0))} lost on {bn(hit.reduce((s, n) => s + n.owed, 0))} owed</output></p>
 	<ul class="key" aria-label="Parts"><li><i class="box c-bare" />owed by then</li><li><i class="box c-lost" />lost</li></ul>
 	<div class="rows">
 		{inOrder.map((n) => (
@@ -31,5 +31,5 @@ const hit = inOrder.filter((n) => n.behind === "CoreWeave");
 			</div>
 		))}
 	</div>
-	<figcaption>In a glut a site is re-let after {assumptions.dC} months at {assumptions.cut * 100}% of the market rent. The mix is the four endings of the valuation, each equally likely: the site is kept or re-let, in an ordinary market or in a glut. Where Google is the backer, both the tenant and Google have failed.</figcaption>
+	<figcaption>In a glut a site is re-let after {assumptions.dC} months at {assumptions.cut * 100}% of the market rent.<span class="no-print"> The mix is the four endings of the valuation, each equally likely: the site is kept or re-let, in an ordinary market or in a glut. Where Google is the backer, both the tenant and Google have failed.</span></figcaption>
 </figure>

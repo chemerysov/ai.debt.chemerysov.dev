@@ -9,21 +9,21 @@ const ant = wider.anthropic;
 ---
 
 <section class="sec" id={id}>
-	<h2><span class="no">{no}</span>{title}</h2>
+	<h2><span class="no">{no}{" "}</span>{title}</h2>
 	<div class="body">
 		<p class="lead">{claim(wider.dcjunk > wider.valued, `The thirteen loans are the riskiest public corner of a far larger market. Companies issued about ${bn(wider.fed, 0)} of debt for advanced computing in the first ten months of 2026, five times the amount of 2023.`)}</p>
 		<Wider />
 		<p>Most of that money is borrowed by the large technology companies in their own names. The rest is raised by companies set up to own one campus, and comes in two forms.</p>
 		<h3>The same promise, in two forms</h3>
-		<p>{`The first form is investment grade. Six bonds, ${bn(wider.ig)} in all, each pay for one campus leased to one tenant and are repaid in full from the rent over 10 to 23 years, so nothing is left to refinance.`}</p>
+		<p>{`The first form is investment grade. The six bonds in the table below, ${bn(wider.ig)} in all, each pay for one campus leased to one tenant and are repaid in full from the rent over 10 to 23 years, so nothing is left to refinance.`}</p>
+		<p>The second form is the subject of this report: five-year notes that repay little before they fall due. Developers and computing companies sold $37bn of them for US data centers in 2026 to mid-October, against $8.6bn in all of 2025. A lease from Amazon does not make such a loan investment grade. Black Pearl Compute and Hut 8's Beacon Point bond were sold four months apart with the same coupon, 6.125% and 6.129%, to tenants of the same quality. The first is rated three notches lower, because its lenders must be refinanced in 2031 and the second's need not be.</p>
+		<p>The Bank for International Settlements calls arrangements like these shadow borrowing: obligations that work like debt for the tenant but sit outside its balance sheet.</p>
 		<div class="scroll" tabindex="0" role="region" aria-label="Investment-grade bonds on single campuses">
 			<table>
 				<thead><tr><th scope="col">Issuer</th><th scope="col" class="t">Tenant</th><th scope="col">Principal</th><th scope="col">Coupon</th><th scope="col">Repaid by</th><th scope="col" class="t">Rating</th></tr></thead>
 				<tbody>{ig.map((x) => <tr><th scope="row">{x.name}</th><td class="t">{x.tenant}</td><td>{bn(x.size, 1)}</td><td>{x.coupon.toFixed(3)}%</td><td>{x.due}</td><td class="t">{x.rating}</td></tr>)}</tbody>
 			</table>
 		</div>
-		<p>The second form is the subject of this report: five-year notes that repay little before they fall due. Developers and computing companies sold $37bn of them for US data centers in 2026 to mid-October, against $8.6bn in all of 2025. A lease from Amazon does not make such a loan investment grade. Black Pearl Compute and Hut 8's Beacon Point bond were sold four months apart with the same coupon, 6.125% and 6.129%, to tenants of the same quality. The first is rated three notches lower, because its lenders must be refinanced in 2031 and the second's need not be.</p>
-		<p>The Bank for International Settlements calls arrangements like these shadow borrowing: obligations that work like debt for the tenant but sit outside its balance sheet.</p>
 		<h3>The leases behind the loans</h3>
 		<p>{claim(wider.signed > 900000, `The rent that repays these loans is a small part of what the tenants have promised. The five companies behind the thirteen loans have signed ${bn(wider.signed, 0)} of leases that have not yet started. Accounting rules keep a lease off the balance sheet until the building is handed over, so none of this appears as a liability today.`)}</p>
 		<Signed />
