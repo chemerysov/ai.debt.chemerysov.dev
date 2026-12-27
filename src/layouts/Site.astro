@@ -4,6 +4,9 @@ import "@fontsource-variable/source-serif-4/opsz.css";
 import "@fontsource-variable/source-serif-4/opsz-italic.css";
 import "../styles/site.css";
 import "../styles/print.css";
+// Asked for with the page itself, since its text waits for them (astro.config.ts).
+import sans from "@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url";
+import serif from "@fontsource-variable/source-serif-4/files/source-serif-4-latin-opsz-normal.woff2?url";
 import { pages } from "../lib/pages";
 
 interface Props {
@@ -26,6 +29,7 @@ const here = (href: string) => (path === href ? "page" : undefined);
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<script is:inline src="/recover.js"></script>
+		{[sans, serif].map((font) => <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />)}
 		<title>{title}</title>
 		<meta name="description" content={description} />
 		{noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
@@ -75,6 +79,7 @@ const here = (href: string) => (path === href ? "page" : undefined);
 			<p>No cookies, no analytics and nothing loaded from other servers, so there is no cookie banner.</p>
 		</footer>
 		<script>
+			import "../scripts/arrive.ts";
 			import "../scripts/popover.ts";
 			import "../scripts/failure.ts";
 			import "../scripts/hall.ts";
